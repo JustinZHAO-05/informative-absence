@@ -1,0 +1,14 @@
+{
+  "title": "From Novel Combinations to Informative Absence: Reproduction Code",
+  "description": "Research software for the generative Bayesian theory of structural permission, communicative opportunity, form choice, and informative absence. The MIT license applies to code. Datasets and credited figures retain their source terms.",
+  "creators": [
+    {
+      "name": "Zhao, Yanzhe",
+      "affiliation": "Tianjin University",
+      "orcid": "0009-0003-5342-6611"
+    }
+  ],
+  "upload_type": "software",
+  "license": "MIT",
+  "version": "1.0.0"
+}

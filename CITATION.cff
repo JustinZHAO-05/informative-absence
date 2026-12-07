@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "From Novel Combinations to Informative Absence"
+type: software
+authors:
+  - family-names: Zhao
+    given-names: Yanzhe
+    orcid: "https://orcid.org/0009-0003-5342-6611"
+version: 1.0.0
+date-released: 2026-12-08
+repository-code: "https://github.com/JustinZHAO-05/informative-absence"
+license: MIT

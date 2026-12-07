@@ -1,0 +1,10 @@
+{
+  "archived_n": 82,
+  "archived_entrenchment": 43,
+  "archived_preemption": 39,
+  "published_total": 80,
+  "possible_two_record_omissions": 3321,
+  "restriction_contrast_min": 0.8923872180451127,
+  "restriction_contrast_max": 1.1756566604127578,
+  "sample_rule": "All archived identifiers with the stated trial filters."
+}

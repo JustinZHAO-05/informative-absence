@@ -1,0 +1,50 @@
+{
+  "inputs": [
+    {
+      "name": "childes_dev.conllu",
+      "sha256": "4cde771a29f5ed28ec3b19199b514b96bbff7568f46bbb2b81f367644ea19553",
+      "bytes": 2159081,
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-CHILDES/e37d8fafcf99dbb58e49316977790c820b6b50e0/en_childes-ud-dev.conllu"
+    },
+    {
+      "name": "childes_test.conllu",
+      "sha256": "7bd1684e74fb5e7410e6a58f072bf7e562dad09e66ea48b7b8469a18fe29a90f",
+      "bytes": 5194483,
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-CHILDES/e37d8fafcf99dbb58e49316977790c820b6b50e0/en_childes-ud-test.conllu"
+    },
+    {
+      "name": "childes_train.conllu",
+      "sha256": "63ff6083c53ec8d85f77aacb0b983c8a47526485304140b12b4e49c64fd94893",
+      "bytes": 19558410,
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-CHILDES/e37d8fafcf99dbb58e49316977790c820b6b50e0/en_childes-ud-train.conllu"
+    },
+    {
+      "name": "OSF_Submission1.zip",
+      "sha256": "72bba3ffa5cb63dbebb5e20d3b6c7b6e4a52d486bf7ca241ed2112804493b283",
+      "bytes": 8475036,
+      "url": "https://osf.io/download/97w5u/"
+    },
+    {
+      "name": "AAA_CLASS_R_Analyses.zip",
+      "sha256": "36c1583c8903c5e5977f040799bd6b1edeff8cb2ead3f047c8ce41d394e2ae48",
+      "bytes": 5517069,
+      "url": "https://osf.io/download/3dqgw/"
+    }
+  ],
+  "ordin": {
+    "doi": "10.6084/m9.figshare.9988610.v1",
+    "file": "ERP_Test.zip",
+    "file_id": 18017720,
+    "bytes": 2076828486,
+    "md5": "84a4456e53d26c08b2869f4772684bda",
+    "range_url": "https://s3-eu-west-1.amazonaws.com/pfigshare-u-files/18017720/ERP_Test.zip",
+    "url": "https://figshare.com/articles/dataset/ERP_raw_data/9988610/1",
+    "behavior_member": "ERP_Test/export/OldFiles/CAREFULWITHLABELS!_550-650_MeanVoltage_WvsPHvsNW_withBehav.sav",
+    "behavior_member_sha256": "b0221a251937d0b41951cf7e5d10e0dadb2ed648f7bf1248ba60997190d06a36",
+    "preferred_choices": [
+      375,
+      445,
+      423
+    ]
+  }
+}

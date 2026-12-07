@@ -1,0 +1,987 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{lmodern,tgpagella,tgheros}
+\else
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Pagella}
+  \setsansfont{TeX Gyre Heros}
+\fi
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,array,float,caption,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdftitle={Supplementary Theory, Methods, and Results},pdfauthor={Yanzhe Zhao},pdfsubject={Companion to From Novel Combinations to Informative Absence}]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem,bookmark,xurl}
+\usepackage{fancyhdr}
+\definecolor{heading}{RGB}{25,43,60}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries\color{heading}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{heading}}{\thesubsection}{0.6em}{}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\makeatletter\@addtoreset{equation}{section}\makeatother
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Beta}{\operatorname{Beta}}
+\newcommand{\Bern}{\operatorname{Bernoulli}}
+\newcommand{\Bin}{\operatorname{Binomial}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\Bfun}{\mathrm B}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\fig}[3]{\begin{figure}[H]\centering\includegraphics[width=0.96\linewidth]{Figure#1.pdf}\caption{#2}\label{#3}\label{fig:#1}\end{figure}}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{9pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 3pt minus 2pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.14}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Supplementary Theory, Methods, and Results}\fancyhead[R]{\small Y. Zhao}\fancyfoot[C]{S\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{15pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\graphicspath{{figures/}}
+\begin{document}\setstretch{1.12}
+\makeatletter\def\theHfigure{\theHsection.\arabic{figure}}\makeatother
+\begin{center}
+{\LARGE\bfseries Supplementary Theory, Methods, and Results\par}
+\vspace{5pt}
+{\large Companion to \emph{From Novel Combinations to Informative Absence}\par}
+\vspace{7pt}
+{Yanzhe Zhao\par}
+\end{center}
+The main article develops a generative account of how learners may discover unfamiliar grammatical combinations and subsequently learn their restrictions. An expression that has never been heard can nevertheless be structurally possible; what its absence tells the learner depends on how often that expression would be expected to occur if it were permitted. To understand this inference, we distinguish the grammatical availability of a form, the availability of occasions for conveying its meaning, and the speaker's selection among alternative expressions.
+
+Sections S1--S6 develop the mathematical foundations of this account, beginning with the generative model and the interpretation of an omission history. They establish how evidence accumulates when usage rates are uncertain, why the organization of experience matters, how positive experience can calibrate subsequent omissions, when initial structural preferences reverse, and which observations identify distinct components of usage. Sections S7--S9 give the additional computational and empirical analyses concerning structural generalization, meaning-conditioned restriction, the relationship between judgment and production, and usage variation in naturalistic speech. Section S10 examines complete absence in natural language, develops a time-varying extension of the usage model, and investigates the transfer of usage knowledge across words. Section S11 compares the contributions of different sources of information to children's causative judgments across five languages. Section S12 examines whether alternative structures of usage-rate uncertainty can be distinguished from their observable consequences.
+
+Unless otherwise specified, logarithms are natural and log-score differences are reported in nats.
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\@dottedtocline{1}{0em}{3em}{\bfseries #1}{#2}}
+\makeatother
+{\small\tableofcontents}
+\clearpage
+
+\section{The generative model and inference from absence}
+\label{sec:gen}\label{sec:S1}
+Bayesian accounts of language learning have established that the significance of an unobserved expression depends on how utterances are sampled \cite{hsu16}, on how strongly the missing event is expected \cite{hsu17}, and on how experience at different levels of constructional abstraction is combined \cite{perfors}. Here we specify the probability model that brings initial structural evidence and subsequent usage expectations together. The purpose is to distinguish two explanations of the same observation: an expression may be unavailable in the grammar, or it may be available but rarely produced under the conditions encountered by the learner.
+
+\subsection{The generation of a linguistic observation}
+Let $Z\in\{0,1\}$ denote a candidate combination's grammatical status, with $Z=1$ indicating permission and $Z=0$ indicating prohibition. After acquiring structural evidence $S$, the learner's belief that $Z=1$ is
+\begin{equation}
+\pi(S)=\Pp(Z=1\mid S).
+\end{equation}
+
+Consider observation occasion $t$ in an observed communicative setting $C_t$, and let $\Lambda_t$ denote the latent usage state, which collects the unknown usage-related properties of that setting. Let $O_t=1$ indicate that a relevant communicative opportunity (semantic opportunity) is present, and $Y_t=1$ indicate that the target form is produced. An omission is any occasion with $Y_t=0$, whether or not the relevant meaning is available. A child might, for example, encounter a situation in which a speaker has reason to explain an event to another person, and the speaker might choose one of several expressions of that meaning. The opportunity and conditional form-choice probabilities are
+\begin{align}
+q_t&=\Pp(O_t=1\mid C_t,S,\Lambda_t),\\
+r_t&=\Pp(Y_t=1\mid O_t=1,Z=1,C_t,S,\Lambda_t).
+\end{align}
+In the basic model, opportunity is independent of permission conditional on the setting, structural evidence and latent usage state. A target occurrence requires both permission and an opportunity. Conditional on that state and setting (suppressed in the following display), the joint probabilities of the three possible events under permission are
+\begin{align*}
+\Pp(O_t=0,Y_t=0\mid Z=1)&=1-q_t,\\
+\Pp(O_t=1,Y_t=0\mid Z=1)&=q_t(1-r_t),\\
+\Pp(O_t=1,Y_t=1\mid Z=1)&=q_tr_t.
+\end{align*}
+We suppress the known settings, structural evidence and latent usage states in expressions conditional on the applicable rates. Marginalizing over the opportunity gives the effective usage probability $\theta_t=q_tr_t$ under permission. The learner represents uncertainty about the latent states through a distribution over the resulting usage-rate paths; the effective-rate hierarchy below specifies that distribution directly. Thus an observed omission combines two events: the relevant meaning was unavailable, or the meaning was available but the target was not selected. Recording whether the meaning was available separates these two kinds of omission, as developed in Section~\ref{sec:ident}.
+
+\subsection{Joint beliefs and persistent usage environments}
+The learner may be uncertain about both the grammatical status and the usage conditions of a candidate. In general, these beliefs are represented by a joint distribution $p(Z,\mu\mid S)$, where $\mu$ denotes the shared mean effective usage rate across communicative contexts under permission. In the factorized specification used in the main numerical illustrations, we take
+\begin{align}
+Z\mid S&\sim\Bern(\pi(S)),\qquad
+\mu\mid S\sim\Beta(A(S),B(S)),\\
+\theta_c\mid\mu&\sim\Beta(\kappa\mu,\kappa(1-\mu)),\qquad \kappa>0.
+\end{align}
+Here $A(S),B(S)>0$ determine the learner's uncertainty about the shared usage tendency. The rates $\theta_c$ are drawn independently across contexts conditional on $\mu$ and persist across observations within a context. In particular, $\E[\theta_c\mid\mu]=\mu$ and $\Var(\theta_c\mid\mu)=\mu(1-\mu)/(\kappa+1)$. The conditional independence of $Z$ and $\mu$ given $S$ allows structural experience to inform the permission probability and the usage-rate distribution through separate parameters. It also allows us to isolate the effects of auxiliary usage information in Section~\ref{sec:cal}.
+
+Write $Y_{ct}$ for the $t$th target indicator in context $c$, and $n_c$ for the number of occasions in that context. In the strict model, the occurrence layer is $Y_{ct}\mid Z,\theta_c\sim\Bern(Z\theta_c)$. With conditional independence of individual emissions given the latent rates and $Z$, the factorized effective-rate model has the joint distribution
+\begin{equation}
+\begin{split}
+p(z,\mu,\bm\theta,\bm y\mid S)
+={}&p(z\mid S)p(\mu\mid S)\\
+&\times\prod_{c=1}^{C}\left[p(\theta_c\mid\mu)
+\prod_{t=1}^{n_c}p(y_{ct}\mid z,\theta_c)\right].
+\end{split}
+\end{equation}
+This hierarchy represents uncertainty at the level of effective usage, $\theta_c$. Section~\ref{sec:cal} develops a complementary specification in which communicative opportunities vary across contexts and conditional form choice is known.
+
+\subsection{The likelihood of an omission history}
+Let $D_0$ denote an observation history containing no target occurrences. Conditional on the rate path $\bm\theta$ and permission, an omission on occasion $t$ has probability $1-\theta_t$. The likelihood of the history under permission is therefore obtained by averaging over the possible rate paths:
+\begin{equation}
+L_1=\Pp(D_0\mid Z=1,S)
+=\E\left[\prod_t(1-\theta_t)\,\middle|\,Z=1,S\right].
+\end{equation}
+In the strict prohibition model, $L_0=\Pp(D_0\mid Z=0,S)=1$. Applying Bayes' rule yields
+\begin{align}
+\Pp(Z=1\mid D_0,S)&=\frac{\pi(S)L_1}{1-\pi(S)+\pi(S)L_1},\\
+\logit\Pp(Z=1\mid D_0,S)&=\logit\pi(S)+\log L_1.
+\end{align}
+The two contributions in the denominator are the prior-weighted probabilities of the history under prohibition and permission. For $0<\pi(S)<1$, the quantity $I=-\log L_1$ measures the reduction in the log odds of permission. An omission on a known occasion without a communicative opportunity has effective occurrence probability zero and contributes a likelihood factor of one: it supplies no evidence against permission under this model.
+
+\subsection{Allowing occasional production errors}
+A speaker may sometimes produce an expression that is prohibited in the underlying grammar. To allow such errors, let $e_t$ be its effective probability of erroneous production on occasion $t$ under prohibition. If the errors are conditionally independent given their rate path, then
+\begin{equation}
+L_0=\E\left[\prod_t(1-e_t)\,\middle|\,Z=0,S\right].
+\end{equation}
+For positive likelihoods the general update is
+\begin{equation}
+\logit\Pp(Z=1\mid D_0,S)=\logit\pi(S)+\log\frac{L_1}{L_0}.
+\end{equation}
+The evidence against permission is now $\log(L_0/L_1)$. When $L_1<L_0$, the history is more probable under prohibition and favors that explanation. The strict model is recovered with $e_t=0$ for all occasions. The remaining omission-evidence analyses use this strict model, so that the effects of uncertainty about permitted use can be studied directly.
+
+\section{Why prolonged absence is governed by low usage rates}
+\label{sec:joint}\label{sec:S2}
+When a permitted expression is expected to occur frequently, a long sequence containing no instance of it is difficult to explain. But a learner who is uncertain about the usage rate can still entertain environments in which that expression is rarely used. As the omission history grows, the range of usage rates capable of accounting for it becomes increasingly concentrated near zero. The probability assigned to this shrinking range determines the rate at which evidence against permission accumulates.
+
+We formalize this observation for the shared-mean Beta hierarchy introduced in the main article (Proposition 1). The important feature of the proof is that the relevant scale must describe both the number of independently varying contexts and the number of observations within each context. The result therefore applies even when those two quantities increase together.
+
+\subsection{The conditional omission probability and its natural scale}
+Throughout this section fix $A,B,\kappa>0$. The shared mean $\mu$ has distribution $\Beta(A,B)$. Conditional on $\mu$, a context has a persistent rate $\theta_c\sim\Beta(\kappa\mu,\kappa(1-\mu))$. The probability of observing $n\geq1$ omissions in one context is
+\begin{equation}
+\begin{split}
+m_n(\mu)&=\E[(1-\theta_c)^n\mid\mu]\\
+&=\frac{\Bfun(\kappa\mu,\kappa(1-\mu)+n)}{\Bfun(\kappa\mu,\kappa(1-\mu))}\\
+&=\prod_{j=0}^{n-1}(1-c_j\mu),\qquad c_j=\frac{\kappa}{\kappa+j}.
+\end{split}
+\end{equation}
+The expression is extended to the endpoints by continuity. The second equality integrates over the local rate; the third follows from the Beta-function recurrence. Because the local rates are conditionally independent, $C$ contexts each supplying $n$ omissions have conditional likelihood $m_n(\mu)^C$. Integrating over the shared uncertainty gives
+\begin{equation}
+L_{C,n}=\frac{1}{\Bfun(A,B)}\int_0^1\mu^{A-1}(1-\mu)^{B-1}m_n(\mu)^C\dd\mu.
+\label{eq:jointint}
+\end{equation}
+The two integrations correspond to two possible explanations of persistent absence: the local rate in a particular context may be low, or the shared tendency across contexts may be low.
+
+The expansion near $\mu=0$ identifies the quantity that controls the width of the region relevant to a long omission history. Define
+\begin{equation}
+d_n=\sum_{j=0}^{n-1}c_j,\qquad T=Cd_n.
+\end{equation}
+For small $\mu$, the leading term of $-\log m_n(\mu)$ is $d_n\mu$, and the leading term for $C$ contexts is $T\mu$. The proof below shows that $T$ provides the correct joint scale uniformly in the two dimensions of experience.
+
+\subsection{Proof of the joint evidence law}
+\textbf{Proposition 1 (Joint evidence law).} For arbitrary sequences of integers $C,n\geq1$ such that $T=Cd_n\to\infty$,
+\begin{equation}
+L_{C,n}\sim \frac{\Gamma(A+B)}{\Gamma(B)}(Cd_n)^{-A}.
+\label{eq:jointlaw}
+\end{equation}
+Consequently, $I_{C,n}=A\log(Cd_n)+O(1)$.
+
+\begin{proof}
+Fix $0<\delta<1$. For $0\leq\mu\leq\delta$ and each $j$, $0\leq c_j\mu\leq\delta$. Taylor's expansion of $\log(1-x)$, with a uniform bound on the remainder in this interval, gives
+\begin{equation}
+\log m_n(\mu)=-d_n\mu+R_n(\mu),\qquad
+|R_n(\mu)|\leq K_\delta\mu^2\sum_{j=0}^{\infty}c_j^2,
+\end{equation}
+where $K_\delta$ is a finite constant independent of $n$. The infinite sum is finite because $c_j=O(j^{-1})$ as $j\to\infty$. This is what permits a joint limit in $C$ and $n$.
+
+Rescale the low-rate region by setting $t=T\mu$. For any fixed $t\geq0$, as $T\to\infty$,
+\begin{equation}
+C\log m_n(t/T)=-t+O\left(\frac{t^2}{Cd_n^2}\right)\longrightarrow -t,
+\end{equation}
+because $d_n\geq1$ and $Cd_n\to\infty$. Hence $m_n(t/T)^C\to e^{-t}$. The change of variable expands the shrinking region $\mu=O(T^{-1})$ to a fixed scale in $t$.
+
+To justify taking the limit inside the integral, note that $\log(1-x)\leq-x$ for $0\leq x<1$. Thus $m_n(\mu)^C\leq e^{-T\mu}$. After rescaling the integral over $[0,\delta]$ in Eq.~\eqref{eq:jointint}, its integrand, extended by zero for $t>T\delta$, is bounded by a constant times $t^{A-1}e^{-t}$. Indeed, $(1-t/T)^{B-1}$ is uniformly bounded on the rescaled interval, including when $B<1$. Since $A>0$, the dominating function is integrable on $[0,\infty)$. Dominated convergence yields
+\[
+T^A\int_0^\delta\mu^{A-1}(1-\mu)^{B-1}m_n(\mu)^C\dd\mu
+\longrightarrow\int_0^\infty t^{A-1}e^{-t}\dd t=\Gamma(A).
+\]
+The remaining interval $[\delta,1]$ contributes at most $e^{-T\delta}$ times the finite integral of the Beta weight. Even after multiplication by $T^A$, this contribution tends to zero. Dividing the limiting integral by $\Bfun(A,B)$ gives $\Gamma(A)/\Bfun(A,B)=\Gamma(A+B)/\Gamma(B)$, proving Eq.~\eqref{eq:jointlaw}. Taking the negative logarithm gives the evidence law.
+\end{proof}
+
+\subsection{Interpretation, special cases, and scope}
+The proof separates two properties that determine the evidence supplied by a prolonged absence. The density of the shared mean near zero is proportional to $\mu^{A-1}$, so $A$ controls the amount of prior probability in very low-usage environments. The joint scale $Cd_n$ determines how rapidly a long history restricts those environments to progressively smaller rates. Both properties enter the asymptotic likelihood.
+
+The coefficients in $d_n$ decrease as observations accumulate within a context. Using the digamma function $\psi(x)=\mathrm d\log\Gamma(x)/\mathrm dx$ and its asymptotic behavior \cite{nist},
+\begin{equation}
+d_n=\kappa[\psi(\kappa+n)-\psi(\kappa)]=\kappa\log n+O(1).
+\end{equation}
+Hence repetitions within an existing context increase $d_n$ slowly, whereas independently varying contexts multiply that scale by $C$. When $n=1$, $m_1(\mu)=1-\mu$ and the likelihood can also be calculated exactly. The resulting relationships are summarized below.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}X l@{}}\toprule
+Experience in the shared-mean hierarchy & Evidence growth or exact likelihood\\\midrule
+Fixed positive $n$, increasing $C$ & $A\log C+O(1)$\\
+Fixed positive $C$, increasing $n$ & $A\log\log n+O(1)$\\
+Jointly increasing $C,n$ & $A\log(Cd_n)+O(1)$\\
+One observation per context & $L_{C,1}=\Bfun(A,B+C)/\Bfun(A,B)$\\\bottomrule
+\end{tabularx}
+\end{center}
+The Beta hierarchy allows arbitrarily low positive rates and sets how much probability the learner assigns to them. A strictly positive lower bound would yield a different law: if each permitted rate is at least $\theta_{\min}>0$, then $L_n\leq(1-\theta_{\min})^n$ and $I_n\geq-n\log(1-\theta_{\min})$, so evidence grows at least linearly. At the other extreme, a zero-use state with a positive probability of persisting over the entire history can keep the likelihood bounded away from zero as the history grows. The evidential effect of a long absence therefore depends on the learner's distribution over rare-use environments.
+
+How accurately does the asymptotic form approximate the exact likelihood at finite amounts of experience? The numerical comparisons for main-text Figure 2f examine this question across 75 combinations of the prior parameters, numbers of contexts, and observations per context. The likelihoods were integrated using Gaussian quadrature, checked against adaptive quadrature, with rescaling near $\mu=0$ to resolve the part of the integral that dominates for large $Cd_n$.
+
+\section{Why independently varying contexts strengthen omission evidence}
+\label{sec:refine}\label{sec:S3}
+Section~\ref{sec:joint} describes the consequences of increasing the amount of experience. An equally important question arises when the number of observations stays fixed: would sixteen omissions from one persistent context carry the same evidence as sixteen omissions distributed across independently varying contexts? A single low usage rate can make many omissions probable together. Splitting the history across contexts changes whether this common explanation is available.
+
+We establish the comparison for arbitrary conditional distributions of the local rate on $[0,1]$. Let $m_n(\mu)=\E[(1-\theta_c)^n\mid\mu]$, where the local rate persists within the context, and new contexts have independently drawn rates from the same conditional distribution given $\mu$.
+
+\textbf{Proposition 2 (Context refinement).} For positive integers $n_1,n_2$,
+\begin{equation}
+m_{n_1+n_2}(\mu)\geq m_{n_1}(\mu)m_{n_2}(\mu).
+\label{eq:refine}
+\end{equation}
+The inequality is strict for a nondegenerate conditional local-rate distribution.
+\begin{proof}
+Conditional on $\mu$, let $X=1-\theta_c$ be the probability of one omission in a context and let $X'$ be a conditionally independent copy of $X$. The difference between the two sides of Eq.~\eqref{eq:refine} is $\Cov(X^{n_1},X^{n_2}\mid\mu)$. By the covariance identity,
+\[
+\Cov(X^{n_1},X^{n_2}\mid\mu)
+=\tfrac12\E\left[(X^{n_1}-{X'}^{n_1})(X^{n_2}-{X'}^{n_2})\mid\mu\right].
+\]
+Both functions are strictly increasing on $[0,1]$, so their differences have the same sign for every pair of draws. The integrand is nonnegative, and it is positive on $X\ne X'$ when the conditional distribution is nondegenerate. This proves the inequality and its conditional strictness.
+\end{proof}
+For a partition of the total observations into blocks $(n_1,\ldots,n_C)$, the likelihood after integrating over the shared mean is $\E_\mu[\prod_c m_{n_c}(\mu)]$. Multiplication by the other context factors and integration over the same shared mean preserve the weak inequality. Strictness after integration follows whenever a set of shared-mean values with positive probability has nondegenerate local rates and positive remaining likelihood factors. Repeatedly splitting any block therefore proves the ordering for arbitrary refinements of the context partition.
+
+One unusually low rate can explain both blocks of an unsplit history, while distinct local rates must account for the observations under a split. As in work on sampling and generalization in word learning \cite{xu}, the dependencies among observations change what a learner can infer. Main-text Figure 2d illustrates the magnitude for sixteen omissions: distributing them from one context to sixteen adds 2.12 nats under independent local rates and 0.64 nats under a shared uncertain mean. The gain is the log ratio of the two omission likelihoods. As a numerical check, we also evaluated 140 parameter and allocation settings for splits into two contexts, with the likelihood ordering holding throughout.
+
+\section{How positive experience constrains explanations of absence}
+\label{sec:cal}\label{sec:S4}
+A learner's expectations about an unfamiliar expression may be informed by experiences that never contain the expression itself. For example, observing a related, known permitted expression can provide evidence about how often relevant linguistic forms are used; observing scenes can provide evidence about how often their meanings are available. Here we isolate these routes to calibration and show why they change the evidence supplied by a subsequent, otherwise identical omission history.
+
+\subsection{Observations of related expressions}
+Assume that the usage rates of known permitted auxiliary expressions are exchangeable with the target's effective rate conditional on the shared mean $\mu$. Each auxiliary probe samples a separate context, independently of the target and other auxiliary contexts conditional on $\mu$. Its marginal probability of a positive observation is therefore $\mu$. Denote the probe outcome by $X_j\in\{0,1\}$, and write $\bm X=(X_1,\ldots,X_M)$. The auxiliary model is $X_j\mid\mu\sim\Bern(\mu)$ independently given $\mu$.
+
+For $k=\sum_{j=1}^M X_j$ positive outcomes, the likelihood of the probe sequence is proportional to $\mu^k(1-\mu)^{M-k}$. Combining it with a $\Beta(A,B)$ prior gives
+\begin{equation}
+\mu\mid\bm X\sim\Beta(A+k,B+M-k).
+\end{equation}
+The posterior expected effective use is $(A+k)/(A+B+M)$. In the factorized model of Section~\ref{sec:gen}, auxiliary observations inform this distribution while leaving the target's initial permission probability unchanged.
+
+Let $\bm n=(n_1,\ldots,n_C)$ be a fixed nonempty allocation of subsequent target omissions and set
+\begin{equation}
+G(\mu)=\prod_{c=1}^{C}m_{n_c}(\mu).
+\end{equation}
+This conditional likelihood is decreasing in $\mu$ because a higher shared usage tendency makes complete absence less probable under permission. The integrated likelihood after calibration is $L(\bm n\mid k,M)=\E_{\mu\mid\bm X}[G(\mu)]$.
+
+\textbf{Proof of Proposition 3 (Shared-rate calibration).} Write $f_k$ for the density of $\Beta(A+k,B+M-k)$. For $0\leq k<M$,
+\begin{equation}
+\frac{f_{k+1}(\mu)}{f_k(\mu)}=\frac{\Bfun(A+k,B+M-k)}{\Bfun(A+k+1,B+M-k-1)}\frac{\mu}{1-\mu}.
+\end{equation}
+The ratio increases with $\mu$ on $(0,1)$; the Beta parameters are positive throughout the comparison. Thus the distributions are ordered by monotone likelihood ratio \cite{shaked}, and hence by first-order stochastic order. The expectation of the decreasing function $G$ is smaller under $f_{k+1}$ than under $f_k$. For the stated nonempty target allocation in the Beta hierarchy, $G$ is strictly decreasing and the posterior ordering is strict, so
+\begin{equation}
+L(\bm n\mid k+1,M)<L(\bm n\mid k,M).
+\end{equation}
+Taking the negative logarithm shows that the corresponding evidence against permission increases. This establishes the fixed-exposure calibration effect.
+
+Calibration also changes the long-run evidence law. For fixed $M,k$, substituting the updated shape parameters into Proposition 1 gives
+\begin{equation}
+L_{C,n}\sim\frac{\Gamma(A+B+M)}{\Gamma(B+M-k)}(Cd_n)^{-(A+k)}.
+\end{equation}
+Thus $I_{C,n}=(A+k)\log(Cd_n)+O(1)$. Positive auxiliary observations reduce the prior probability available to very low shared rates by changing the power of the posterior density near zero. This explains why they can alter the subsequent accumulation of evidence, in addition to the immediate interpretation of a fixed omission history.
+
+\subsection{Scene labels and conditional form choice}
+The preceding observations calibrate effective usage directly. A second route is to observe whether the meaning associated with the target is relevant to a communicative scene. A learner who discovers that a meaning frequently becomes available still needs to take into account the possibility that speakers choose an alternative form.
+
+Let $\nu\sim\Beta(A,B)$ denote the shared probability of a relevant opportunity, with $q_c\mid\nu\sim\Beta(\kappa\nu,\kappa(1-\nu))$. Suppose the conditional selection probability of the permitted target is known and fixed at $r_0\in(0,1]$. Its effective local rate is then $r_0q_c$. Independent auxiliary scene labels $O_j\mid\nu\sim\Bern(\nu)$ update $\nu$ to $\Beta(A+k,B+M-k)$ following $k$ relevant scenes among $M$ probes.
+
+For $n$ target omissions within one context, define
+\begin{equation}
+h_n(\nu;r_0)=\E[(1-r_0q_c)^n\mid\nu].
+\end{equation}
+To evaluate this expectation using the already established conditional Beta omission factors, write $1-r_0q_c=(1-r_0)+r_0(1-q_c)$ and expand by the binomial theorem. With $m_0(\nu)=1$,
+\begin{equation}
+h_n(\nu;r_0)=\sum_{j=0}^n\binom nj(1-r_0)^{n-j}r_0^j m_j(\nu).
+\end{equation}
+The factors $m_j(\nu)$ now integrate over the local opportunity rate. For $j\geq1$, each is decreasing in $\nu$; the coefficients in this expansion are nonnegative. Hence $h_n$ is decreasing for $r_0>0$ and $n\geq1$. Averaging $\prod_c h_{n_c}(\nu;r_0)$ over the updated scene-label distribution gives the same qualitative calibration effect as the effective-rate model. The monotone likelihood ratio argument above applies again. When $r_0=1$, each opportunity leads to the target under permission and $h_n=m_n$. When $r_0<1$, a relevant situation need not produce the target, and its possible effective rates are restricted to $[0,r_0]$.
+
+\subsection{Illustration with matched target histories}
+Table~\ref{tab:cal} holds the initial permission probability at $0.8$, uses $A=1,B=4,\kappa=4$ and $M=12$ auxiliary probes, and assigns the same sixteen target omissions to four contexts ($C=4,n=4$). It varies only the number of positive probes, and compares direct effective-rate calibration (represented by $r_0=1$) with scene-based calibration ($r_0=0.6$). The reported likelihood is the probability of the entire target history under permission, while the posterior permission probability is computed with the Bayesian update in Section~\ref{sec:gen}.
+\begin{table}[H]\centering\small
+\caption{Effects of auxiliary calibration on the likelihood of a fixed target omission history and the resulting posterior permission probability, for effective-rate and scene-label observation models.}\label{tab:cal}\label{tab:S1}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Choice rate & Positive probes & Omission likelihood & Posterior permission\\\midrule
+1.0 & 0 & 0.5702 & 0.6952\\
+1.0 & 3 & 0.0901 & 0.2650\\
+1.0 & 6 & 0.0104 & 0.0401\\
+0.6 & 0 & 0.6677 & 0.7276\\
+0.6 & 3 & 0.1792 & 0.4175\\
+0.6 & 6 & 0.0393 & 0.1359\\\bottomrule
+\end{tabular}
+\end{table}
+The two comparisons in Table~\ref{tab:cal} isolate information that raises expected use of the target. Auxiliary observations come from independent contexts conditional on the shared mean. Probes sharing a persistent local rate would contribute a joint likelihood obtained by averaging over that rate. In natural language, related expressions can reveal that a meaning arises frequently, increasing the expected opportunity rate. They can also reveal a strong preference for another form, lowering the target's expected selection rate. These changes have different consequences for what a learner can infer from later omissions.
+
+\section{When omission evidence outweighs initial structural support}
+\label{sec:reversal}\label{sec:S5}
+Structural evidence may initially lead a learner to favor one unfamiliar expression over another. Separate knowledge about language use may also lead the learner to expect the initially favored expression to occur more often if permitted. The two kinds of knowledge then have different consequences: the first establishes an initial preference, whereas the second determines how surprising subsequent omissions are. We derive the condition under which their interaction produces a reversal of the initial ordering.
+
+Let $H$ and $L$ denote two candidates, with initial permission probabilities $\pi_H>\pi_L$ in $(0,1)$. Write $I_i(D)$ for the omission evidence supplied by the history of candidate $i\in\{H,L\}$. Under strict prohibition, the posterior log-odds difference is
+\begin{equation}
+\begin{split}
+\Delta(D)&=\logit\Pp(Z_H=1\mid D)-\logit\Pp(Z_L=1\mid D)\\
+&=\Delta_0-[I_H(D)-I_L(D)],\\
+\Delta_0&=\logit\pi_H-\logit\pi_L>0.
+\end{split}
+\end{equation}
+Here the probabilities are those of the respective candidate models, each updated on its own history with the corresponding structural information implicit. The expression separates the initial structural advantage of $H$ from the additional omission evidence against it. Since the logit is strictly increasing, the ordering of the log odds is also the ordering of the posterior permission probabilities.
+
+\subsection{Known usage rates}
+If the effective use probabilities are known, with $0\leq\theta_L<\theta_H<1$, and each candidate is omitted $n$ times, then $I_i(n)=-n\log(1-\theta_i)$. Substituting gives
+\begin{equation}
+\Delta(n)=\Delta_0-n\log\frac{1-\theta_L}{1-\theta_H}.
+\end{equation}
+The second term increases with $n$. Setting the difference to zero establishes Proposition 4 of the main article:
+\begin{equation}
+n^*=\frac{\logit\pi_H-\logit\pi_L}{\log(1-\theta_L)-\log(1-\theta_H)}.
+\end{equation}
+With $\pi_H=0.90,\pi_L=0.60,\theta_H=0.30,\theta_L=0.04$, the crossover is $n^*\simeq5.67$ and the first strict reversal occurs at $\lfloor n^*\rfloor+1=6$ omissions (main-text Figure 3e). At that point $H$ becomes less plausible than $L$ as the permission probabilities for both expressions decline.
+
+\subsection{Uncertain usage rates and context allocation}
+For uncertain rates, write $L_i(\bm n)$ for the integrated likelihood of a candidate's omissions distributed across contexts and take $I_i(\bm n)=-\log L_i(\bm n)$. The same difference equation applies with these integrated likelihoods, so context allocation and the shape of each usage-rate prior can influence when the ordering reverses.
+
+The hierarchical example in main-text Figure 3f keeps $\pi_H=0.9$ and $\pi_L=0.6$ and makes usage uncertain, with $\mu_H\sim\Beta(4,8)$, $\mu_L\sim\Beta(1,11.5)$ and $\kappa=4$ for both candidates. The posterior permission difference $H-L$ is approximately $+0.0064$ after two omissions in each of four contexts and $-0.1662$ after four omissions in each of the same four contexts. The figure varies the number of contexts over $C=1,2,4,8,16,32$ with up to 64 observations per context.
+
+Perek and Goldberg \cite{perek} found that shared construction function supports generalization and that exposure to a competing form can constrain it. A longitudinal study that independently varies initial structural support and expected use, then presents matched omission histories, could measure when an initially favored combination loses its advantage.
+
+\section{What different observations identify about language use}
+\label{sec:ident}\label{sec:S6}
+The usage model separates the frequency with which relevant meanings arise from the frequency with which a permitted expression is chosen. To investigate these two processes, a researcher must know which of them can be recovered from the available observations. Consider two environments: in one, opportunities occur on $35\%$ of occasions and the permitted form is chosen on $60\%$ of those opportunities; in the other, the corresponding rates are $70\%$ and $30\%$. Both environments produce the target on $21\%$ of occasions. An occurrence-only record combines the two processes into a single observation frequency.
+
+Throughout this section we condition on $Z=1$ and assume $N$ independent occasions with constant $q,r\in(0,1)$. We first show the observational equivalence under target-only recording, and then derive how recording opportunities changes the parameter information (Proposition 5).
+
+\subsection{Occurrence-only recording}
+Let $N_Y=\sum_{t=1}^N Y_t$ be the observed number of targets. Since $Y_t\sim\Bern(qr)$, the log likelihood (up to constants independent of the parameters) is
+\begin{equation}
+\ell_Y(q,r)=N_Y\log(qr)+(N-N_Y)\log(1-qr).
+\end{equation}
+The full observation distribution depends only on $\theta=qr$. For any $c>0$ such that $cq,r/c\in(0,1)$, the transformation $(q,r)\mapsto(cq,r/c)$ leaves that distribution invariant. This proves the observational equivalence of distinct parameter pairs with the same product.
+
+The Fisher information matrix characterizes the geometry of this equivalence. For $\bm\eta=(q,r)^\top$, define $\mathcal I(\bm\eta)=\E[(\nabla_{\bm\eta}\ell)(\nabla_{\bm\eta}\ell)^\top]$. The score for the Bernoulli parameter $\theta$ is $(N_Y-N\theta)/[\theta(1-\theta)]$, with variance $N/[\theta(1-\theta)]$. Because $\nabla_{\bm\eta}\theta=(r,q)^\top$, the chain rule gives
+\begin{equation}
+\mathcal I_Y=\frac{N}{qr(1-qr)}\begin{pmatrix}r^2&qr\\qr&q^2\end{pmatrix}.
+\end{equation}
+The outer product has rank one. For example, the direction $(q,-r)^\top$ is in its null space: an increase in $q$ can be locally compensated by a decrease in $r$, leaving the effective rate unchanged. Increasing $N$ improves estimation of the product, but this equivalence remains.
+
+\subsection{Recording both opportunity and form choice}
+If a relevant opportunity is recorded on each occasion, the joint observation distinguishes three events:
+\begin{align*}
+\Pp(O=0,Y=0)&=1-q,\\
+\Pp(O=1,Y=0)&=q(1-r),\\
+\Pp(O=1,Y=1)&=qr.
+\end{align*}
+The first event identifies the probability of an unavailable meaning; the second and third distinguish selections within an available opportunity. Let $N_O=\sum_{t=1}^N O_t$, and $N_Y$ count target selections. The log likelihood separates into two terms,
+\begin{equation}
+\ell_{O,Y}(q,r)
+=\underbrace{N_O\log q+(N-N_O)\log(1-q)}_{\text{Communicative opportunity}}
++\underbrace{N_Y\log r+(N_O-N_Y)\log(1-r)}_{\text{Form choice given opportunity}}.
+\end{equation}
+The first term depends only on $q$ and the second only on $r$. On the closed parameter space, the maximum-likelihood estimates are $\hat q=N_O/N$ and $\hat r=N_Y/N_O$, with the latter defined for $N_O>0$. The corresponding estimate of $qr$ is $N_Y/N$. The joint population distribution separately identifies $q=\Pp(O=1)$ and $r=\Pp(Y=1\mid O=1)$ when $q>0$.
+
+For interior parameter values, the Fisher information can be computed by the expected negative Hessian. The cross derivative is zero, while
+\begin{align*}
+-\partial_q^2\ell_{O,Y}&=\frac{N_O}{q^2}+\frac{N-N_O}{(1-q)^2},\\
+-\partial_r^2\ell_{O,Y}&=\frac{N_Y}{r^2}+\frac{N_O-N_Y}{(1-r)^2}.
+\end{align*}
+Using $\E[N_O]=Nq$ and $\E[N_Y]=Nqr$ gives
+\begin{equation}
+\mathcal I_{O,Y}=\begin{pmatrix}
+\dfrac{N}{q(1-q)}&0\\[5pt]0&\dfrac{Nq}{r(1-r)}
+\end{pmatrix}.
+\end{equation}
+Both diagonal elements are positive, giving full rank. Thus the observation of opportunities provides an independent information constraint on each process; the local rank criterion is consistent with the explicit global recovery of $q$ and $r$ from the joint distribution \cite{rothenberg}. Known choice rates or interventions with specified likelihoods may supply related identifying information.
+
+\subsection{Finite-sample recovery and implications for permission learning}
+At $N=128$, $q=0.35$ and $r=0.60$, the eigenvalues are 0 and 372.27 for Eq.~(S6.2) and 186.67 and 562.64 for Eq.~(S6.4). For main-text Figure 4, we simulated 4,000 datasets at each of $N\in\{32,64,128,256,512\}$ using these generating rates. The mean absolute error for $\hat r$ was computed over simulated datasets with $N_O>0$. The errors for $\hat q$ and $\widehat{qr}$ used all datasets. With more labeled scenes, the mean absolute error for $q$ decreases from 0.067 at $N=32$ to 0.017 at $N=512$, and for $r$ from 0.121 to 0.029.
+
+When permission is unknown, a consistently absent form can still be explained by prohibition or by very low conditional selection, even when opportunities are observed. Structural cues, comparisons with known permitted expressions, and additional production histories can help distinguish these accounts. A study recording judgments, productions, and communicative scenes could therefore examine how learners' expectations about use relate to what they take to be permitted.
+
+\section{Predictive information and generalization to unseen combinations}
+\label{sec:scb}\label{sec:S7}
+The inference from absence begins with some expectation about the possibility of the missing expression. How could a learner acquire this expectation before encountering the expression itself? Shared distributional contexts are known to provide cues to syntactic categories in child-directed speech \cite{mintz,redington} and artificial-language learning \cite{reeder}; distributional experience also influences generalization across argument structures \cite{wonnacott08}. Our controlled grammar isolates a particular route to such knowledge: two words can have informative predictive histories in common even when their joint occurrence history is empty.
+
+\subsection{Artificial grammars and the origin of the structural signal}
+Each of the thirty independently generated grammars contains three balanced latent categories, with four determiners, twelve nouns, and four continuation tokens per category. Hence each grammar has twelve determiners, thirty-six nouns and twelve continuation tokens. An utterance contains a determiner or neutral frame, a noun, and a continuation. Nine nouns per category occur in determiner frames; the remaining three per category occur only after the neutral initial frame. The latter nine nouns can therefore acquire their own continuation profiles without ever being paired with a determiner.
+
+At test, each of the twelve determiners is paired with each of these nine nouns, giving 108 candidate combinations. The generator supplies the compatibility label: a pairing is compatible when both words belong to the same category. Every queried pairing has zero direct adjacency counts. The design thus separates direct pair memory from evidence derived from the words' independent predictive histories.
+
+The shared-context bridging (SCB) score in main-text Eq.~(3) compares centered and background-weighted continuation probabilities. Writing $\hat p_U(u)$ for the empirical background probability of continuation $u$, we calculate
+\begin{equation}
+s_{\mathrm{SCB}}(D,N)=\sum_{u:\hat p_U(u)>0}
+\frac{[\hat p(u\mid D)-\hat p_U(u)][\hat p(u\mid N)-\hat p_U(u)]}{\hat p_U(u)}.
+\end{equation}
+Centering removes the contribution of a continuation that is simply common throughout the language. The product then detects agreement in the direction and magnitude of the predictive deviations of the two words. Equivalently, the score is the inner product of their centered profiles after division by the square root of the background probabilities.
+
+We can derive the effect of continuation noise on this structural signal. Consider the balanced population grammar with $K$ latent categories, and let $p_k(u)$ be the distribution of category-specific continuations for category $k$. The category-specific supports are disjoint, and the background distribution is $p_U(u)=K^{-1}\sum_k p_k(u)$. If a fraction $\epsilon$ of continuation tokens is drawn independently of category, the continuation distribution associated with category $k$ is
+\begin{equation}
+p(u\mid k)=(1-\epsilon)p_k(u)+\epsilon p_U(u).
+\end{equation}
+Its deviation from the background distribution is $(1-\epsilon)[p_k(u)-p_U(u)]$. The expected product of the two centered profiles therefore contains a factor $(1-\epsilon)^2$. For words in categories $k$ and $l$, the corresponding population SCB score is
+\begin{align*}
+s_{\mathrm{SCB},kl}&=(1-\epsilon)^2\sum_u\frac{[p_k(u)-p_U(u)][p_l(u)-p_U(u)]}{p_U(u)}\\
+&=(1-\epsilon)^2\left(\sum_u\frac{p_k(u)p_l(u)}{p_U(u)}-1\right),
+\end{align*}
+where the sums are over the positive support of $p_U$. If $k=l$, then $p_U(u)=p_k(u)/K$ wherever $p_k(u)>0$, so the sum in parentheses before subtraction equals $K$. If $k\ne l$, the disjoint supports make the sum zero. Therefore,
+\begin{align}
+s_{\mathrm{SCB},\mathrm{within}}&=(K-1)(1-\epsilon)^2,\\
+s_{\mathrm{SCB},\mathrm{between}}&=-(1-\epsilon)^2,\\
+s_{\mathrm{SCB},\mathrm{within}}-s_{\mathrm{SCB},\mathrm{between}}&=K(1-\epsilon)^2.
+\label{eq:scbmargin}
+\end{align}
+Noise attenuates each of the two profiles by the same factor, giving the quadratic dependence in Eq.~\eqref{eq:scbmargin}. The population margin describes the structural signal available in the language. With finite experience, discrimination also depends on how accurately the separate continuation profiles can be estimated.
+
+\subsection{Exposure, noise, and interventions on the predictive signal}
+We evaluated the ability to distinguish compatible and incompatible unseen pairings after 120, 300, 700, 1,500 and 4,000 training utterances across thirty randomized grammars. AUC measures the probability that a compatible pairing receives a higher score than an incompatible one, counting ties as half. It is 0.5 if all scores are tied. Independent grammars constitute the units resampled for the confidence intervals.
+
+At 120 sentences, SCB achieved mean AUC 0.945 (95\% grammar-bootstrap interval [0.931, 0.957]), compared with 0.500 for direct-pair memory. Cosine similarity and $k$-means clustering of continuation profiles also yielded discrimination of the latent categories. The convergence of SCB, cosine similarity and clustering reveals a common computational principle: category-specific predictive relationships contain transferable information about grammatical compatibility. SCB provides an explicit mathematical representation of this information and predicts how it weakens as category-independent noise increases.
+
+To test the contribution of the predictive information directly, we permuted the continuation tokens across generated utterances. The permutation preserves their marginal frequencies and the determiner--noun exposure structure but disrupts the association between the words and their continuations. At 120 sentences the resulting SCB AUC fell to 0.512 (95\% interval [0.493, 0.531]). Thus, the absence of direct pairing experience was held constant while the relevant indirect information was disrupted.
+
+We also varied the fraction $\epsilon$ of category-independent continuations at generation. With 4,000 sentences, SCB retained an AUC of approximately 0.994 at $\epsilon=0.8$ but fell to 0.502 at complete noise ($\epsilon=1$). The permutation control remained near chance across noise levels. Panel A of Figure~\ref{fig:scb} illustrates this effect; panel B compares the estimated population margin with the analytical prediction in Eq.~\eqref{eq:scbmargin}. The empirical margin estimates are based on six generated grammars with 8,000 utterances each. At noise levels 0.20 and 0.80, the estimated within-minus-between margins were 1.903 and 0.111, close to the analytical values 1.920 and 0.120.
+\fig{S1}{\textbf{Category-linked continuations provide information about unseen pairings.} (A) Unseen-combination AUC at 4,000 training sentences as category-independent continuation noise increases. The post-generation permutation preserves marginal frequencies and direct-pair exposure while disrupting shared predictive information. (B) Within-minus-between-category SCB score difference across six grammars with 8,000 utterances each (mean and standard deviation), compared with the analytical margin $K(1-\epsilon)^2$.}{fig:scb}
+
+\subsection{Sequence recognition and structural generalization}
+We tested discrimination with autoregressive gated recurrent unit (GRU) models \cite{cho} with 40 hidden units, trained for 18 epochs on each of six artificial grammars. We compared independently parameterized output weights with a variant sharing input embeddings and output weights. Both models distinguished directly observed regular vocabulary (AUC 1.0). Their mean AUCs for unseen determiner--noun pairs were 0.556 and 0.484, respectively. The comparison illustrates the difference between recognizing previously encountered sequences and recovering grammatical relationships from the separate predictive histories of words.
+
+A complementary distinction can be examined using human statistical-learning data. In the experiment reported by Ordin et al.~\cite{ordin}, participants chose among trained words, phantom words, and nonwords. We verified the choice counts for each of the three contrasts for all 28 participants against the behavioral summaries in the recognition-test archive \cite{ordin-data}. Phantom words were untrained sequences whose adjacent transitional statistics matched those of trained words. Across 28 participants and 2,016 choices, trained words were preferred to phantom words on 55.80\% of trials (95\% participant-bootstrap interval [52.08\%, 59.38\%]). Trained words were preferred to nonwords on 66.22\% of trials, and phantom words to nonwords on 62.95\% of trials. Thus local sequential regularities can contribute to recognition judgments even for some unfamiliar sequences, alongside an advantage for previously encountered words.
+
+The human choices show that local transition statistics contribute to whether a sequence sounds word-like. The controlled grammar identifies a different use of distributional information: linking words that have never occurred together through what each predicts.
+
+\section{Restriction knowledge across judgment and production}
+\label{sec:behavior}\label{sec:S8}
+An expression can be absent from a learner's input even when a related, familiar expression has repeatedly been heard. Previous work on statistical preemption has investigated whether such observations constrain adjective placement \cite{boyd} and argument-structure generalization \cite{brooks}. The experiments of Samara et al.~\cite{samara} allow us to examine the contribution of meaning-matched competition while keeping forms and exposure frequencies comparable. The same archive also contains both judgments and production responses from individual learners, providing an opportunity to ask whether the information expressed in one task helps predict the other.
+
+\subsection{The original manipulation and the restriction measure}
+The five experiments contrast a preemption condition, in which two constructions can express matching meanings, with an entrenchment condition, in which they express distinct meanings. The data comprise 440 participant entries, with 12,760 judgments and 14,080 production responses. We analyzed the 10,792 judgments involving semantically matched items. The entrenchment and preemption groups contribute 43 and 39 entries in Experiment 1, followed by 40 and 40, 40 and 73, 40 and 40, and 40 and 45 in Experiments 2--5.
+
+The critical judgment contrast distinguishes two types of combination that participants did not encounter during training. Novel items contain a word introduced at test; unattested restricted items contain a familiar word that appeared only with the other construction. Attested items appeared during training, whereas alternating items involve words that occurred in both constructions. For participant $i$, define the restriction index
+\begin{equation}
+R_i=\overline J_{i,\mathrm{novel}}-\overline J_{i,\mathrm{restricted}}.
+\end{equation}
+It measures the additional reluctance to generalize a familiar restricted word relative to a word newly encountered at test. Comparing the index between conditions tests the effect of the semantic relationship between constructions when the linguistic exposure counts are matched. We estimated the preemption-minus-entrenchment contrast separately for each experiment, then averaged the contrasts equally, resampling participants within experiment and condition. The main-text Figure 5 reports an equal-experiment mean difference of 0.852 rating points (95\% interval [0.632, 1.073]), with experiment-specific differences of 1.041, 0.797, 0.970, 0.650 and 0.803.
+
+For Experiment 1 the public dataset contains 82 participant entries, and the published study reports 80 participants. We examined all $\binom{82}{2}=3,321$ subsets that retain 80 of those entries to determine how the choice of entries affects the restriction contrast. Across these subsets, the estimated preemption effect ranged from 0.892 to 1.176 rating points. Thus the restriction contrast in Experiment 1 remains positive across these possible exclusions.
+
+\subsection{Linking judgments with production choices}
+A learner's reluctance to extend a particular word may be expressed both in a judgment about the combination and in the choice of an expression when describing a scene. To investigate this relationship, we paired each participant's judgments with their production responses within the corresponding experiment.
+
+We analyzed responses to scenes that called for a familiar restricted word in a construction the learner had never heard with that word. The response had to contain one of the two marked constructions. Across 399 learners, 3,162 responses met these conditions. The outcome indicates whether the learner used the previously unattested combination.
+
+For learner $i$, let $n_i$ be the number of productions analyzed and $k_i$ the number of restricted-combination choices. The models were fitted using a binomial likelihood for $(k_i,n_i)$ with a logistic link. To make the predictor comparison explicit, denote the mean judgment ratings of novel, attested, restricted and alternating items by $J_{i,N},J_{i,A},J_{i,R},J_{i,\mathrm{alt}}$, respectively. The reference linear predictor can be represented as
+\begin{equation}
+\logit p_i=\alpha_{e_i,c_i}+\beta_NJ_{i,N}+\beta_AJ_{i,A},
+\end{equation}
+Here $p_i$ is the predicted probability of a restricted choice and $\alpha_{e_i,c_i}$ is the coefficient for the corresponding experiment-by-condition indicator. The restricted-rating model adds $\beta_RJ_{i,R}$, measuring the contribution of judgments about a combination absent from training. The alternating-rating model instead adds $\beta_{\mathrm{alt}}J_{i,\mathrm{alt}}$, measuring the contribution of judgments about forms heard in both constructions.
+
+We estimated the models by minimizing the negative total binomial log likelihood plus an $L_2$ penalty,
+\[
+-\ell(\boldsymbol\beta)+\frac{\lambda_{\mathrm{reg}}}{2}\|\boldsymbol\beta\|_2^2,\qquad
+\ell(\boldsymbol\beta)=\sum_i\bigl[k_i\log p_i+(n_i-k_i)\log(1-p_i)\bigr].
+\]
+The likelihood is written up to additive constants, and $\boldsymbol\beta$ collects the penalized coefficients. The two possible production choices are weighted by their observed counts $k_i$ and $n_i-k_i$. We used $\lambda_{\mathrm{reg}}=0.1$. Under participant holdout, the model uses penalized experiment-by-condition intercepts. Under experiment holdout, it uses a single unpenalized intercept and a penalized training-condition indicator.
+
+\subsection{Held-out prediction and weighting of learners}
+We evaluated the models by fivefold cross-validation at the participant level, with fold assignment grouped by experiment and training condition. All responses of a given participant are evaluated together. We also withheld entire experiments in turn, using a common training-condition indicator rather than experiment-specific intercepts so that predictions could be made for a new experiment. The change in held-out log probability \cite{gneiting} measures how much the additional judgment information improves prediction of the choices of a learner whose productions were withheld.
+
+For each participant, write $\hat p_{i,0}$ and $\hat p_{i,1}$ for the held-out predicted probabilities under the reference and extended models. The average per-production log-score gain is
+\begin{equation}
+\Delta_i=\frac{1}{n_i}\left[k_i\log\frac{\hat p_{i,1}}{\hat p_{i,0}}+(n_i-k_i)\log\frac{1-\hat p_{i,1}}{1-\hat p_{i,0}}\right].
+\end{equation}
+The binomial combinatorial factor cancels in the score difference. Positive values indicate that the added judgment information increases the geometric mean probability assigned to the learner's observed choices. Participants contributed differing numbers of valid responses. To distinguish the predictive contribution for a typical learner from the contribution for a typical production, we calculate
+\begin{equation}
+\Delta_{\mathrm{person}}=\frac{1}{N_p}\sum_{i=1}^{N_p}\Delta_i,\qquad
+\Delta_{\mathrm{production}}=\frac{\sum_i n_i\Delta_i}{\sum_i n_i},
+\end{equation}
+where $N_p=399$. Both summaries use the same held-out predictions. The 95\% percentile intervals are obtained from 20,000 bootstrap samples of participants together with their counts and predictions.
+
+\begin{table}[H]\centering\small
+\caption{Gains from restricted-combination judgments in predicting held-out production choices. Gains are in nats per production; intervals are 95\% participant-bootstrap intervals.}\label{tab:linked}\label{tab:S2}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Held-out unit & Average & Gain & Lower & Upper\\\midrule
+Experiment & Participant-equal & 0.0322 & 0.0103 & 0.0550\\
+Experiment & Production-weighted & 0.0316 & 0.0099 & 0.0543\\
+Participant & Participant-equal & 0.0365 & 0.0140 & 0.0604\\
+Participant & Production-weighted & 0.0359 & 0.0135 & 0.0598\\\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:linked} shows gains under both weighting schemes and holdout designs. A gain of 0.0365 nats under participant-equal weighting means that the geometric mean probability assigned to the observed choices is about 3.7\% higher when restricted judgments are included.
+
+\begin{table}[H]\centering\small
+\caption{Experiment-specific gains from restricted-combination ratings in production prediction (nats per production).}\label{tab:byexp}\label{tab:S3}
+\begin{tabular}{@{}lrr@{}}\toprule
+Experiment & Experiment held out & Participant held out\\\midrule
+E1 & 0.0030 & -0.0002\\
+E2 & 0.0048 & 0.0056\\
+E3 & 0.0254 & 0.0180\\
+E4 & 0.0961 & 0.1108\\
+E5 & 0.0402 & 0.0744\\\bottomrule
+\end{tabular}
+\end{table}
+When whole experiments were withheld, restriction judgments improved prediction in all five, with the largest gains in Experiments 4 and 5, which use noun constructions (Table~\ref{tab:byexp}). In participant holdout, the mean gain for Experiment 1 was slightly negative.
+
+\begin{table}[H]\centering\small
+\caption{Participant-equal gains from different judgment measures in the participant-held-out production task (nats per production; 95\% participant-bootstrap intervals).}\label{tab:specificity}\label{tab:S4}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Added information & Gain & Lower & Upper\\\midrule
+General ratings over condition & 0.0133 & -0.0017 & 0.0301\\
+Restricted over general ratings & 0.0365 & 0.0140 & 0.0604\\
+Alternating over general ratings & 0.0020 & -0.0063 & 0.0105\\\bottomrule
+\end{tabular}
+\end{table}
+Ratings of alternating items concern words encountered in both constructions. Ratings of restricted items concern familiar words whose use in one of the constructions was absent from training. To ask which judgments carry more information about an individual learner's choices, we compared the two models on the same productions (Table~\ref{tab:specificity}).
+
+Let $\Delta_{i,R}$ and $\Delta_{i,A}$ be the per-production log-score gains of the restricted-rating and alternating-rating models over the common reference for learner $i$, respectively. For each of the 399 learners with linked judgments and productions, the paired contrast is
+\begin{equation}
+ d_i=\Delta_{i,R}-\Delta_{i,A}.
+\end{equation}
+Because the two models share a reference, $d_i$ is also the difference in their mean log probabilities for the learner's observed choices. We obtained 95\% percentile intervals by jointly resampling the two predictions and eligible production counts for each learner in 20,000 participant bootstrap samples. The production-weighted estimate weights $d_i$ by the learner's eligible production count.
+
+The participant-equal advantage for restricted ratings was 0.0345 nats per production (95\% paired interval [0.0140, 0.0566]) under participant holdout and 0.0311 ([0.0099, 0.0532]) under experiment holdout. The production-weighted advantages were 0.0339 ([0.0135, 0.0557]) and 0.0307 ([0.0097, 0.0524]), respectively. Judgments of restricted combinations thus carry more information about these choices than judgments of familiar alternating forms.
+
+The observed behavior gives these comparisons a scale (Figure~\ref{fig:judgmentcurve}). In the entrenchment condition, learners whose mean restricted-combination rating was near three used the restricted form in about 48\% of their eligible productions. Among learners whose mean rating was near five, that proportion was about 94\%. The points average participants' observed proportions within rating bins.
+
+The curves in Figure~\ref{fig:judgmentcurve} describe how predicted production choices vary with learners' judgments of restricted combinations. For each learner we used the model fitted without their responses to estimate their production probability at different acceptability ratings, keeping their experiment, training condition, and other ratings unchanged. Averaging these probabilities within each condition shows the relationship with the restricted-combination rating after accounting for the other predictors. In all five models, higher ratings predicted higher probabilities of producing the combination (coefficients of 1.16 to 1.27 on the logit scale).
+
+\fig{S2}{\textbf{Restriction judgments and production choices.} The two panels show entrenchment and preemption participants separately. Circles show the participant-equal mean proportion of restricted productions within rating bins centered at integer scores from 1 to 5, plotted at the bin's actual mean restriction rating; labels indicate the number of participants. Curves show standardized probabilities from the participant-held-out restricted-rating model, evaluated at each rating value while preserving every participant's experiment, condition and other judgment ratings and then averaging within condition. Dotted portions extend into ranges beyond the means of the bins with at least ten learners. The curves describe the fitted cross-task relationship and the points describe observed behavior.}{fig:judgmentcurve}
+
+\subsection{Condition-dependent use of the judgment scale}
+A participant's judgments may reflect both knowledge about a construction and how the participant uses a rating scale. Differences between training conditions could therefore affect several item classes at once. In the raw scores, the preemption-minus-entrenchment contrast in the difference between novel and attested ratings is $-1.006$ rating points (95\% bootstrap interval [$-1.194,-0.815$]). We examined the contribution of response-scale variation using ordinal threshold models \cite{mccullagh}.
+
+For an ordinal rating with five categories, four ordered thresholds separate adjacent response categories. The reference model gives each condition its own four thresholds, allows shared effects of item class, and includes a condition effect specific to unattested restricted combinations. The expanded model additionally allows condition effects for novel and alternating items. These added effects test whether differences specific to those classes carry predictive information after accommodating condition-dependent scale thresholds and the targeted restriction effect. Models were evaluated using eight participant folds within each experiment. The experiment-equal predictive gain from the expanded model was 0.0020 nats per judgment (95\% bootstrap interval [$-0.0008,0.0048$]).
+\fig{S3}{\textbf{Additional item-class shifts after allowing for condition-specific rating thresholds.} Points give the held-out ordinal log-score gain from additional condition effects for novel and alternating items, relative to a model with condition-specific thresholds and an effect for unattested restricted items. Intervals are participant-bootstrap 95\% intervals within experiments; the pooled estimate weights experiments equally. The dashed line denotes zero gain.}{fig:ordinal}
+\begin{table}[H]\centering\small
+\caption{Predictive gains from allowing additional condition effects for novel and alternating items in the ordinal judgment model (nats per judgment; 95\% participant-bootstrap intervals within experiment).}\label{tab:ordinal}\label{tab:S5}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Experiment & Gain & Lower & Upper\\\midrule
+E1 & 0.0021 & -0.0048 & 0.0097\\
+E2 & 0.0061 & -0.0033 & 0.0162\\
+E3 & 0.0011 & -0.0024 & 0.0051\\
+E4 & 0.0009 & -0.0036 & 0.0053\\
+E5 & -0.0004 & -0.0052 & 0.0040\\
+Experiment-equal & 0.0020 & -0.0008 & 0.0048\\\bottomrule
+\end{tabular}
+\end{table}
+Once the model allowed condition-dependent thresholds and an effect on restricted combinations, the novel and alternating items contributed little additional predictive information (Figure~\ref{fig:ordinal} and Table~\ref{tab:ordinal}). The judgment pattern is consistent with a condition effect concentrated on restricted combinations. Judgments of these combinations also carry information about what the same learners produce.
+
+\subsection{Implications for testing context refinement}
+Training in Experiments 1--5 consisted of 192, 192, 384, 168 and 168 trials, including 64, 64, 128, 56 and 56 exposures to restricted items, respectively. These counts were fixed within experiment, and the experiments differed in other features of their designs. To test Proposition 2, a future experiment could hold the number of observations fixed and redistribute target omissions across contexts with independently varying local rates. Within such a design, separate observations of opportunity and choice would help characterize the usage conditions about which learners acquire information.
+
+\section{Context-dependent variation in naturalistic language}
+\label{sec:corpus}\label{sec:S9}
+One family may frequently use a noun to refer to an individual object, while another often uses the same noun to discuss a substance or a category. These differences in intended reference can generate different article-use rates for the same word. We examine whether article use varies systematically across recording sources when the noun, grammatical number, and syntactic role are held comparable.
+
+\subsection*{Corpus construction and units of observation}
+We used gold annotations from the training, development and test partitions of UD-English-CHILDES \cite{yang}, which brings together CHILDES transcripts \cite{macwhinney} with Universal Dependencies annotation \cite{nivre}. The data cover eleven families in the Braunwald, Brown, Kuczaj, Providence, Thomas and Weist corpora. Adult speech includes parents, investigators, grandparents, caretakers and relatives, while child speech consists of the target child's utterances.
+
+The analysis is restricted to alphabetic common-noun lemmas longer than one character. For each noun token we record whether it has a dependent with relation \texttt{det}, part-of-speech tag \texttt{DET} and lemma \textit{a} or \textit{the}; the lemma \textit{a} also includes \textit{an}. The binary observation therefore indicates article presence or absence. Grammatical number is obtained from the noun tags \texttt{NN} and \texttt{NNS}, with anomalous or unspecified tags assigned to an unknown category. Syntactic roles are grouped into subject (\texttt{nsubj}/\texttt{csubj}), object (\texttt{obj}/\texttt{iobj}), root and other roles. Adult speech contains 11,030 singular and 1,982 plural noun tokens; child speech contains 12,293 singular and 1,841 plural noun tokens.
+
+We group tokens by noun lemma, grammatical number and dependency role. Each such stratum represents comparable observed lexical and grammatical conditions. Differences between families in the relative amounts of different nouns, or in their grammatical roles, could otherwise produce differences in pooled article frequencies without any variation within these conditions. Family-by-stratum cells are the units used to examine source variation and complete absence.
+
+\subsection*{Predictive comparison across sources}
+We compared a reference model that incorporates uncertainty about lexical article-use rates and rates conditional on grammatical number and dependency role with a source-varying model that additionally averages over a source-specific rate drawn around the uncertain reference mean. The lexical and grammatical information is common to both models. Shared priors and concentration parameters, including the shrinkage controlling local variation, are estimated using adult training speech. This comparison examines whether allowing source-specific usage variation improves the description of new groups of observations after accounting for the reference information.
+
+Uses of the same noun within a family may share a usage tendency. To represent this dependence, we evaluate their probabilities together while allowing their local article-use rate to remain uncertain. Let $y_{sf}$ of $n_{sf}$ noun occurrences in grammatical stratum $s$ and held-out family $f$ contain an article. Write $\theta_{sf}$ for the latent local rate and $\mathcal D_{\mathrm{train}}$ for the fitting data. The probability of an ordered binary group conditional on this rate has factor $\theta_{sf}^{y_{sf}}(1-\theta_{sf})^{n_{sf}-y_{sf}}$. Marginal prediction integrates this factor over the uncertainty about $\theta_{sf}$ given the training data, including uncertainty in the common reference. For a count representation the corresponding factor is multiplied by $\binom{n_{sf}}{y_{sf}}$, which cancels in comparisons using the same count representation. This expression explains why joint prediction is sensitive to a shared local rate: a group with several omissions can be assigned a higher probability if the model admits a low rate for that source. For the fitted model, let $\widehat\mu_w=(K_w+a)/(N_w+a+b)$ be the smoothed rate for noun $w$ in the adult fitting data, with $K_w$ article uses among $N_w$ tokens and a fitted $\Beta(a,b)$ prior. For the corresponding grammatical stratum $s$, the reference distribution is
+\[
+U_s\sim\Beta\bigl(\lambda\widehat\mu_w+K_s,\ \lambda(1-\widehat\mu_w)+N_s-K_s\bigr),
+\]
+where $K_s,N_s$ are the fitting counts for that stratum. The reference uses $U_s$ directly in a held-out cell. The source-varying model draws its local rate as $\theta_{sf}\mid U_s\sim\Beta(\kappa U_s,\kappa(1-U_s))$ before evaluating that cell. The fitted concentrations $\lambda$ and $\kappa$ maximize their respective conditional scores on family-withheld cells within the adult training set. For the source-varying score, we integrate out $\theta_{sf}$ using a Beta-function ratio and average over $U_s$ by Gaussian quadrature.
+
+For each validation fold, the held-out family or corpus was removed before estimating the reference distributions, concentration parameters and other hyperparameters. Nouns were eligible for evaluation if they occurred at least eight times in the adult training data. We considered the original seven-family/four-family split, all eleven leave-one-family-out evaluations, and all six leave-one-corpus-out evaluations. In the corpus-level design, every family in the held-out recording collection was removed together. Models were fitted on the corresponding adult training speech and evaluated separately on adult and child speech from the held-out source.
+
+For each source, the predictive score sums the gains in cell-level joint marginal log probability relative to the reference and divides by the number of evaluated noun tokens. The cell is the family-by-lexical-and-grammatical stratum (within each speaker group); a corpus-level score aggregates these same cell-level log probabilities across its held-out families. Source-equal means weight each family or corpus equally; token-weighted means weight by the number of evaluated tokens. The 95\% percentile intervals are obtained by resampling families or corpora, along with their total log-score gains and token counts. This retains the relevant source-level structure during uncertainty estimation.
+\begin{table}[H]\centering\small
+\caption{Gains from source-dependent rates in leave-one-family-out article-use prediction (nats per noun token; 95\% family-bootstrap intervals).}\label{tab:families}\label{tab:S6}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Speech & Average & Gain & Lower & Upper\\\midrule
+Adult & Family-equal & 0.0123 & 0.0096 & 0.0150\\
+Adult & Token-weighted & 0.0123 & 0.0091 & 0.0155\\
+Child & Family-equal & 0.0162 & 0.0110 & 0.0216\\
+Child & Token-weighted & 0.0171 & 0.0107 & 0.0233\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{Gains from source-dependent rates in leave-one-corpus-out article-use prediction (nats per noun token; 95\% corpus-bootstrap intervals).}\label{tab:corpora}\label{tab:S7}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Speech & Average & Gain & Lower & Upper\\\midrule
+Adult & Corpus-equal & 0.0129 & 0.0105 & 0.0153\\
+Adult & Token-weighted & 0.0123 & 0.0098 & 0.0154\\
+Child & Corpus-equal & 0.0168 & 0.0113 & 0.0229\\
+Child & Token-weighted & 0.0167 & 0.0109 & 0.0221\\\bottomrule
+\end{tabular}
+\end{table}
+Tables~\ref{tab:families} and \ref{tab:corpora} show positive average gains in both speaker groups under both weighting schemes. The source-varying model improves the joint score in all eleven held-out families and all six held-out corpora in these comparisons. The estimated gains are larger for child speech. Evaluating at both source levels examines whether the observed predictive benefit extends beyond individual families and across recording collections.
+
+\subsection*{Conditional randomization and the clustering of absence}
+A predictive advantage for a source-varying model suggests that source heterogeneity helps explain the data. We additionally ask whether the empirical distribution directly exhibits the kind of clustering of omissions relevant to the theory. To do this, we construct a homogeneous-use reference within each stratum, fixing the lexical and grammatical margins while removing systematic source differences.
+
+Let $s$ index a word-by-number-by-role stratum and $f$ a family. Denote by $n_{sf}$ the retained noun count and by $y_{sf}$ its article count, and write
+\begin{equation}
+\hat p_s=\frac{\sum_f y_{sf}}{\sum_f n_{sf}}
+\end{equation}
+for the pooled article-use rate. Retained strata contain at least two families contributing at least two noun tokens each, at least eight noun tokens in total, and both article-bearing and article-free observations. Thus $0<\hat p_s<1$. The dispersion statistic sums the Pearson contributions across retained family cells,
+\begin{equation}
+D=\sum_s\sum_f\frac{(y_{sf}-n_{sf}\hat p_s)^2}{n_{sf}\hat p_s(1-\hat p_s)}.
+\end{equation}
+A large value indicates that the family-specific article counts deviate substantially from those predicted by a common rate. The complete-absence statistic is
+\begin{equation}
+T_0=\sum_s\sum_f\ind\{y_{sf}=0\},
+\end{equation}
+with both sums restricted to eligible family--stratum cells. This statistic describes the number of groups in which all observed noun tokens lack an article.
+
+For the randomization reference, the total article count in each stratum and each family's noun count are held fixed. The articles are randomly reallocated among the families using multivariate hypergeometric allocation. Specifically, if $K_s=\sum_f y_{sf}$ and $N_s=\sum_f n_{sf}$, the probability of an admissible count vector $(y_{sf})_f$ under the reference is $\prod_f\binom{n_{sf}}{y_{sf}}/\binom{N_s}{K_s}$. We calculate $D$ and $T_0$ after each of 1,999 reallocations and compare the observed statistics with the resulting null distributions. This is a conditional randomization under exchangeability of article locations within the stratum, given the fixed margins.
+
+In adult speech the comparison covers 188 strata and 805 source cells. The observed dispersion is 1,003.55, compared with a null expectation of 654.73. In child speech, 210 strata and 854 source cells give an observed dispersion of 1,007.02, compared with 687.35 under the reference. Both dispersion tail probabilities are $p=0.0005$. Complete absence is also more frequent than expected: 195 versus 170.23 cells in adult speech (95\% null range 158--183, $p=0.0005$), and 295 versus 273.12 cells in child speech (95\% null range 258--287, $p=0.0020$). These are the comparisons illustrated in main-text Figure 6g.
+
+The predictive comparison shows that variation across sources helps account for speech from new families and corpora. The randomization locates a particular feature of that variation: omissions cluster within sources even when lexical and grammatical composition are held fixed. Identifying when successive observations share a topic, an intended meaning, or a preference for a particular form would help explain how learners divide their experience into contexts.
+
+\subsection{Four-family comparison with progressively stronger controls}\label{sec:S9.1}
+A source-dependent model can appear beneficial if the reference model omits relevant lexical or grammatical information. To investigate how the estimated contribution changes as those controls become more informative, we used the same original split of seven training families and four test families throughout the following comparisons.
+
+This split comprises 12,514 adult training and development utterances, 4,567 held-out adult utterances and 4,992 held-out child utterances. Evaluation on eligible familiar nouns covers 2,150 adult tokens (238 lemmas) and 2,161 child tokens (233 lemmas). Under the lexical-rate reference for this split, the fitted global prior is $\Beta(1.09,1.54)$ and the local concentration is $\kappa=5.86$.
+
+A reference using a single point estimate of the rate of each word provides a starting point. Relative to this reference, the source-varying model improves the mean score by 0.0424 nats per noun token for adult speech and 0.0250 for child speech. However, a point estimate ignores uncertainty about lexical rates. Integrating this uncertainty gives a stronger reference, and including dependency role further accounts for grammatical influences on usage. Table~\ref{tab:controls} shows the source-variation gains under these controls.
+\begin{table}[H]\centering\small
+\caption{Source-variation gains for the four-family test split under progressively stronger lexical and dependency-role reference models (nats per noun token; 95\% word-bootstrap intervals).}\label{tab:controls}\label{tab:S8}
+\begin{tabularx}{\linewidth}{@{}lXrrr@{}}\toprule
+Speech & Control & Gain & Lower & Upper\\\midrule
+Adult & Lexical uncertainty & 0.0162 & 0.0081 & 0.0246\\
+Child & Lexical uncertainty & 0.0123 & 0.0012 & 0.0250\\
+Adult & Lexical + dependency role & 0.0155 & 0.0068 & 0.0246\\
+Child & Lexical + dependency role & 0.0104 & 0.0014 & 0.0194\\\bottomrule
+\end{tabularx}
+\end{table}
+The estimated advantage of the source component is smaller relative to the stronger reference models, indicating the importance of accounting for shared lexical uncertainty and grammatical conditions. We also examine how the gain is distributed across the four test families rather than relying on a single pooled estimate.
+\begin{table}[H]\centering\small
+\caption{Family-specific source-variation gains for the four-family test split relative to the lexical-uncertainty reference (nats per noun token).}\label{tab:fourfamily}\label{tab:S9}
+\begin{tabular}{@{}lrr@{}}\toprule
+Held-out family & Adult gain & Child gain\\\midrule
+Emma & 0.0157 & -0.0052\\
+Eve & 0.0166 & 0.0119\\
+Thomas & 0.0172 & 0.0246\\
+Violet & 0.0038 & 0.0054\\\bottomrule
+\end{tabular}
+\end{table}
+In this comparison, the point estimates for adult speech are positive in all four test families, whereas the gains for child speech vary, with a negative estimate for Emma (Table~\ref{tab:fourfamily}). Such heterogeneity motivates the wider validation over families and corpora above.
+
+Finally, we include grammatical number along with dependency role and lexical identity in the reference. The source-varying model continues to show positive average gains (Table~\ref{tab:fullcontrols}). These successive comparisons clarify how much predictive benefit remains when increasingly specific observed properties are controlled.
+\begin{table}[H]\centering\small
+\caption{Source-variation gains for the four-family test split after accounting for lexical identity, grammatical number and dependency role (nats per noun token; 95\% bootstrap intervals over held-out families).}\label{tab:fullcontrols}\label{tab:S10}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Speech & Gain & Lower & Upper\\\midrule
+Adult & 0.0124 & 0.0102 & 0.0136\\
+Child & 0.0078 & 0.0027 & 0.0137\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prolonged absence, changing environments, and the transfer of usage knowledge}
+\label{sec:extensions}\label{sec:S10}
+The preceding source-level analyses establish that variation in usage can improve prediction of naturalistic speech. The theoretical account, however, depends specifically on the probability of prolonged absence, and therefore on the way low usage rates are represented. We first examine this property of the fitted models and then consider whether usage tendencies persist or change over time. The final subsection returns to a complementary question: how can a learner acquire expectations about the usage of a word from experience with other words?
+
+\subsection{Can the model predict complete absence in natural speech?}\label{sec:S10.1}
+A model can predict typical observations reasonably well while assigning too much or too little probability to rare observation histories. This distinction is especially relevant here because the evidence laws in Section~\ref{sec:joint} depend on how easily a long omission history can be explained under permission. We therefore assessed the ability of the lexical Beta reference and the source-varying model to predict article-free subsets within individual word--source cells.
+
+Let a cell contain $N$ noun occurrences, of which $K$ have articles. For $1\leq n\leq N$, consider selecting $n$ occurrences uniformly without replacement. The probability that all selected tokens lack an article is
+\begin{equation}
+P_0(n)=\frac{\binom{N-K}{n}}{\binom Nn},
+\label{eq:subset}
+\end{equation}
+where the numerator is zero if $n>N-K$. The denominator counts every possible subset of size $n$; the numerator counts those drawn entirely from the article-free tokens. This quantity is calculated directly from the observed cell and provides a finite-population measure of the probability of complete absence. The event is defined by a random subset of a word--source cell; the following temporal analysis examines ordered observations.
+
+Figure~\ref{fig:absence} compares these observed subset probabilities with the predictions of the lexical Beta and source-varying models. At a subset size of sixteen, the observed mean, source-varying prediction and lexical Beta prediction are, respectively, 0.0914, 0.1022 and 0.0468 in adult speech, and 0.0542, 0.1407 and 0.0803 in child speech. The comparison includes 24 eligible adult and 28 eligible child word--source cells. The source-varying model provides a close approximation to the observed adult mean, while in child speech it assigns considerably more probability to complete absence than is observed. The lexical Beta reference is closer to the observed child mean.
+
+To ask how closely the models describe complete absence within each cell, we compare their Brier scores \cite{gneiting}. In a binary-event prediction, the Brier loss is the squared difference between the predicted event probability and its indicator; lower loss is better. For a random subset with empirical absence probability $p$, the expected loss at predicted probability $\hat p$ is $p(1-p)+(\hat p-p)^2$. The common first term cancels when comparing models, so differences in squared errors of the predicted probabilities also express Brier-score differences. The reported gain is the reduction in loss relative to the lexical Beta reference. Uncertainty is estimated by resampling words.
+\begin{table}[H]\centering\small
+\caption{Brier-score improvement for the source-varying model relative to the lexical Beta reference in predicting article-free subsets of sixteen noun tokens (95\% word-bootstrap intervals).}\label{tab:brier}\label{tab:S11}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Speech & Brier-score gain & Lower & Upper\\\midrule
+Adult & 0.0095 & -0.0157 & 0.0428\\
+Child & -0.0207 & -0.0468 & 0.0013\\\bottomrule
+\end{tabular}
+\end{table}
+\fig{S4}{\textbf{Probability that a random subset of noun tokens from the same word--source cell contains no articles.} The curves compare observed article-free subset probabilities with predictions from the lexical Beta and source-varying models, separately for adult and child speech. At sixteen tokens the source-varying model approximates the adult mean more closely but overestimates the child mean.}{fig:absence}
+Both intervals for the Brier-score gains span zero (Table~\ref{tab:brier}). The overestimation of the mean probability of article-free subsets in child speech draws attention to the circumstances in which multiple omissions arise together. A low rate may characterize an entire recording source or persist during particular periods of conversation. The recorded order of utterances offers another way to examine whether the timing of observations carries information about these changing usage conditions.
+
+\subsection{Does the recorded temporal order carry additional information?}\label{sec:S10.2}
+A family's overall usage rate may summarize observations occurring over many different conversations and stages of development. Nearby utterances may share a topic, speaker or pragmatic state, so their usage probabilities could also share a short-term component. To examine this possibility, we asked whether the recorded ordering of noun occurrences provides predictive information beyond the pooled occurrence frequencies.
+
+We ordered tokens by source, age, sentence identifier and token position. We used a renewal model, related to constant-hazard change-point models \cite{adams}, in which a local usage rate persists over successive observations and is redrawn with probability $h$ at each step. The reset probability controls how strongly previous observations inform predictions about the current local rate. Among the candidate values examined, $h=0.05$ gave the best predictive performance on the training data.
+
+We compared the predictive score of the recorded order with those of 999 unrestricted random permutations. This comparison preserves the set of observed outcomes while disrupting their ordering. In both adult and child speech the recorded ordering lies in the upper tail of the permutation distribution ($p=0.001$; Figure~\ref{fig:order}). This indicates that the ordering contains information that the renewal model can exploit.
+
+To assess how much of the recorded order's advantage remains once age composition is preserved, we permuted observations within six-month age intervals. The permutation tail probabilities were $p=0.056$ for adult speech and $p=0.074$ for child speech. The smaller score differences point to changes across developmental ages as an important source of temporal information. They also raise the question of how shorter-term changes in communicative circumstances influence successive omissions.
+\fig{S5}{\textbf{Additional predictive information in the recorded ordering of article-use observations.} Bars show the excess of the recorded-order log score over the permutation mean. Unrestricted permutations disrupt developmental and local ordering; permutations within six-month age intervals preserve broad age-related composition. Labels give permutation tail probabilities.}{fig:order}
+
+\subsection{A renewal model of persistent and changing usage environments}
+\label{sec:renewal}\label{sec:S10.3}
+The main theory distinguishes observations that share a persistent local usage rate from observations that sample independently varying rates. In real communication a context may persist for several utterances, then change because a new topic or communicative need arises. The learner need not observe the boundaries of such contexts explicitly. We therefore consider an extension in which a local rate persists for a random number of occasions before being replaced by an independently drawn rate. The model connects persistent uncertainty with repeated sampling of new environments and lets us ask how the persistence of those environments shapes the probability of prolonged absence.
+
+\subsubsection*{The generative process and the renewal equation}
+Work conditional on permission. Each newly initiated segment draws an effective rate $\theta\sim\Beta(a,b)$, with $a,b>0$. Conditional on that rate, observations within the segment are independent Bernoulli emissions. After each occasion, with probability $h\in(0,1)$ the current rate is replaced by an independent draw, and with probability $c=1-h$ it persists. The resets are independent of the rate and emissions. A sequence begins with a newly drawn rate. Write
+\begin{equation}
+m_k=\E[(1-\theta)^k]=\frac{\Bfun(a,b+k)}{\Bfun(a,b)},\qquad m_0=1,
+\end{equation}
+for the probability of $k$ omissions conditional on sharing one persistent rate. Write $L_n$ for the probability of $n$ consecutive omissions under the entire renewal process, with $L_0=1$.
+
+There are two ways for the first segment to contribute to an omission history. It may persist across all $n$ observations, a case with probability $c^{n-1}$ and conditional omission likelihood $m_n$. Alternatively, its first reset occurs after observation $k$, where $1\leq k<n$. That case has probability $hc^{k-1}$; the first $k$ emissions contribute a factor $m_k$, and the remaining $n-k$ observations begin afresh under the same renewal process, contributing $L_{n-k}$. Summing over these disjoint events gives
+\begin{equation}
+L_n=c^{n-1}m_n+h\sum_{k=1}^{n-1}c^{k-1}m_k L_{n-k},\qquad n\geq1.
+\label{eq:renewal}
+\end{equation}
+The equation expresses the role of hidden context boundaries. Each term corresponds to a possible duration of the first persistent usage environment; subsequent environments are included recursively.
+
+\subsubsection*{The generating function}
+To study long histories, it is convenient to transform the recurrence into a relation between generating functions. Define
+\begin{equation}
+M(t)=\sum_{k=0}^{\infty}m_k t^k,
+\qquad F(z)=\sum_{n=0}^{\infty}L_n z^n.
+\end{equation}
+Using $(x)_k=x(x+1)\cdots(x+k-1)$ for the rising factorial, with $(x)_0=1$, we have $m_k=(b)_k/(a+b)_k$. Hence
+\begin{equation}
+M(t)={}_2F_1(1,b;a+b;t),
+\end{equation}
+where ${}_2F_1$ is the Gaussian hypergeometric function. This function appears because integrating over persistent Beta-distributed rates yields the sequence of omission probabilities $m_k$.
+
+Multiplying Eq.~\eqref{eq:renewal} by $z^n$ and summing over $n\geq1$ turns the convolution into a product:
+\begin{equation}
+F(z)-1=\frac{M(cz)-1}{c}+\frac{h}{c}[M(cz)-1][F(z)-1].
+\end{equation}
+Solving for $F$ yields
+\begin{equation}
+F(z)=\frac{cM(cz)}{1-hM(cz)}.
+\label{eq:renewalGF}
+\end{equation}
+The identity holds first as a power-series identity near zero and then on its domain of analytic continuation. Its numerator represents the omission behavior of a persistent segment, while the denominator reflects the possibility of successive renewals.
+
+\subsubsection*{The transition between two mechanisms of prolonged absence}
+The tail of $m_k$ follows from the Beta-function ratio: $m_k\sim [\Gamma(a+b)/\Gamma(b)]k^{-a}$. Thus $M(t)$ has radius of convergence one, and its value at the positive boundary is finite exactly when $a>1$. A direct way to evaluate that value is to use the nonnegative series inside the expectation. For $0\leq t<1$,
+\begin{equation}
+M(t)=\E\left[\frac{1}{1-t(1-\theta)}\right].
+\end{equation}
+By monotone convergence,
+\begin{equation}
+M(1)=\E[\theta^{-1}]=
+\begin{cases}
+\dfrac{a+b-1}{a-1},& a>1,\\[5pt]
++\infty,&0<a\leq1.
+\end{cases}
+\end{equation}
+The finite expression follows from $\Bfun(a-1,b)/\Bfun(a,b)$. Because $M(0)=1$ and $M(t)$ strictly increases on $[0,1)$, the denominator in Eq.~\eqref{eq:renewalGF} first vanishes on this interval exactly when $hM(1)>1$. The critical reset rate is therefore
+\begin{equation}
+h_c=\begin{cases}
+\dfrac{a-1}{a+b-1},&a>1,\\[5pt]
+0,&a\leq1.
+\end{cases}
+\label{eq:renewalcritical}
+\end{equation}
+For $0<h<h_c$, the denominator has no zero for $|cz|<1$, since $|hM(cz)|\leq hM(|cz|)<1$. The boundary of convergence of the persistent-segment series is then the dominant singularity. For $h>h_c$, there is a unique positive $t_*\in(0,1)$ satisfying $hM(t_*)=1$. This is a simple zero of the denominator, because $M'(t_*)>0$. The coefficient sequence $m_k$ is strictly positive for all $k$, so the triangle inequality is strict for complex points on $|t|=t_*$ other than $t_*$ itself. Consequently, the positive real pole at $z=t_*/c$ is the unique dominant singularity. At a positive critical threshold the pole meets the convergence boundary.
+
+Below the threshold, long persistent segments with unusually low usage rates govern the long-run probability of absence: the power-law factor from the Beta mixture multiplies $c^n$. Above the threshold, successive renewals govern the exponential decay rate through the root $t_*$. The Beta shape parameters determine the prevalence of very low rates and hence the location of the threshold. The renewal rate determines which of the two mechanisms dominates.
+
+\subsubsection*{Coefficient asymptotics away from the critical point}
+For completeness, the two noncritical regimes can be derived directly from Eq.~\eqref{eq:renewalGF}. This calculation provides an explicit justification of the long-run mechanisms described above.
+
+For the subcritical case, $a>1$ and $hM(1)<1$. Set $Q=M(1)$ and define the probability mass sequence $p_j=m_j/Q$ on nonnegative integers. It satisfies $p_j\sim K(j+1)^{-a}$ for some $K>0$. The generating function has the expansion
+\begin{equation}
+F(z)=c\sum_{k\geq1}h^{k-1}M(cz)^k.
+\end{equation}
+For each fixed $k$, the $k$-fold convolution of $p$ satisfies $p^{*k}_n\sim k p_n$. To see this, for $k=2$ split the convolution sum into the two endpoints, $j\leq J$ and $n-j\leq J$, and the middle. At either endpoint $p_{n-j}/p_n\to1$ for fixed $j$. The middle sum divided by $p_n$ is bounded by a constant times $\sum_{j>J}p_j$, using the power-law bounds on the half of the indices with $n-j\geq n/2$ and symmetry for the other half. It vanishes as $J\to\infty$. Thus the two endpoint contributions give $2p_n$. Induction by convolving with $p$ gives the result for fixed $k$: the already convolved distribution has total mass one and asymptotic tail $(k-1)p_n$, so its two endpoint contributions are $1$ and $k-1$ times $p_n$; the middle is controlled by summable power-law tails in the same manner.
+
+To justify taking this limit in the series over $k$, note that in any $k$-tuple of nonnegative integers summing to $n$, at least one index is at least $n/k$. Summing over which index is large and bounding its probability, while summing the other indices over their entire supports, gives
+\begin{equation}
+p^{*k}_n\leq k\sup_{j\geq n/k}p_j\leq K' k^{a+1}p_n,
+\end{equation}
+for a constant $K'$ independent of $n,k$. The last inequality uses upper and lower bounds proportional to $(j+1)^{-a}$ and $(n+1)^{-a}$. The resulting polynomial in $k$ is summable against the geometric factor $(hQ)^{k-1}$. Therefore,
+\begin{align*}
+\frac{L_n}{c^{n+1}m_n}
+&=\sum_{k\geq1}(hQ)^{k-1}\frac{p^{*k}_n}{p_n}\\
+&\longrightarrow\sum_{k\geq1}k(hQ)^{k-1}=\frac{1}{(1-hQ)^2}.
+\end{align*}
+In particular,
+\begin{equation}
+L_n\sim\frac{c^{n+1}}{[1-hM(1)]^2}\frac{\Gamma(a+b)}{\Gamma(b)}n^{-a},\qquad 0<h<h_c.
+\end{equation}
+This form displays the product of the persistence-dependent exponential and the rare-low-rate power law.
+
+For the supercritical case, let $t_*$ be the root above and set $z_*=t_*/c$. Since $M(c)<1/(1-c)=1/h$ for the continuous Beta rate distribution, $t_*>c$ and $z_*>1$. The pole therefore gives exponential decay rather than growth. Expanding the denominator near $z_*$ gives
+\begin{equation}
+F(z)=\frac{c}{h^2t_*M'(t_*)}\frac{1}{1-z/z_*}+\text{a function analytic near }z_*.
+\end{equation}
+The pole is isolated and unique on its circle of convergence; subtracting its principal term leaves a function analytic on a disk of some radius larger than $z_*$, because $t_*<1$ and the remaining zeros of the analytic denominator are isolated. Coefficient extraction then gives
+\begin{equation}
+L_n\sim\frac{c}{h^2t_*M'(t_*)}\left(\frac{c}{t_*}\right)^n,\qquad h>h_c.
+\end{equation}
+At $h=h_c>0$, the pole reaches the convergence boundary. The coefficients at the critical point call for a separate asymptotic analysis.
+
+There is a mathematical parallel between the competition of boundary and pole contributions here and condensation-related regimes in selection--mutation models \cite{kingman,dereich}. In the present setting, the transition describes the circumstances responsible for an extended absence: unusual but persistent low-usage segments, or the collective effect of repeated context renewals. The transition provides a quantitative hypothesis for studying the temporal structure of linguistic experience. Estimating the persistence of communicative environments and the distribution of rare-use states would help reveal which mechanism governs prolonged absence in natural speech.
+
+\subsection{Transferring usage knowledge across words}
+\label{sec:transfer}\label{sec:S10.4}
+The artificial-grammar results in Section~\ref{sec:scb} show that shared predictive continuations can provide structural evidence for a combination that has never been observed. Estimating how often a form will occur in natural language poses a distinct prediction problem. A word can share distributional properties with other words while appearing in different communicative circumstances. We therefore ask whether the same type of short continuation information provides transferable knowledge about article-use rates.
+
+\subsubsection*{Predictive representation and held-out task}
+We represented 287 nouns occurring at least eight times in adult training speech using features for the first and second following words, including an end-of-utterance marker. The profiles were derived from the gold-annotated adult training and development partitions. We retained position-specific features occurring at least five times, yielding 203 features. Counts for each feature were divided by the square root of its overall frequency, so that a shared uncommon continuation could carry greater weight than a similarly sized count of a common continuation. Each noun's resulting profile was normalized to unit length.
+
+The task asks how experience with familiar nouns informs expected use for nouns whose article-use labels are withheld. For a fitting noun $j$ with article count $K_j$ among $N_j$ tokens, its Beta$(1,1)$-smoothed rate is $\tilde\theta_j=(K_j+1)/(N_j+2)$. Let $s_{ij}$ be the cosine similarity between the profiles of a held-out noun $i$ and a fitting noun $j$. For a candidate similarity power $\gamma$, the transferable estimate is a weighted mean of the fitting rates, with weights proportional to $s_{ij}^{\gamma}$. This estimate is shrunk toward the token-weighted pooled rate of the fitting nouns. With a shrinkage weight $\lambda$ on the pooled rate, the prediction can be written
+\begin{equation}
+\hat\theta_i=(1-\lambda)\frac{\sum_j s_{ij}^{\gamma}\tilde\theta_j}{\sum_j s_{ij}^{\gamma}}+\lambda\hat\theta_{\mathrm{pool}}.
+\end{equation}
+When there is no positive profile overlap with fitting nouns, the prediction uses the pooled rate. This comparison asks whether nouns in similar local linguistic environments carry transferable information about their usage rates.
+
+Five outer folds withheld whole nouns. Within each outer fitting set, four inner folds selected $\gamma\in\{1,2,4\}$ and shrinkage weight $\lambda\in\{0,0.25,0.5\}$ by maximizing the log probability assigned to article outcomes across tokens. The corpus test partition was then used for final evaluation of the resulting rates. We scored groups of article outcomes for each noun within each family using a Beta-binomial likelihood with concentration $\kappa=4$. The same likelihood concentration was used for the pooled-rate reference, so that gains reflect differences in the predicted mean rates rather than a change in the dispersion of the scoring distribution.
+
+\subsubsection*{Control analyses and interpretation}
+The original profiles gave held-out log-score gains relative to the pooled rate of $-0.0003$ nats per token in adult speech (95\% word-bootstrap interval [$-0.0038,0.0031$]) and $-0.0040$ in child speech ([$-0.0069,-0.0013$]). To examine whether profile information was specifically useful beyond properties associated with frequency, we permuted noun profiles within quartiles of adult training frequency 199 times, repeating model selection for each permutation. The mean permuted gains were 0.0003 nats per token for adult speech (central 95\% permutation range [$-0.0018,0.0022$]) and $-0.0016$ for child speech ([$-0.0038,-0.0003$]). The observed gains were below the corresponding permutation means (upper-tail $p=0.845$ and $p=0.985$).
+
+A second representation used syntactic dependency profiles instead of short continuations. Each profile contained the proportions of adult training occurrences assigned to subject, object, root and other dependency roles. Table~\ref{tab:dependency} shows the corresponding held-out gains.
+\begin{table}[H]\centering\small
+\caption{Held-out article-use prediction gains using dependency-profile features (nats per token; 95\% word-bootstrap intervals).}\label{tab:dependency}\label{tab:S12}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Speech & Gain & Lower & Upper\\\midrule
+Adult & -0.0019 & -0.0071 & 0.0027\\
+Child & -0.0032 & -0.0076 & 0.0003\\\bottomrule
+\end{tabular}
+\end{table}
+The pooled article-use rate predicts as well as or better than the rates transferred from short continuations or dependency profiles in these tests. Nouns with similar local linguistic environments can be used in quite different communicative circumstances. For example, speakers may use one noun chiefly to refer to individual objects and another to refer to a category or a substance. The limited contribution of these profiles motivates a richer representation of the circumstances governing article use. Section~\ref{sec:cross} examines several other sources of usage information.
+
+\section{Lexical, semantic, and constructional information across languages}
+\label{sec:cross}\label{sec:S11}
+To learn how often a permitted expression might be used, a learner may draw on more than its local linguistic environment. Past occurrences of the word, the meaning of the event, the functions of the available constructions, and preferences among those constructions can all inform the expected distribution of forms. Work on argument-structure acquisition has investigated the integration of lexical and semantic evidence \cite{alishahi}. The causative-learning archive of Ambridge et al.~\cite{ambridge} provides a way to examine the predictive value of these sources across several languages, in a setting where alternative forms can serve related communicative purposes.
+
+\subsection{Data and the held-out behavioral prediction task}
+A causative event may be described by a less-transparent expression, such as \emph{She broke the vase}, or a more-transparent expression, such as \emph{She made the vase break}. The available forms, their lexical distributions, and the semantic properties associated with them vary across linguistic systems.
+
+The analysis uses 13,169 binary acceptability judgments from 224 children: 48 in each of the English, Hebrew, Hindi, and Japanese samples and 32 in the K'iche' sample. The five samples contribute 2,833, 2,872, 2,880, 2,665, and 1,919 judgments, respectively. For each of the sixty verbs in each language, the corpus provides counts for the three form categories and ratings for four semantic features.
+
+We use the linguistic input for a verb to predict children's judgments of it. We withhold its behavioral observations from model fitting, while its corpus counts and semantic features remain available. The original study's unseen-corpus-verb task withholds the test verbs' corpus exposure as well \cite{ambridge}. The present comparison asks which representations of available linguistic experience best predict new behavioral items.
+
+\subsection{Models and the information they represent}
+We compared seven approaches on this common prediction task. The form-only model represents the general preference for the construction being judged. The frequency and semantics models investigate the contributions of lexical construction counts and the four semantic features, respectively. The additive model combines frequency and semantic information. Two further models represent construction rates through Beta-smoothed lexical counts, either alone or together with semantic predictors. Smoothing allows information from the reference distribution to moderate rate estimates when the word-specific corpus observations are sparse. Finally, we implemented the original softmax corpus-learning architecture, in which lexical, causative and semantic information jointly determines the predicted distribution over competing forms.
+
+The simpler models make it possible to ask how much of the prediction already comes from construction-level preferences. This matters because an improvement over the additive frequency-and-semantics reference can coexist with a higher score from the form-only model.
+
+\subsection{Competitive learning of form probabilities}
+The softmax model adopted from the original study represents the selection of a form as a probability distribution over three mutually exclusive outputs: less-transparent causatives (L), more-transparent causatives (M), and other forms (OTHER). The input comprises sixty lexical identity indicators, one causative indicator and four semantic features, with bias weights. These features connect directly to the three output units.
+
+Let $X\in\mathbb R^{m\times d}$ hold the $m$ input rows, including a column of ones for the output biases. The weight matrix $W\in\mathbb R^{d\times3}$ therefore includes one bias weight for each form. With $A=XW$ denoting the output scores, the probability of form $k$ for input row $i$ is
+\begin{equation}
+p_{ik}=\frac{\exp(A_{ik})}{\sum_{l=1}^{3}\exp(A_{il})}.
+\end{equation}
+The three probabilities sum to one, so the probability assigned to a form depends on its score relative to the competing forms. Let $Y=(y_{ik})$ contain the one-hot target outputs and $w_i$ be the sampled count for row $i$. Training minimizes the weighted cross-entropy with an $L_2$ penalty on every entry of $W$, including the bias weights,
+\begin{equation}
+J(W)=-\sum_{i=1}^{m}w_i\sum_{k=1}^{3}y_{ik}\log p_{ik}+\tfrac12\|W\|_F^2.
+\end{equation}
+The first term measures how well the learned distribution represents the sampled linguistic corpus; the second penalizes large weights. To calculate the gradient, differentiate the log-softmax with respect to the corresponding output scores:
+\begin{equation}
+\frac{\partial\log p_{ik}}{\partial A_{il}}=\ind\{k=l\}-p_{il}.
+\end{equation}
+Since each row of $Y$ sums to one, the gradient with respect to the scores is $\operatorname{diag}(\bm w)(P-Y)$, where $P=(p_{ik})$. Applying the chain rule to $A=XW$ and adding the derivative of the penalty gives
+\begin{equation}
+\nabla_WJ=X^\top[\operatorname{diag}(\bm w)(P-Y)]+W.
+\end{equation}
+The gradient makes the role of corpus experience explicit: the error between predicted and observed form distributions updates the weights of the input features, while regularization constrains the magnitude of the updates' accumulated effects.
+
+Network weights were initialized in $[-0.5,0.5]$. Each of the forty-eight networks was trained on an independently sampled corpus of 10,000 tokens using up to fifty BFGS iterations and the regularized objective above. For prediction, we set the causative indicator to one and specified the verb's identity and semantic features. Averaging the form probabilities across the networks gives the estimated distribution over the three competing forms for each verb.
+
+\subsection{Connecting the corpus learner to child judgments}
+We related corpus probabilities to children's acceptability responses using logistic regression. For the softmax learner, the predictors were the logit of the judged form's activation and an indicator of that form. The other models supplied their corresponding lexical, semantic, and form predictors. We minimized the negative total Bernoulli log likelihood plus $\frac{\lambda_{\mathrm{reg}}}{2}\|\boldsymbol\beta\|_2^2$, with $\lambda_{\mathrm{reg}}=1$ on the standardized predictor coefficients $\boldsymbol\beta$ and an unpenalized intercept.
+
+Within each language, we split the sixty verbs into five folds. In each fold, we used judgments for forty-eight verbs to fit the behavioral model and held out judgments for the remaining twelve. Corpus counts and semantic features for all sixty verbs remained available as linguistic input. Within each fold, we estimated the smoothing priors, scaling, and behavioral coefficients using the forty-eight fitting verbs. All models were evaluated on the same held-out judgments. For each verb we average the gain in log probability assigned to the observed outcomes; the resulting mean weights verbs equally. The 95\% uncertainty intervals for the comparisons are obtained from 20,000 bootstrap samples of verbs.
+
+\subsection{Comparative predictive results}
+To examine the contributions of lexical smoothing and competition among forms, we compare the predictions of these models with those of a model combining lexical frequency and semantic information.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+Language & Softmax vs. additive & Smoothing + semantics vs. additive\\\midrule
+English & 0.00132 [$-0.00076,0.00347$] & $-0.00007$ [$-0.00026,0.00014$]\\
+Hebrew & $-0.00048$ [$-0.00356,0.00266$] & $-0.00019$ [$-0.00059,0.00025$]\\
+Hindi & 0.00158 [$-0.00164,0.00512$] & 0.00290 [$0.00029,0.00567$]\\
+Japanese & 0.00344 [$0.00105,0.00594$] & 0.00014 [$-0.00023,0.00051$]\\
+K'iche' & 0.00242 [$0.00002,0.00495$] & $-0.00006$ [$-0.00013,-4\times10^{-6}$]\\\bottomrule
+\end{tabularx}
+\par\smallskip
+\parbox{\linewidth}{\raggedright Gains over the additive reference are in nats per judgment and weight each verb equally. Brackets give 95\% verb-bootstrap intervals.}
+\end{center}
+The verb corresponding to \emph{break} in Hindi illustrates why information shared across words can be useful. Its corpus history includes one less-transparent causative and no more-transparent causatives. Smoothing draws on the distribution of constructions across verbs to estimate rates from such histories. On average in Hindi, smoothing combined with semantic information improved prediction over the additive reference. The full comparison below also places the softmax gains in Japanese and K'iche' alongside the predictive scores of simpler models.
+\begin{table}[H]\centering\small
+\caption{Mean held-out judgment log scores for models using form, frequency, semantics, or additive frequency and semantic information. Higher scores indicate better prediction.}\label{tab:cross1}\label{tab:S13}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Language & Form & Frequency & Semantics & Additive\\\midrule
+English & -0.6895 & -0.6874 & -0.6871 & -0.6877\\
+Hebrew & -0.6945 & -0.6868 & -0.6951 & -0.6890\\
+Hindi & -0.6779 & -0.6689 & -0.6745 & -0.6685\\
+Japanese & -0.6923 & -0.6943 & -0.6932 & -0.6959\\
+K'iche' & -0.6398 & -0.6407 & -0.6414 & -0.6424\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{Mean held-out judgment log scores for models based on Beta-smoothed frequency, Beta-smoothed frequency combined with semantics, and softmax corpus learning. Higher scores indicate better prediction.}\label{tab:cross2}\label{tab:S14}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Language & Smoothed frequency & Smoothed semantics & Softmax\\\midrule
+English & -0.6876 & -0.6878 & -0.6864\\
+Hebrew & -0.6869 & -0.6892 & -0.6895\\
+Hindi & -0.6651 & -0.6656 & -0.6670\\
+Japanese & -0.6942 & -0.6957 & -0.6924\\
+K'iche' & -0.6407 & -0.6425 & -0.6400\\\bottomrule
+\end{tabular}
+\end{table}
+In Japanese and K'iche', the form-only model slightly exceeds the competitive learner's mean score (Tables~\ref{tab:cross1} and \ref{tab:cross2}). Here, construction-wide preferences already carry substantial information about children's judgments. The Hindi comparison illustrates the complementary value of sharing information across lexical histories to estimate how individual verbs are used.
+
+\section{Model recovery from complete-absence outcomes}
+\label{sec:recovery}\label{sec:S12}
+The three usage-rate models in the main article predict different patterns of complete absence when a fixed number of observations is distributed across contexts. An experimental test requires more than a difference in theoretical predictions: researchers must be able to distinguish the generating mechanisms from the observations available in a finite experiment. We examined this question through model recovery \cite{wilson}, in which the generating mechanism is known and the same candidate models are used to interpret the resulting simulated observations.
+
+\subsection{Simulation design and model comparison}
+We generated data under the known fixed-rate, persistent local-rate, and uncertain shared-mean models across eighteen allocations. These crossed $C\in\{2,4,8,16\}$ with $n\in\{1,2,4,8,16,32\}$ subject to $Cn\leq64$. The fixed-rate model used $\theta_0=0.2$, the persistent local-rate model used independent $\Beta(0.8,3.2)$ rates, and the shared-mean model used $A=1$, $B=4$, and $\kappa=4$. The candidate models used these same fixed parameters, giving each an initial mean effective usage rate of 0.2 and different patterns of dependence. For each lexical item, the binary outcome records whether the target remains absent throughout its allocated history.
+
+Let $d_i$ denote the allocation design assigned to item $i$ and let $z_i=1$ indicate complete absence. For model $M$, denote its complete-absence probability at design $d_i$ by $p_{M,d_i}$. For example, the known-rate model assigns $(1-\theta_0)^N$ to a history of $N$ observations, regardless of allocation; the persistent-rate and shared-mean models instead integrate the relevant context likelihoods as developed in Sections~\ref{sec:joint} and \ref{sec:refine}. Under the independent-item design, the candidate model's log likelihood is
+\begin{equation}
+\ell(M)=\sum_i\left[z_i\log p_{M,d_i}+(1-z_i)\log(1-p_{M,d_i})\right].
+\end{equation}
+This likelihood compares the models through the pattern of complete absences and occurrences across different allocations, even without retaining the target's full production sequence. The selected model is the one assigning the largest likelihood to the observed outcomes.
+
+For each generating mechanism and sample size, we simulated 3,000 datasets and calculated how often the model giving the highest likelihood was the one that generated the data. We report recovery at 36 and 450 independent lexical items, corresponding to two and twenty-five items per allocation, respectively.
+
+\begin{table}[H]\centering\small
+\caption{Probability of correctly recovering the generating mechanism from complete-absence outcomes across observation-allocation designs. Candidate model parameters are fixed.}\label{tab:recovery}\label{tab:S15}
+\begin{tabular}{@{}lrr@{}}\toprule
+Generating mechanism & 36 items & 450 items\\\midrule
+Fixed-rate & 0.824 & 0.986\\
+Persistent local-rate & 0.488 & 0.973\\
+Shared-mean & 0.924 & 1.000\\\bottomrule
+\end{tabular}
+\end{table}
+\subsection{What the recovered models tell us about experimental design}
+With 36 independent items, the shared-mean mechanism is recovered most often, while the persistent local-rate mechanism is harder to distinguish. At 450 items, the correct model is selected in 98.6\% of fixed-rate datasets and 97.3\% of persistent local-rate datasets, and in all 3,000 datasets generated by the shared-mean model (Table~\ref{tab:recovery}).
+
+Varying the allocation of a fixed number of observations reveals information about usage-rate uncertainty even when each item's history is recorded as a single complete-absence indicator. Testing learner models with unknown parameters would extend this design to ask how individual differences in perceived context boundaries and usage expectations affect judgments and production.
+
+The empirical analyses in Sections~\ref{sec:behavior}, \ref{sec:corpus}, and \ref{sec:cross} use the publicly available artificial-language data of Samara et al.~\cite{samara}, the five-language causative-learning data of Ambridge et al.~\cite{ambridge}, and the gold annotations in UD-English-CHILDES \cite{yang}. The recognition-test archive for Section~S7.3 is available from Figshare \cite{ordin-data}. The \href{https://github.com/JustinZHAO-05/informative-absence/tree/v1.0.0}{public reproducibility repository} specifies the SPSS source table and the analysis cohort. It also provides the code for the paired comparisons and Figure~S2 in Section~S8.3.
+
+\begin{thebibliography}{28}
+\setlength{\itemsep}{2pt plus 0.5pt}
+\bibitem{reeder} Reeder, P. A., Newport, E. L., \& Aslin, R. N. (2013). From shared contexts to syntactic categories: The role of distributional information in learning linguistic form-classes. \emph{Cognitive Psychology}, 66, 30--54. DOI: \href{https://doi.org/10.1016/j.cogpsych.2012.09.001}{10.1016/j.cogpsych.2012.09.001}.
+\bibitem{samara} Samara, A., Wonnacott, E., Saxena, G., Maitreyee, R., Fazekas, J., \& Ambridge, B. (2025). Learners restrict their linguistic generalizations using preemption but not entrenchment: Evidence from artificial-language-learning studies with adults and children. \emph{Psychological Review}, 132, 1--17. DOI: \href{https://doi.org/10.1037/rev0000463}{10.1037/rev0000463}. Data: \url{https://osf.io/4jdvf/}.
+\bibitem{hsu16} Hsu, A. S., \& Griffiths, T. L. (2016). Sampling assumptions affect use of indirect negative evidence in language learning. \emph{PLOS ONE}, 11, e0156597. DOI: \href{https://doi.org/10.1371/journal.pone.0156597}{10.1371/journal.pone.0156597}.
+\bibitem{hsu17} Hsu, A. S., Horng, A., Griffiths, T. L., \& Chater, N. (2017). When absence of evidence is evidence of absence: Rational inferences from absent data. \emph{Cognitive Science}, 41(S5), 1155--1167. DOI: \href{https://doi.org/10.1111/cogs.12356}{10.1111/cogs.12356}.
+\bibitem{alishahi} Alishahi, A., \& Stevenson, S. (2008). A computational model of early argument structure acquisition. \emph{Cognitive Science}, 32, 789--834. DOI: \href{https://doi.org/10.1080/03640210801929287}{10.1080/03640210801929287}.
+\bibitem{kingman} Kingman, J. F. C. (1978). A simple model for the balance between selection and mutation. \emph{Journal of Applied Probability}, 15, 1--12. DOI: \href{https://doi.org/10.2307/3213231}{10.2307/3213231}.
+\bibitem{dereich} Dereich, S., \& M\"orters, P. (2013). Emergence of condensation in Kingman's model of selection--mutation balance. \emph{Electronic Journal of Probability}, 18, no.~19, 1--26. DOI: \href{https://doi.org/10.1214/EJP.v18-2208}{10.1214/EJP.v18-2208}.
+\bibitem{yang} Yang, X., Ju, Z., Bu, L., Liu, Z., \& Schneider, N. (2025). UD-English-CHILDES: A collected resource of gold and silver Universal Dependencies trees for child language interactions. \emph{Proceedings of UDW / SyntaxFest 2025}, 52--58. Data: \url{https://github.com/UniversalDependencies/UD_English-CHILDES}.
+\bibitem{ambridge} Ambridge, B., et al. (2022). Testing a computational model of causative overgeneralizations: Child judgment and production data from English, Hebrew, Hindi, Japanese and K'iche'. \emph{Open Research Europe}, 2, 1. DOI: \href{https://doi.org/10.12688/openreseurope.13008.2}{10.12688/openreseurope.13008.2}. Data: \url{https://osf.io/7f2dg/}.
+\bibitem{perfors} Perfors, A., Tenenbaum, J. B., \& Wonnacott, E. (2010). Variability, negative evidence, and the acquisition of verb argument constructions. \emph{Journal of Child Language}, 37, 607--642. DOI: \href{https://doi.org/10.1017/S0305000910000012}{10.1017/S0305000910000012}.
+\bibitem{nist} Askey, R. A., \& Roy, R. (2010). Gamma function. In F. W. J. Olver et al. (Eds.), \emph{NIST Digital Library of Mathematical Functions}, \S\S~5.5, 5.11.
+\bibitem{xu} Xu, F., \& Tenenbaum, J. B. (2007). Sensitivity to sampling in Bayesian word learning. \emph{Developmental Science}, 10, 288--297. DOI: \href{https://doi.org/10.1111/j.1467-7687.2007.00590.x}{10.1111/j.1467-7687.2007.00590.x}.
+\bibitem{shaked} Shaked, M., \& Shanthikumar, J. G. (2007). \emph{Stochastic Orders}. Springer.
+\bibitem{perek} Perek, F., \& Goldberg, A. E. (2017). Linguistic generalization on the basis of function and constraints on the basis of statistical preemption. \emph{Cognition}, 168, 276--293. DOI: \href{https://doi.org/10.1016/j.cognition.2017.06.019}{10.1016/j.cognition.2017.06.019}.
+\bibitem{rothenberg} Rothenberg, T. J. (1971). Identification in parametric models. \emph{Econometrica}, 39, 577--591. DOI: \href{https://doi.org/10.2307/1913267}{10.2307/1913267}.
+\bibitem{mintz} Mintz, T. H. (2003). Frequent frames as a cue for grammatical categories in child directed speech. \emph{Cognition}, 90, 91--117. DOI: \href{https://doi.org/10.1016/S0010-0277(03)00140-9}{10.1016/S0010-0277(03)00140-9}.
+\bibitem{redington} Redington, M., Chater, N., \& Finch, S. (1998). Distributional information: A powerful cue for acquiring syntactic categories. \emph{Cognitive Science}, 22, 425--469. DOI: \href{https://doi.org/10.1207/s15516709cog2204_2}{10.1207/s15516709cog2204\_2}.
+\bibitem{wonnacott08} Wonnacott, E., Newport, E. L., \& Tanenhaus, M. K. (2008). Acquiring and processing verb argument structure: Distributional learning in a miniature language. \emph{Cognitive Psychology}, 56, 165--209. DOI: \href{https://doi.org/10.1016/j.cogpsych.2007.04.002}{10.1016/j.cogpsych.2007.04.002}.
+\bibitem{cho} Cho, K., van Merri\"enboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., \& Bengio, Y. (2014). Learning phrase representations using RNN encoder--decoder for statistical machine translation. \emph{Proceedings of EMNLP 2014}, 1724--1734. DOI: \href{https://doi.org/10.3115/v1/D14-1179}{10.3115/v1/D14-1179}.
+\bibitem{ordin} Ordin, M., Polyanskaya, L., Soto, D., \& Molinaro, N. (2020). Electrophysiology of statistical learning: Exploring the online learning process and offline learning product. \emph{European Journal of Neuroscience}, 51, 2008--2019. DOI: \href{https://doi.org/10.1111/ejn.14657}{10.1111/ejn.14657}.
+\bibitem{boyd} Boyd, J. K., \& Goldberg, A. E. (2011). Learning what not to say: The role of statistical preemption and categorization in a-adjective production. \emph{Language}, 87, 55--83. DOI: \href{https://doi.org/10.1353/lan.2011.0012}{10.1353/lan.2011.0012}.
+\bibitem{brooks} Brooks, P. J., \& Tomasello, M. (1999). How children constrain their argument structure constructions. \emph{Language}, 75, 720--738. DOI: \href{https://doi.org/10.2307/417731}{10.2307/417731}.
+\bibitem{gneiting} Gneiting, T., \& Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association}, 102, 359--378. DOI: \href{https://doi.org/10.1198/016214506000001437}{10.1198/016214506000001437}.
+\bibitem{mccullagh} McCullagh, P. (1980). Regression models for ordinal data. \emph{Journal of the Royal Statistical Society: Series B}, 42, 109--142. DOI: \href{https://doi.org/10.1111/j.2517-6161.1980.tb01109.x}{10.1111/j.2517-6161.1980.tb01109.x}.
+\bibitem{macwhinney} MacWhinney, B. (2000). \emph{The CHILDES Project: Tools for Analyzing Talk}, 3rd ed. Lawrence Erlbaum Associates.
+\bibitem{nivre} Nivre, J., de Marneffe, M.-C., Ginter, F., Haji\v{c}, J., Manning, C. D., Pyysalo, S., Schuster, S., Tyers, F., \& Zeman, D. (2020). Universal Dependencies v2: An evergrowing multilingual treebank collection. \emph{Proceedings of LREC 2020}, 4034--4043. ELRA.
+\bibitem{adams} Adams, R. P., \& MacKay, D. J. C. (2007). Bayesian online changepoint detection. \emph{arXiv}:\href{https://arxiv.org/abs/0710.3742}{0710.3742}.
+\bibitem{wilson} Wilson, R. C., \& Collins, A. G. E. (2019). Ten simple rules for the computational modeling of behavioral data. \emph{eLife}, 8, e49547. DOI: \href{https://doi.org/10.7554/eLife.49547}{10.7554/eLife.49547}.
+\bibitem{ordin-data} Ordin, M. (2019). \emph{ERP raw data} [Recognition-test data, version 1]. Figshare. DOI: \href{https://doi.org/10.6084/m9.figshare.9988610.v1}{10.6084/m9.figshare.9988610.v1}.
+\end{thebibliography}
+\end{document}

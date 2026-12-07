@@ -1,0 +1,13 @@
+{
+  "max_summary_prediction_difference": 0.0,
+  "linked_participants": 399,
+  "valid_productions": 3162,
+  "network_runs": 240,
+  "max_network_gradient_check_error": 1.5743853509775363e-07,
+  "semantic_likelihood_independent_checks": 9,
+  "semantic_likelihood_max_difference": 4.440892098500626e-16,
+  "reversal_threshold": 5.67276472335274,
+  "positive_family_folds": 22,
+  "positive_corpus_folds": 12,
+  "all_checks_passed": true
+}

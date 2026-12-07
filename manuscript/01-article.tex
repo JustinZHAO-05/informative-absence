@@ -1,0 +1,1421 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  american,
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX
+\usepackage{tgpagella,tgheros}
+\fi
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[UprightFont=*-regular.otf,ItalicFont=*-italic.otf,BoldFont=*-bold.otf,BoldItalicFont=*-bolditalic.otf]{texgyrepagella}
+  \setsansfont[UprightFont=*-regular.otf,ItalicFont=*-italic.otf,BoldFont=*-bold.otf,BoldItalicFont=*-bolditalic.otf]{texgyreheros}
+  \setmonofont[UprightFont=lmmono10-regular.otf,ItalicFont=lmmono10-italic.otf,BoldFont=lmmonolt10-bold.otf,BoldItalicFont=lmmonolt10-boldoblique.otf]{lmmono10}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifPDFTeX
+\else
+\babelfont{rm}[UprightFont=*-regular.otf,ItalicFont=*-italic.otf,BoldFont=*-bold.otf,BoldItalicFont=*-bolditalic.otf]{texgyrepagella}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{5pt}
+\DeclareCaptionFont{integrated}{\fontsize{9}{10.6}\selectfont}
+\setcounter{totalnumber}{1}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.87}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.78}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\usepackage{cite}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={From Novel Combinations to Informative Absence},
+  pdfauthor={Yanzhe Zhao},
+  pdflang={en-US},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{From Novel Combinations to Informative Absence}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Structural permission, communicative opportunity, and form
+choice in language learning}
+\author{Yanzhe Zhao\\[2pt]
+\small School of Future Technology, Tianjin University\\[1pt]
+\small\href{mailto:justinzhaoyz@outlook.com}{justinzhaoyz@outlook.com} \enspace\textperiodcentered\enspace\href{https://orcid.org/0009-0003-5342-6611}{ORCID 0009-0003-5342-6611}}
+\date{\small Author preprint}
+
+\makeatletter
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+\makeatother
+
+\graphicspath{{figures/}}
+\begin{document}
+\maketitle
+
+\setstretch{1.12}
+
+\section{Abstract}\label{abstract}
+
+Language learners can extend familiar grammatical patterns to expressions they have never heard, yet they also learn to restrict other, equally unfamiliar combinations. How can a learner distinguish an expression that is grammatically restricted from one that is possible but has simply remained unheard? We propose a Bayesian account in which learners interpret the absence of an expression in light of how often it would be used if permitted, taking into account both the availability of its meaning in communicative situations and the speaker's choice among alternative forms. In artificial grammars, we show how words that predict similar continuations provide initial evidence for the compatibility of unseen combinations. We derive distinct laws of evidence accumulation for known rates, uncertain local rates, and uncertainty shared across contexts. Repeated omissions become progressively less informative under persistent local uncertainty, while distributing the same omissions across conditionally independent contexts with varying local rates strengthens the evidence for restriction. Positive experience strengthens subsequent evidence from absence when it raises expected usage. When an initially favored expression is also expected to occur more frequently, accumulated omissions can eventually reverse the learner's preference. Reanalyses of artificial-language experiments with adults and children reveal that competition between expressions conveying the same meaning strengthens restriction, and that learners' judgments of restricted combinations predict their own production choices. Analyses of naturalistic speech further reveal systematic variation in language use across communicative sources. The framework unifies grammatical generalization and restriction by explaining how learners discover possible expressions in the language they encounter and refine those possibilities through knowledge of the circumstances in which the expressions would be expected to occur.
+
+\textbf{Keywords:} language acquisition; structural generalization;
+indirect negative evidence; statistical preemption; context diversity;
+hierarchical Bayesian inference.
+
+\section{1. Introduction}\label{introduction}
+
+One of the remarkable features of human language is the ability to extend familiar patterns to expressions that have never been encountered before. A child who has learned that English speakers can describe the transfer of an object by saying either \emph{She gave the boy a book} or \emph{She gave a book to the boy} may extend the same pattern to other verbs, including words that have only recently been learned. Yet speakers are also sensitive to differences among verbs that appear to express similar kinds of events. Although English allows both \emph{She told him the story} and \emph{She told the story to him}, the corresponding double-object use of \emph{explain}, as in \emph{*She explained him the story}, is ordinarily considered unacceptable in standard English (the asterisk marks this judgment). Learning a language therefore involves acquiring both knowledge of the grammatical patterns that can be extended to new words and knowledge of the particular words for which those extensions are restricted. Given that children acquire much of their linguistic knowledge through exposure to utterances produced by other speakers, how do they learn to distinguish expressions that are grammatically restricted from those that are possible but have simply remained unheard? This tension between productive generalization and the acquisition of its limits is central to the learning problem often referred to as Baker's paradox \cite{baker1979,art10}.
+
+An important source of information about the possibilities of a language lies in the relationships among the expressions that learners encounter. Words that occur in similar linguistic environments often share grammatical properties, allowing experience with one word to inform expectations about another \cite{art11}. In a series of artificial-language experiments, Reeder et al.~\cite{art01} showed that learners could acquire grammatical categories from the distributional contexts of individual words and extend those words to contexts in which they had never appeared. Learners are also sensitive to more general properties of the language they are learning. Wonnacott et al.~\cite{art12}, for example, found that adults exposed to a language in which individual verbs regularly occurred in two different constructions were more willing to extend a novel verb to both constructions than adults exposed to a language in which each verb was associated with a single construction. Related work with children shows a similar balance between generalization and lexical conservatism \cite{art13}. Such findings suggest that learners acquire knowledge of linguistic relationships that extends beyond the particular combinations present in their experience. This knowledge provides a basis for considering an unfamiliar expression grammatically possible even before encountering the expression itself.
+
+Once learners have acquired such knowledge, however, they face a further problem. Suppose that a child has encountered the verb \emph{explain} in several contexts and has acquired reasons to believe that it might behave like other verbs of information transfer. As the child's linguistic experience grows, the double-object use of \emph{explain} may nevertheless remain absent. One possibility is that the child gradually becomes more reluctant to extend familiar constructions to a word as its existing uses become established, an account commonly referred to as entrenchment \cite{art18}. Another possibility is that the significance of hearing a word in a particular construction depends on what the speaker was trying to communicate. If speakers repeatedly use \emph{She explained the story to him} in circumstances in which the double-object construction could have served a similar communicative purpose, their choice of the prepositional construction may provide evidence about the status of the unfamiliar alternative. This second account, known as statistical preemption, emphasizes competition between expressions that serve similar communicative functions \cite{art14,art15,art16,art17}.
+
+The distinction between these accounts was investigated directly by Samara et al.~\cite{art02} in a series of artificial-language experiments with adults and children. Participants learned the same words and constructions and encountered them with the same frequencies, but the relationships between the meanings of the constructions differed across training conditions. For some learners, alternative constructions could convey the same event meaning, whereas for others they served distinct communicative functions. When subsequently presented with unfamiliar word--construction combinations, learners showed greater reluctance to extend familiar words to new constructions in the condition where the constructions competed to express the same meaning. With the forms and frequencies held constant, the difference shows that the meanings learners encounter shape how far they extend familiar words to combinations they have never heard.
+
+This idea is closely related to probabilistic accounts of learning from positive linguistic input. Perfors et al.~\cite{art10} demonstrated how a hierarchical Bayesian learner could acquire knowledge of individual verbs while simultaneously learning more abstract regularities in construction use, providing a computational account of several phenomena associated with linguistic overgeneralization. More generally, Bayesian accounts of learning from sampled data make the evidential value of an absence depend on how probable the missing event was expected to be \cite{art19}. Hsu and Griffiths~\cite{art03} showed that learners' willingness to restrict an unfamiliar linguistic construction varied with their beliefs about how the training utterances had been generated, while Hsu et al.~\cite{art04} found that people were sensitive to the expected probability of missing events when learning patterns from observations. These studies establish the importance of expectations in learning from absence. How do learners come to expect that a particular expression would occur frequently if it were grammatically permitted?
+
+Suppose a child rarely encounters situations in which one person explains something to another. Even if the double-object form of \emph{explain} were available in the language, the child would have relatively few opportunities to hear it. Now consider a child who encounters such situations frequently. How often the child would hear the expression would also depend on how speakers choose among the available ways of conveying that meaning. We call these components communicative opportunity and form choice. Structural permission determines whether the target is among the available forms.
+
+We propose an account in which learners first use relationships among words and constructions to judge whether an unfamiliar combination is structurally possible. Knowledge of communicative situations and speakers' choices then informs how often they expect to hear the combination if it is permitted. Repeated absence weighs strongly against a possibility that the learner has frequent reason to expect. It carries less evidence when speakers usually convey the same meaning another way. The expectation that a familiar pattern can extend to a new word thus becomes a belief that subsequent experience can refine.
+
+The expectations involved in this inference are themselves subject to change as learners encounter different communicative environments. Consider a child who repeatedly fails to hear an expression during conversations with a particular speaker. As these observations accumulate, the child may increasingly attribute the absence to that speaker's individual habits. Encountering further omissions in conversations with other speakers may constrain this explanation, particularly when their local usage tendencies vary independently beyond the tendencies shared across the wider language environment. This suggests that the organization of linguistic experience may be as important as its quantity: the same number of omissions could provide different amounts of evidence depending on the environments in which they occur. Moreover, experience with other, related expressions or with situations in which the relevant meaning becomes available may alter the expected use of a target that has never been heard. If such experiences increase its expected frequency, its subsequent absence becomes more informative. An expression that initially receives strong structural support may consequently become less plausible than another expression if its continued absence is sufficiently difficult to reconcile with its expected use.
+
+Records of what speakers say often leave the communicative opportunities implicit. Two speakers can produce an expression equally often because one seldom has a reason to convey its meaning and usually selects it when the occasion arises, while the other regularly conveys the meaning in a different form. Recording the scenes as well as the utterances gives an experiment a way to distinguish these two sources of the same observed frequency.
+
+In the present study, we develop a probabilistic framework for relating structural knowledge to the process through which linguistic expressions are produced. We first use controlled artificial grammars to examine how the predictive relationships among words can provide evidence for the compatibility of combinations that have never occurred together. We then derive mathematical results describing how uncertainty about language use, the distribution of omissions across contexts, and positive experience elsewhere in the linguistic environment influence the evidence carried by a missing expression. The same framework allows us to establish the conditions under which communicative opportunity and conditional form choice can be separately identified, providing a basis for experimental designs that distinguish these components.
+
+To investigate the empirical foundations of the framework, we reanalyze the artificial-language experiments of Samara et al.~\cite{art02}, examining both the effects of meaning-matched competition on restriction and the relationship between learners' judgments of unfamiliar combinations and their own production choices. We also examine naturalistic speech from multiple families to determine whether the use of linguistic forms varies systematically across communicative sources. Finally, we investigate how distributional, lexical, and semantic information contributes to predicting form use and children's judgments of alternative causative constructions across languages.
+
+Our aim is to explain how knowledge of linguistic structure gives learners access to unfamiliar expressions, and how learning about the circumstances governing their use enables learners to discover the limits of those generalizations.
+
+\section{2. Theory}\label{theory}
+
+\subsection{2.1 From language production to learning from absence}\label{structural-permission-semantic-opportunity-and-form-choice}
+
+Returning to \emph{explain}, suppose that a learner has acquired structural reasons to expect it in the double-object construction but continues to hear other uses of the verb. What can the learner infer from the missing construction? The starting point is to specify the circumstances in which a speaker would have produced it.
+
+In the basic, error-free model, an expression is produced when the language permits it, a communicative situation arises in which its meaning is relevant, and the speaker selects that particular expression. We begin by representing these three components separately.
+
+For a particular candidate word--construction combination, let
+
+\[ Z\in\{0,1\} \]
+
+denote its grammatical status, with \(Z=1\) indicating that the combination is permitted and \(Z=0\) indicating that it is prohibited. The learner does not initially know the value of \(Z\), but previous linguistic experience may provide evidence about the structural compatibility of the combination. We denote this evidence by \(S\) and the learner's resulting probability of permission by
+
+\[ \pi(S)=P(Z=1\mid S). \]
+
+This probability represents the learner's belief about the grammatical status of the expression before evaluating the subsequent observations.
+
+We next consider how the expression might be produced on a particular occasion. Let \(C_t\) denote the observed communicative setting on occasion \(t\). Its actual conditions of use may depend on a latent state \(\Lambda_t\), which collects the unknown usage-related properties of that setting. For example, a speaker's preferences and the kinds of events that arise in a conversation may be only partly known to the learner. Within the setting, the relevant meaning may or may not become available for expression. We represent a communicative opportunity (also called a semantic opportunity here) by a binary variable \(O_t\), with \(O_t=1\) indicating that the relevant meaning is available. The probabilities below are conditional on the latent state; the learner represents uncertainty about them by a distribution over possible states.
+
+The probability of encountering this opportunity is
+
+\[ q_t=P(O_t=1\mid C_t,S,\Lambda_t). \]
+
+For instance, conversations in which people frequently explain events to one another may have a relatively high opportunity probability for expressions involving \emph{explain}.
+
+Even when such an opportunity arises, speakers may choose among several ways of conveying the intended meaning. Let \(Y_t=1\) indicate that the speaker produces the target expression, and \(Y_t=0\) indicate its absence. We use omission for any such non-occurrence, including occasions on which the relevant meaning is unavailable. Conditional on the target being permitted and its meaning being available, we define the probability of selecting it as
+
+\[ r_t=P(Y_t=1\mid O_t=1,Z=1,C_t,S,\Lambda_t). \]
+
+In the basic model, communicative opportunities are independent of the target's permission conditional on the setting, structural evidence and latent usage state. Production of the target requires both permission and an opportunity. The probability of encountering a permitted expression on occasion \(t\) is therefore
+
+\[ \boxed{P(Y_t=1\mid Z=1,C_t,S,\Lambda_t)=q_tr_t=\theta_t.}\tag{1}\label{eq:1} \]
+
+We refer to \(\theta_t\) as the effective target-use probability. It describes how frequently the expression would occur in the given usage state under the hypothesis that the grammar permits it. When the usage state is unknown, \(q_t\), \(r_t\) and their product \(\theta_t\) are uncertain quantities; the subsequent effective-rate models represent this uncertainty directly through distributions over \(\theta_t\).
+
+This distinction is important because two permitted expressions may differ considerably in their expected frequencies. An expression whose meaning is rarely relevant may have a small \(q_t\), whereas an expression whose meaning is common but for which speakers favor alternative forms may have a small \(r_t\). Either circumstance can account for an expression remaining absent despite being grammatically possible.
+
+Having specified how an expression is generated, we can now consider the inverse problem faced by the learner: how should observations of the expression, or its absence, change beliefs about its grammatical status?
+
+Suppose that the learner encounters a sequence of \(n\) occasions on which the target expression remains absent. We denote this observation history by
+
+\[ D_0=\{Y_1=0,\ldots,Y_n=0\}. \]
+
+If the expression is permitted and its effective usage probabilities are known, the probability of observing an omission on occasion \(t\) is \(1-\theta_t\). Assuming that the observations are conditionally independent given their usage-rate path, the probability of observing the entire omission history is
+
+\[ P(D_0\mid Z=1,\boldsymbol\theta,S) = \prod_{t=1}^{n}(1-\theta_t), \]
+
+where \(\boldsymbol\theta=(\theta_1,\ldots,\theta_n)\) denotes the sequence of effective usage probabilities.
+
+A learner who is uncertain about these probabilities averages over the effective usage-rate paths induced by the possible latent states. The likelihood of the omission history under permission is consequently
+
+\[ L(D_0\mid S) = \mathbb E\left[ \prod_{t=1}^{n}(1-\theta_t) \mid Z=1,S \right]. \]
+
+Here and below, the observation design and known communicative settings are implicit in the conditioning; the expectation integrates the uncertain usage rates, with the individual emissions conditionally independent given the rate path.
+
+Under the alternative hypothesis of strict prohibition, the target is never produced, so that
+
+\[ P(D_0\mid Z=0,S)=1. \]
+
+Applying Bayes' rule gives
+
+\[ P(Z=1\mid D_0,S) = \frac{\pi(S)L(D_0\mid S)} {1-\pi(S)+\pi(S)L(D_0\mid S)}. \]
+
+Expressing the same relationship in terms of the logarithm of the odds, where \(\operatorname{logit}(p)=\log[p/(1-p)]\), yields
+
+\[ \boxed{\operatorname{logit}P(Z=1\mid D_0,S)=\operatorname{logit}\pi(S)+\log L(D_0\mid S).}\tag{2}\label{eq:2} \]
+
+Equation~\eqref{eq:2} separates two sources of information available to the learner. Previous structural experience determines the initial belief that the expression is possible, while subsequent observations modify that belief according to how probable those observations would have been if the expression were permitted.
+
+It is useful to express the reduction in the log odds of permission as
+
+\[ I(D_0)=-\log L(D_0\mid S), \]
+
+which measures the evidence supplied by the omission history in natural-log units, or nats. An omission history that would be highly improbable under permission provides a large amount of evidence for restriction; one that is compatible with a low expected usage rate provides relatively little.
+
+Equation~\eqref{eq:2} begins with an initial belief about the unfamiliar expression. How can a learner form that belief from the histories of words they have never heard together?
+
+\subsection{2.2 Inferring structural compatibility from shared predictions}\label{shared-continuations-supply-structural-support}
+
+Consider a simplified language in which utterances contain a determiner \(D\), a noun \(N\), and a subsequent linguistic element \(U\). Suppose that a learner has encountered the following sequences:
+
+\[ D_1\;N_1\;U_1\qquad B\;N_2\;U_1\qquad B\;N_3\;U_2, \]
+
+where \(B\) is a neutral initial frame. Neither \(N_2\) nor \(N_3\) has previously occurred with \(D_1\), but their separate linguistic histories contain different kinds of information. Both \(D_1\) and \(N_2\) predict the continuation \(U_1\), whereas \(N_3\) predicts a different continuation.
+
+If such predictions arise from shared grammatical properties, the learner may use them to infer that \(D_1\) and \(N_2\) are compatible. Their common predictive consequences therefore provide a bridge between words with separate learning histories.
+
+We formalize this mechanism using the distributions of continuations associated with each word. Let \(\hat p(u\mid D)\) denote the estimated probability of continuation \(u\) following an utterance beginning with determiner \(D\), and let \(\hat p(u\mid N)\) denote the corresponding continuation probability associated with noun \(N\).
+
+A continuation may be common throughout the language regardless of the grammatical properties of either word. To isolate the predictive information associated specifically with a word, we subtract the overall continuation probability \(\hat p_U(u)\) from each conditional probability. Thus,
+
+\[ \hat p(u\mid D)-\hat p_U(u) \]
+
+describes how much the determiner increases or decreases the expected occurrence of continuation \(u\) relative to its background frequency.
+
+If two words share grammatical properties, their deviations from the background distribution should tend to agree. We measure this agreement using
+
+\[ \boxed{ s_{\mathrm{SCB}}(D,N)= \sum_{u} \frac{ [\hat p(u\mid D)-\hat p_U(u)] [\hat p(u\mid N)-\hat p_U(u)] }{ \hat p_U(u) }. }\tag{3}\label{eq:3} \]
+
+The sum is taken over continuations with positive estimated background probability.
+
+Multiplying the two deviations assigns a positive contribution when both words predict an increase or a decrease in the occurrence of the same continuation, and a negative contribution when their predictions differ in direction. Weighting these products by the inverse background frequency increases the contribution of a given shared deviation when it concerns a relatively uncommon continuation.
+
+Equivalently, the score is an inner product between background-normalized predictive profiles. Defining
+
+\[ \phi_w(u)= \frac{\hat p(u\mid w)-\hat p_U(u)} {\sqrt{\hat p_U(u)}}, \]
+
+we may write
+
+\[ s_{\mathrm{SCB}}(D,N)=\sum_u\phi_D(u)\phi_N(u). \]
+
+We refer to this mechanism as Shared-Context Bridging (SCB), because the shared predictions provide an indirect connection between words that have never occurred together.
+
+The mechanism makes a quantitative prediction about the effect of weakening the relationship between grammatical categories and their continuations. In the artificial grammar considered here, suppose that the words belong to \(K\) equally represented latent categories, each associated with a distinct continuation group. Let \(\epsilon\) denote the proportion of continuations drawn independently of category from the background distribution. A word belonging to category \(k\) then has a population continuation distribution of the form
+
+\[ p(u\mid k) = (1-\epsilon)p_k(u)+\epsilon p_U(u), \]
+
+where \(p_k(u)\) is the category-specific continuation distribution. Subtracting the background distribution gives
+
+\[ p(u\mid k)-p_U(u) = (1-\epsilon)[p_k(u)-p_U(u)]. \]
+
+Each centered profile is consequently attenuated by a factor of \(1-\epsilon\). Since the compatibility score multiplies two such profiles, the category-specific signal is attenuated by \((1-\epsilon)^2\). For the balanced grammar with distinct category-specific continuation supports, the difference between within-category and between-category scores is
+
+\[ \boxed{ \Delta s_{\mathrm{SCB}}=K(1-\epsilon)^2. }\tag{4}\label{eq:4} \]
+
+The derivation connects the availability of category-specific predictive information directly to the strength of the structural evidence. When continuations are generated independently of category, this population-level distinction disappears.
+
+SCB supplies structural evidence for unfamiliar combinations. We represent its contribution through the initial permission probability \(\pi(S)\) in Section~\hyperref[structural-permission-semantic-opportunity-and-form-choice]{2.1}: the score \(s_{\mathrm{SCB}}(D,N)\) is one component of the structural evidence \(S\), which can be mapped to a calibrated permission probability. This interface allows different mechanisms of structural learning to be integrated with the theory of informative absence.
+
+An SCB score can make an unfamiliar combination plausible before it is heard. To interpret what happens when it remains absent, the learner also needs an expectation about how often speakers would use it if permitted.
+
+\subsection{2.3 Why repeated omissions become less informative}\label{persistent-local-uncertainty}
+
+The inference described in Section~\hyperref[structural-permission-semantic-opportunity-and-form-choice]{2.1} depends on how often a learner expects an expression to occur if it is permitted. We first consider the simplest case, in which this probability is known.
+
+Suppose that a permitted expression occurs independently with a fixed probability \(\theta_0\), where \(0<\theta_0<1\). The likelihood of observing \(n\) consecutive omissions is then
+
+\[ L_n=(1-\theta_0)^n. \]
+
+The corresponding evidence against permission is
+
+\[ I_n=-n\log(1-\theta_0). \]
+
+Every additional omission contributes the same amount of evidence,
+
+\[ I_{n+1}-I_n=-\log(1-\theta_0), \]
+
+and evidence therefore accumulates linearly with the number of observations.
+
+In natural language learning, however, a learner will often be uncertain about how frequently a speaker uses a particular expression. Consider a child who repeatedly hears speech from the same person without encountering the target form. Under the hypothesis that the form is permitted, the accumulating omissions may lead the child to infer that this particular speaker rarely uses it. As a result, the next omission becomes increasingly consistent with the learner's expectations.
+
+To represent this process, suppose that observations within a persistent context share an unknown effective usage probability \(\theta\). We represent the learner's initial uncertainty about this probability using a Beta distribution,
+
+\[ \theta\mid Z=1 \sim\operatorname{Beta}(a,b), \qquad a,b>0. \]
+
+The Beta distribution is defined on the interval \([0,1]\) and has density
+
+\[ p(\theta)= \frac{\theta^{a-1}(1-\theta)^{b-1}} {\mathrm B(a,b)}, \]
+
+where \(\mathrm B(a,b)\) is the beta function that normalizes the density. Its mean, \(a/(a+b)\), describes the learner's initial expected usage rate, while the two shape parameters determine the extent and form of uncertainty around that expectation.
+
+After observing \(n\) omissions, the distribution over usage rates, conditional on permission, becomes
+
+\[ p(\theta\mid D_0,Z=1)\propto(1-\theta)^n p(\theta)\propto\theta^{a-1}(1-\theta)^{b+n-1}. \]
+
+Consequently,
+
+\[ \theta\mid D_0,Z=1 \sim\operatorname{Beta}(a,b+n). \]
+
+The expected usage rate under permission decreases from \(a/(a+b)\) to
+
+\[ \mathbb E[\theta\mid D_0,Z=1] = \frac{a}{a+b+n}. \]
+
+The accumulating omissions progressively shift the conditional belief about usage toward lower rates. The probability of observing another omission under permission therefore increases to
+
+\[ P(Y_{n+1}=0\mid D_0,Z=1) = \frac{b+n}{a+b+n}. \]
+
+The evidential contribution of the next omission is accordingly
+
+\[ I_{n+1}-I_n=-\log\frac{b+n}{a+b+n}=\log\!\left(1+\frac{a}{b+n}\right). \]
+
+For large \(n\), the contribution of each additional omission decreases approximately as \(a/n\). Summing these progressively smaller increments yields logarithmic evidence accumulation.
+
+More precisely, integrating over the unknown usage probability gives
+
+\[ L_n=\int_0^1 (1-\theta)^n p(\theta)\,\mathrm{d}\theta=\frac{\mathrm B(a,b+n)}{\mathrm B(a,b)}. \]
+
+Using the asymptotic ratio of gamma functions,
+
+\[ \boxed{L_n\sim\frac{\Gamma(a+b)}{\Gamma(b)}n^{-a},\qquad I_n=a\log n+O(1).}\tag{5}\label{eq:5} \]
+
+With a known rate, every omission is equally surprising under permission. With a persistent unknown rate, the first omissions shift the learner's expectations toward an infrequently used expression. Each later omission is easier to predict, so the evidence it contributes is smaller.
+
+\subsection{2.4 Learning across communicative environments}\label{a-joint-law-for-shared-uncertainty-across-contexts}
+
+The preceding model describes a learner who is uncertain about the usage rate within a single persistent environment. A child's linguistic experience, however, extends across many environments: different conversations, topics, speakers, and communicative situations. These environments may differ in their individual usage tendencies while sharing more general properties of the language.
+
+Suppose, for example, that a child rarely hears a particular expression from one speaker. The child may attribute this absence to that speaker's individual preferences. If the expression also remains absent in conversations with other speakers, the learner may begin to infer that the expression is uncommon throughout the wider language environment. Learning about the use of a particular expression therefore involves uncertainty at both the local and the shared levels.
+
+We represent these two levels using a hierarchical probability model. Let \(\theta_c\) denote the effective usage probability of the target expression in communicative context \(c\), conditional on permission. Let \(\mu\) denote the average usage tendency shared across contexts.
+
+We assume that
+
+\[ \boxed{ \begin{aligned} \mu&\sim\operatorname{Beta}(A,B),\\ \theta_c\mid\mu &\sim\operatorname{Beta} \bigl(\kappa\mu,\kappa(1-\mu)\bigr), \end{aligned} }\tag{6}\label{eq:6} \]
+
+where \(A,B,\kappa>0\).
+
+The parameters \(A\) and \(B\) describe the learner's prior uncertainty about the shared usage tendency. The parameter \(\kappa\) determines how similar the individual contexts are expected to be. In particular,
+
+\[ \mathbb E[\theta_c\mid\mu]=\mu \]
+
+and
+
+\[ \operatorname{Var}(\theta_c\mid\mu) = \frac{\mu(1-\mu)}{\kappa+1}. \]
+
+Thus, \(\mu\) specifies the conditional mean of the local usage rates, while \(\kappa\) controls their dispersion around that mean. Large values of \(\kappa\) describe environments in which different contexts tend to have similar usage probabilities, whereas small values allow substantial local variation.
+
+Observations within a context share a persistent local rate \(\theta_c\). Rates in different contexts are drawn independently conditional on \(\mu\), although they remain related through their shared mean.
+
+This hierarchical structure captures two ways in which a permitted expression may remain absent: its usage may be unusually low in a particular context, or the expression may tend to be used rarely across contexts more generally.
+
+We now ask how these two sources of uncertainty affect the accumulation of evidence.
+
+Consider \(C\) contexts, each containing \(n\) observations on which the target expression remains absent. Given a particular value of the shared mean \(\mu\), the probability of observing all \(n\) omissions within a single context is
+
+\[ m_n(\mu) = \mathbb E[(1-\theta_c)^n\mid\mu]. \]
+
+Using the conditional Beta distribution in Equation~\eqref{eq:6}, this expectation can be written as
+
+\[ m_n(\mu)= \frac{ \mathrm B(\kappa\mu,\kappa(1-\mu)+n) }{ \mathrm B(\kappa\mu,\kappa(1-\mu)) }. \]
+
+Applying the recurrence relation of the beta function gives
+
+\[ m_n(\mu)= \prod_{j=0}^{n-1} \left( 1-\frac{\kappa\mu}{\kappa+j} \right). \]
+
+Because the local rates are independent conditional on their shared mean, the probability of observing complete absence in all \(C\) contexts is \(m_n(\mu)^C\). Averaging over the uncertain shared mean therefore gives the marginal likelihood
+
+\[ L_{C,n} = \mathbb E_{\mu}[m_n(\mu)^C]. \]
+
+The effect of repeated omissions within a context can be understood by considering the low-usage region of this likelihood. When many observations have accumulated without a single occurrence of the target, small values of \(\mu\) increasingly dominate the explanations of the history under permission.
+
+Expanding the logarithm of the conditional likelihood near \(\mu=0\), we obtain
+
+\[ \begin{aligned} -\log m_n(\mu) &= -\sum_{j=0}^{n-1} \log\left( 1-\frac{\kappa\mu}{\kappa+j} \right)\\ &= \mu\sum_{j=0}^{n-1} \frac{\kappa}{\kappa+j} +O(\mu^2). \end{aligned} \]
+
+The remainder can be bounded uniformly in \(n\) near zero because the squared coefficients form a summable sequence.
+
+We define the resulting within-context scale as
+
+\[ \boxed{d_n=\sum_{j=0}^{n-1}\frac{\kappa}{\kappa+j}=\kappa[\psi(\kappa+n)-\psi(\kappa)],}\tag{7}\label{eq:7} \]
+
+where \(\psi(x)=d\log\Gamma(x)/dx\) is the digamma function.
+
+The quantity \(d_n\) describes how strongly a sequence of omissions constrains the shared mean in the low-usage region. Its individual terms decrease with the number of observations already accumulated within the context. The first observation contributes a coefficient of one, while subsequent observations contribute progressively smaller coefficients.
+
+For \(C\) conditionally independent contexts, the leading term in the negative log conditional likelihood is \(Cd_n\mu\). This suggests that the combined influence of context number and within-context repetition may be characterized by the joint scale
+
+\[ T=Cd_n. \]
+
+The following result establishes this relationship.
+
+\textbf{Proposition 1 (Joint evidence law).} Fix positive \(A,B,\kappa\). For any sequences of positive integers \(C,n\) such that \(Cd_n\to\infty\),
+
+\[ \boxed{L_{C,n}\sim\frac{\Gamma(A+B)}{\Gamma(B)}(Cd_n)^{-A},\qquad I_{C,n}=A\log(Cd_n)+O(1).}\tag{8}\label{eq:8} \]
+
+The result follows from the behavior of the marginal likelihood near the low-usage boundary. Under the Beta prior, the density of the shared mean behaves proportionally to \(\mu^{A-1}\) near zero. Meanwhile, the conditional likelihood approaches an exponential function of the joint scale,
+
+\[ m_n(\mu)^C\approx e^{-Cd_n\mu}, \]
+
+in the region that dominates the integral. Rescaling this region by \(T=Cd_n\) yields the power-law decay of the marginal likelihood. Supplement~S2 provides the complete proof, including uniform control of the approximation when the number of contexts and observations per context increase together.
+
+The joint evidence law distinguishes two ways in which a learner can acquire further experience.
+
+If the number of observations within each context is fixed, then \(d_n\) is constant and increasing the number of contexts gives
+
+\[ I_{C,n}=A\log C+O(1). \]
+
+Alternatively, if the number of contexts is fixed, the within-context scale satisfies
+
+\[ d_n=\kappa\log n+O(1), \]
+
+so that repeated observations within those contexts give
+
+\[ I_{C,n}=A\log\log n+O(1). \]
+
+The two kinds of experience thus produce different long-run rates of evidence accumulation. Repeated observations within a familiar context increasingly support the explanation that its local usage rate is low. Observations from new contexts provide information about additional local rates, while the possibility of a low shared usage tendency remains available as an explanation across contexts.
+
+The logarithmic and double-logarithmic laws reflect how the models represent rare-use environments. As omissions accumulate, the likelihood under permission is increasingly determined by the probability assigned to very low rates. In the Beta models, the behavior of the corresponding densities near zero determines how rapidly support for permission declines.
+
+Within-context repetition and experience across contexts enter the joint law differently. The distinction also matters when the total number of observations is fixed.
+
+\subsection{2.5 The informational value of context diversity}\label{context-refinement-at-fixed-observation-count}
+
+The joint evidence law describes learning when the amount of experience becomes large. A related question concerns the value of different kinds of experience when the total number of observations is fixed.
+
+Consider two learners who have each observed sixteen occasions without encountering a target expression. One learner receives all sixteen observations from a single persistent context, whereas the other encounters them across several communicative settings whose local usage rates vary independently conditional on a shared tendency.
+
+Under the hypothesis that the expression is permitted, a single unusually low local rate can explain the first learner's entire history. For the second learner, the same explanation must account for omissions across multiple local environments. We therefore expect these histories to differ in their evidential value, even though the number of omissions is identical.
+
+We can establish this relationship without assuming a particular distribution for the local usage rates.
+
+Let
+
+\[ m_n(\mu) = \mathbb E[(1-\theta_c)^n\mid\mu] \]
+
+denote the conditional probability of \(n\) omissions in a persistent context, as in the preceding section.
+
+\textbf{Proposition 2 (Context refinement).} Suppose that local usage rates are persistent within contexts and that new contexts draw rates independently from the same conditional distribution given a shared mean \(\mu\). For any positive integers \(n_1,n_2\),
+
+\[ \boxed{ m_{n_1+n_2}(\mu) \geq m_{n_1}(\mu)m_{n_2}(\mu). }\tag{9}\label{eq:9} \]
+
+To understand the origin of this inequality, let
+
+\[ X=1-\theta_c \]
+
+denote the local probability of an omission. Then the left-hand side is
+
+\[ \mathbb E[X^{n_1+n_2}\mid\mu] = \mathbb E[X^{n_1}X^{n_2}\mid\mu]. \]
+
+Both factors increase with \(X\): a context with a low usage rate simultaneously makes both blocks of omissions more probable. Their conditional covariance is therefore nonnegative, giving
+
+\[ \mathbb E[X^{n_1}X^{n_2}\mid\mu]\geq\mathbb E[X^{n_1}\mid\mu]\,\mathbb E[X^{n_2}\mid\mu]. \]
+
+The left-hand side describes two blocks of observations sharing the same persistent rate, while the right-hand side describes two blocks generated by independently drawn local rates.
+
+Averaging over the same distribution of the shared mean preserves the inequality. Consequently, redistributing a fixed number of omissions across conditionally independent contexts decreases their likelihood under permission and increases their evidential value. The inequality is strict whenever the conditional local-rate distribution is nondegenerate, with strictness after marginalization when such variation occurs with positive probability.
+
+We refer to this change in the organization of observations as context refinement.
+
+A new context contributes information when its local usage conditions vary independently given the shared tendency. Under a common permission prior, the resulting increase in omission evidence lowers the posterior probability of permission.
+
+This prediction can be examined experimentally by presenting learners with equal numbers of omissions distributed across different numbers of communicative contexts, while manipulating the degree to which those contexts share or independently vary their usage tendencies.
+
+\subsection{2.6 How positive experience changes the meaning of absence}\label{positive-observations-calibrate-later-absence}
+
+An expectation about how often a target should occur can begin to take shape before the learner hears the target itself. Other expressions and the situations in which they occur can provide information about its expected use.
+
+Imagine two learners who have acquired the same structural evidence for an unfamiliar expression. Before encountering further omissions of that expression, one learner discovers that related expressions occur frequently throughout the language environment, whereas the other discovers that such expressions are relatively uncommon.
+
+If these related expressions provide information about the circumstances under which the target would be used, the first learner should form a higher expectation of encountering the target under permission. The same subsequent omissions would then provide different amounts of evidence to the two learners.
+
+We formalize this idea by considering auxiliary observations that inform the shared usage mean introduced in Section~\hyperref[a-joint-law-for-shared-uncertainty-across-contexts]{2.4}.
+
+Let \(X_j\in\{0,1\}\) denote the outcome of auxiliary observation \(j\), with \(X_j=1\) indicating a positive observation. We assume that each observation samples the effective-use environment of the target independently conditional on \(\mu\), so that
+
+\[ X_j\mid\mu\sim\operatorname{Bernoulli}(\mu). \]
+
+For example, one can record whether a known permitted expression occurs on a single occasion in an independently sampled context, provided its usage rate is exchangeable with the target's conditional on the shared mean. Conditional on that mean, the auxiliary contexts are drawn independently of the target contexts.
+
+Suppose the learner receives \(M\) auxiliary observations, of which \(k\) have positive outcomes. Their likelihood is proportional to
+
+\[ \mu^k(1-\mu)^{M-k}. \]
+
+Combining this likelihood with the prior
+
+\[ \mu\sim\operatorname{Beta}(A,B) \]
+
+gives the updated distribution
+
+\[ \mu\mid\mathbf X \sim \operatorname{Beta}(A+k,B+M-k), \]
+
+where \(\mathbf X=(X_1,\ldots,X_M)\).
+
+The posterior mean of the shared usage rate is now
+
+\[ \mathbb E[\mu\mid\mathbf X] = \frac{A+k}{A+B+M}. \]
+
+Positive auxiliary observations therefore increase the expected usage rate while keeping the number of auxiliary observations fixed. We can now examine how this change influences the evidence supplied by a later omission history.
+
+\textbf{Proposition 3 (Shared-rate calibration).} Under the auxiliary observation model above, the likelihood of a subsequent omission history with context allocation \(\mathbf n=(n_1,\ldots,n_C)\) is
+
+\[
+\boxed{\mu\mid\mathbf X\sim\operatorname{Beta}(A+k,B+M-k),\qquad
+L(\mathbf n\mid k,M)=\mathbb E_{\mu\mid\mathbf X}\!\left[\prod_{c=1}^{C}m_{n_c}(\mu)\right].}
+\tag{10}\label{eq:10}
+\]
+
+For fixed \(M\) and fixed nonempty target observation allocation \(\mathbf n\), the omission likelihood decreases as the number of positive auxiliary observations \(k\) increases.
+
+Each factor \(m_{n_c}(\mu)\) decreases with \(\mu\), because complete absence becomes less probable when the shared expected usage rate is high. Additional positive observations shift the posterior distribution of \(\mu\) toward higher values. Averaging the decreasing omission likelihood over this updated distribution consequently produces a smaller marginal likelihood and a larger amount of evidence against permission.
+
+Under the factorized prior, \(Z\) and \(\mu\) are conditionally independent given \(S\), so the auxiliary observations update expected usage while the initial permission probability remains \(\pi(S)\).
+
+This calibration also changes the long-run behavior of evidence accumulation. For fixed \(M\) and \(k\), the updated Beta distribution has a low-rate density proportional to \(\mu^{A+k-1}\). Applying Proposition 1 therefore gives
+
+\[ I_{C,n} = (A+k)\log(Cd_n)+O(1). \]
+
+Positive experience thus reduces the range of low-usage explanations available to the learner, increasing the strength of subsequent omission evidence.
+
+A second source of calibration arises from the observation of communicative situations themselves. A learner may discover that the meaning associated with an unfamiliar expression becomes relevant frequently, even without hearing that expression.
+
+To represent this process, let \(\nu\) denote the shared probability of encountering a relevant communicative opportunity, with
+
+\[ \nu\sim\operatorname{Beta}(A,B) \]
+
+and
+
+\[ q_c\mid\nu \sim \operatorname{Beta} \bigl(\kappa\nu,\kappa(1-\nu)\bigr). \]
+
+Suppose that the conditional choice probability \(r_0\) of the permitted expression is known. Its effective usage probability within context \(c\) is then
+
+\[ \theta_c=r_0q_c. \]
+
+Consequently, the conditional probability of observing \(n\) omissions within a context is
+
+\[ h_n(\nu;r_0) = \mathbb E[(1-r_0q_c)^n\mid\nu]. \]
+
+Observing additional scenes containing relevant meanings shifts beliefs toward larger values of \(\nu\), making the subsequent target omissions less probable. The strength of this effect depends on the conditional choice probability \(r_0\), since a speaker may still select an alternative form even when a relevant opportunity arises.
+
+Scene labels calibrate the opportunities for encountering a permitted target. Observations of exchangeable related forms can calibrate its effective use rate directly. Both routes allow experience outside the target history to change the evidence it supplies.
+
+\subsection{2.7 The interaction between structural support and expected use}\label{structural-support-can-reverse-its-posterior-ordering}
+
+Structural evidence and expected use can pull a learner's assessment in different directions. The candidate that fits the grammar better at the outset can also be the one whose continued absence is harder to explain.
+
+Consider two candidate expressions, \(H\) and \(L\). Previous structural experience may provide stronger evidence for the compatibility of \(H\), so that the learner initially considers it more likely to be permitted. At the same time, independent information about language use may suggest that \(H\), if permitted, would occur more frequently than \(L\).
+
+The learner's initial structural preference and the informativeness of later omissions then exert opposing influences. Continued absence reduces the plausibility of each expression with a positive expected usage rate. The initially favored expression can lose support more rapidly; a candidate with zero usage probability retains its initial belief.
+
+\textbf{Proposition 4 (Structural-support reversal).} Suppose the two candidates have initial permission probabilities
+
+\[ 0<\pi_L<\pi_H<1 \]
+
+and known effective usage rates
+
+\[ 0\leq\theta_L<\theta_H<1. \]
+
+After \(n\) omissions of each candidate, Equation~\eqref{eq:2} gives
+
+\[ \ell_H(n) = \operatorname{logit}\pi_H +n\log(1-\theta_H) \]
+
+and
+
+\[ \ell_L(n) = \operatorname{logit}\pi_L +n\log(1-\theta_L), \]
+
+where \(\ell_i(n)\) denotes the posterior log odds of permission for candidate \(i\).
+
+Their difference is
+
+\[
+\begin{aligned}
+\Delta_n &= \ell_H(n)-\ell_L(n)\\
+&= \underbrace{\operatorname{logit}\pi_H-\operatorname{logit}\pi_L}_{\text{Initial structural advantage}}
+ - \underbrace{n\log\!\left(\frac{1-\theta_L}{1-\theta_H}\right)}_{\text{Extra omission evidence against }H}.
+\end{aligned}
+\]
+
+The first term is positive and represents the initial structural advantage of \(H\). The second term increases with the number of omissions because an omission of \(H\) is less probable under permission than an omission of \(L\).
+
+The initial preference strictly reverses when the second term exceeds the first, or equivalently when
+
+\[ \boxed{ n> n^*= \frac{ \operatorname{logit}\pi_H-\operatorname{logit}\pi_L }{ \log(1-\theta_L)-\log(1-\theta_H) }. }\tag{11}\label{eq:11} \]
+
+The crossover point is therefore determined by the magnitude of the initial structural advantage and the difference in the evidential contributions of subsequent omissions.
+
+For example, suppose that
+
+\[ \pi_H=0.90,\qquad \pi_L=0.60, \]
+
+and
+
+\[ \theta_H=0.30,\qquad\theta_L=0.04. \]
+
+The learner initially considers \(H\) considerably more likely to be permitted. However, under the permission hypothesis, each omission of \(H\) is much more surprising than the corresponding omission of \(L\). Substituting these values into Equation~\eqref{eq:11} gives a crossover at \(n^*\approx5.67\), so that the initial ordering reverses after the sixth omission.
+
+When usage rates are uncertain, each candidate has its own marginal omission likelihood, obtained by averaging over the corresponding distribution of possible usage rates. The difference in posterior log odds can then be expressed as
+
+\[ \Delta(\mathbf n) = \Delta_0-I_H(\mathbf n)+I_L(\mathbf n), \]
+
+where \(\Delta_0\) is the initial log-odds advantage of candidate \(H\), and \(I_H(\mathbf n)\) and \(I_L(\mathbf n)\) are the cumulative omission evidence for the two candidates. Here the number of contexts and the allocation of observations within them influence the point at which the initial preference reverses.
+
+Repeated omissions can therefore overturn a difference in initial structural support. In the hierarchical model, the same number of omissions can reach that point at different times depending on how the observations are distributed across contexts.
+
+The predicted trajectory can be examined by independently manipulating the initial structural support and expected usage of unfamiliar expressions, then measuring their relative acceptability at successive stages of learning.
+
+\subsection{2.8 Distinguishing the mechanisms underlying language use}\label{observing-semantic-opportunities-separates-opportunity-from-choice}
+
+The preceding results establish how expectations about language use can influence the acquisition of grammatical restrictions. To investigate these expectations empirically, however, researchers must be able to distinguish the components of the generative process from which they arise.
+
+Consider a permitted expression that occurs on 21\% of observation occasions. This frequency could arise in an environment where the relevant meaning becomes available relatively infrequently, but speakers often select the target when it does. Alternatively, the meaning may be available frequently while speakers usually choose another form.
+
+For instance, the two parameter settings
+
+\[ (q_A,r_A)=(0.35,0.60) \]
+
+and
+
+\[ (q_B,r_B)=(0.70,0.30) \]
+
+both give the same effective usage probability,
+
+\[ q_Ar_A=q_Br_B=0.21. \]
+
+A researcher who records only whether the expression occurs will therefore observe the same probability distribution in both environments.
+
+This raises a question about identifiability: which aspects of the generative process can be recovered from the observations available to the researcher?
+
+Conditional on permission, suppose that we observe \(N\) independent occasions with constant opportunity and choice probabilities \(q,r\in(0,1)\). Let \(N_Y\) denote the number of occasions on which the target expression is produced.
+
+If only target occurrences are recorded, the likelihood is
+
+\[ P(\mathbf Y\mid q,r) = (qr)^{N_Y}(1-qr)^{N-N_Y}. \]
+
+Its logarithm is
+
+\[ \ell_Y(q,r) = N_Y\log(qr) +(N-N_Y)\log(1-qr). \]
+
+The dependence on \(q\) and \(r\) occurs entirely through their product. Accordingly, any admissible parameter transformation
+
+\[ q\longrightarrow cq,\qquad r\longrightarrow r/c \]
+
+for positive \(c\) preserves the likelihood.
+
+To characterize this equivalence mathematically, we use the Fisher information matrix. For a parameter vector \(\boldsymbol\eta=(q,r)^\top\), this matrix is defined as the expected outer product of the log-likelihood gradient,
+
+\[ \mathcal I(\boldsymbol\eta) = \mathbb E\left[ \nabla_{\boldsymbol\eta}\ell \left(\nabla_{\boldsymbol\eta}\ell\right)^\top \right]. \]
+
+It measures the information supplied by observations about different parameter directions. A zero-information direction corresponds to a direction along which the parameters may change without producing a corresponding local change in the observation distribution.
+
+For the Bernoulli occurrence model, the effective parameter is \(\theta=qr\), whose gradient is
+
+\[ \nabla_{\boldsymbol\eta}\theta = \begin{pmatrix} r\\ q \end{pmatrix}. \]
+
+Since the Fisher information for \(N\) Bernoulli observations with parameter \(\theta\) is \(N/[\theta(1-\theta)]\), the information matrix for \(q\) and \(r\) is
+
+\[ \boxed{ \mathcal I_Y = \frac{N}{qr(1-qr)} \begin{pmatrix} r^2&qr\\ qr&q^2 \end{pmatrix}. }\tag{12}\label{eq:12} \]
+
+The matrix is an outer product of a single vector with itself and consequently has rank one. Observations constrain the effective usage probability \(qr\), while all admissible combinations of \(q\) and \(r\) sharing the same product remain observationally equivalent.
+
+Increasing the number of target-only observations improves the precision with which their product can be estimated, but leaves the separate probabilities unidentified.
+
+We now consider a different observation protocol in which the researcher also records whether each communicative occasion contains an opportunity to express the relevant meaning.
+
+Conditional on permission, the joint observation of opportunity \(O\) and production \(Y\) distinguishes three possible outcomes:
+
+\[ \begin{aligned} P(O=0,Y=0)&=1-q,\\ P(O=1,Y=0)&=q(1-r),\\ P(O=1,Y=1)&=qr. \end{aligned} \]
+
+Let \(N_O\) denote the number of observations containing relevant opportunities, and \(N_Y\) the number of target productions within those opportunities.
+
+The joint log likelihood becomes
+
+\[
+\ell_{O,Y}(q,r)
+  = \underbrace{N_O\log q+(N-N_O)\log(1-q)}_{\text{Communicative opportunity}}
+  + \underbrace{N_Y\log r+(N_O-N_Y)\log(1-r)}_{\text{Form choice given opportunity}}.
+\]
+
+The first term describes the availability of communicative opportunities, while the second describes the selection of expressions conditional on those opportunities. The two components can consequently be estimated from different parts of the observations.
+
+Their maximum-likelihood estimates are
+
+\[ \hat q=\frac{N_O}{N}, \qquad \hat r=\frac{N_Y}{N_O}, \]
+
+with the second estimator defined whenever \(N_O>0\).
+
+The corresponding Fisher information matrix is
+
+\[ \boxed{ \mathcal I_{O,Y} = \begin{pmatrix} \dfrac{N}{q(1-q)}&0\\ 0&\dfrac{Nq}{r(1-r)} \end{pmatrix}. }\tag{13}\label{eq:13} \]
+
+Both diagonal elements are positive for interior parameter values, and the information matrix therefore has rank two.
+
+\textbf{Proposition 5 (Observation and identification).} Conditional on grammatical permission and under the independent constant-rate observation model, target-only observations identify the effective usage probability \(qr\). Observing communicative opportunities and the associated production choices separately identifies both \(q\) and \(r\).
+
+Records of communicative opportunities tell us how often a meaning is available. The choices made on those occasions tell us how speakers select among the available forms. For a permitted expression, observing both makes the two components of usage individually identifiable.
+
+When permission is itself the object of inference, independent structural evidence and observations of known permitted alternatives can help distinguish grammatical restriction from a strong preference for another form.
+
+\section{3. Methods}\label{methods}
+
+Our account begins with a learner who discovers a potentially grammatical expression and then has to interpret its absence. Controlled artificial grammars isolate how learners can acquire structural support for unfamiliar combinations. Numerical analyses show how different sources and arrangements of experience affect the evidence supplied by their absence. We use behavioral experiments and natural speech to examine which aspects of this experience matter for human learning and for predicting the use of particular forms.
+
+\subsection{3.1 Structural generalization in controlled artificial grammars}\label{computational-theory-and-artificial-grammars}
+
+The first question concerns how a learner can acquire evidence for the compatibility of two words without having encountered them together. To isolate the contribution of shared predictive information, we constructed artificial grammars in which some words were available to the learner individually, while all combinations involving those words and a particular class of grammatical partners were absent from training. The underlying grammar nevertheless specified which of these unseen combinations were structurally compatible, allowing us to evaluate the learner's inferences against a known generative structure.
+
+We generated thirty independently randomized grammars, each containing three balanced latent grammatical categories, twelve determiners, thirty-six nouns, and twelve continuation tokens. Each category contained four determiners, twelve nouns, and four category-associated continuation tokens. Nine nouns in each category appeared in determiner frames, whereas the remaining three appeared exclusively after a neutral initial frame. These nine neutral-frame nouns therefore had individual linguistic histories but no direct training history with any determiner.
+
+At test, we considered all 108 pairings between the twelve determiners and the nine neutral-frame nouns. A pairing was classified as compatible if its constituent words belonged to the same latent category and incompatible otherwise. Because every evaluated pair had zero direct adjacency counts during training, successful discrimination required information extending beyond direct pairwise experience.
+
+The shared-context bridging estimator introduced in Section~\hyperref[shared-continuations-supply-structural-support]{2.2} assigned each candidate pairing a compatibility score based on the agreement between the centered, background-weighted continuation profiles of its constituent words. We compared these scores with those obtained from direct-pair memory and from two alternative approaches to extracting distributional structure: cosine similarity between continuation profiles and \(k\)-means clustering of those profiles into categories. Cosine similarity and clustering test whether these predictive profiles support generalization when read out in other ways, while direct-pair memory measures what can be recovered from the pairs themselves.
+
+To examine whether structural generalization depended specifically on the predictive relationships available in the training language, we manipulated those relationships in two ways. First, we varied the proportion of continuation tokens generated independently of grammatical category. This manipulation progressively weakened the relationship between a word's category and the continuation it predicted, providing a means of examining the theoretical separation law derived in Equation~\eqref{eq:4}. Second, we permuted continuation tokens across utterances after generating the training corpus. This permutation preserved the overall frequencies of continuation tokens and the observed determiner--noun exposure structure while disrupting the predictive associations linking the words to their continuations.
+
+We evaluated generalization at five amounts of linguistic exposure: 120, 300, 700, 1,500, and 4,000 training sentences. Performance was measured using the area under the receiver operating characteristic curve (AUC), interpreted here as the probability that a randomly selected compatible combination receives a higher score than a randomly selected incompatible combination, with half credit assigned to ties. An AUC of 0.5 corresponds to chance-level discrimination.
+
+Uncertainty intervals were obtained by resampling independent grammar realizations. Supplement~S7 describes the grammar-generation procedure and continuation-noise manipulation in further detail, together with complementary analyses comparing structural generalization with sequence recognition in recurrent neural networks and human statistical-learning data.
+
+\subsection{3.2 Computational analyses of learning from absence}\label{computational-analyses-of-learning-from-absence}
+
+Having examined how structural evidence can be obtained for an unfamiliar expression, we next investigated how subsequent observations influence the learner's belief that the expression is permitted. The mathematical framework in Section~\hyperref[theory]{2} predicts that this inference depends on both the expected use of the expression and the organization of the learner's experience. We conducted a series of numerical analyses to characterize these predictions under finite amounts of exposure and to examine how they might be distinguished experimentally.
+
+\subsubsection*{Evidence accumulation and context allocation}
+
+We first compared the three models of usage-rate uncertainty described in Sections~\hyperref[persistent-local-uncertainty]{2.3}--\hyperref[a-joint-law-for-shared-uncertainty-across-contexts]{2.4}: a known fixed usage rate, an unknown rate that persists within each context, and a hierarchical model in which local rates vary around an uncertain shared mean.
+
+To isolate the influence of contextual organization, we held the total number of target omissions constant while varying their allocation across contexts. For example, sixteen observations could arise within one persistent context, within four contexts containing four observations each, or within sixteen contexts containing one observation each. Under the hierarchical model, observations within a context shared the same local usage rate, while local rates in different contexts were independently drawn conditional on the shared mean.
+
+For each observation design, we calculated the probability of complete target absence under the hypothesis of grammatical permission. Its negative natural logarithm gives the amount of evidence supplied by the omission history, as defined in Section~\hyperref[structural-permission-semantic-opportunity-and-form-choice]{2.1}. This quantity provides a common scale on which the consequences of different usage-rate assumptions can be compared.
+
+The numerical illustrations used a known effective rate of 0.20, independent local rates drawn from \(\operatorname{Beta}(0.8,3.2)\), and a hierarchical model with a shared mean drawn from \(\operatorname{Beta}(1,4)\) and local concentration \(\kappa=4\). These specifications share the same initial mean effective usage rate while differing in how uncertainty is distributed across observations and contexts.
+
+We used Beta-function ratios and finite products to compute the likelihoods and integrated over uncertain shared means by Gaussian quadrature, with adaptive quadrature as a check. Across 75 settings of the prior and exposure design, we examined how far the exact likelihood was from its asymptotic approximation. For the finite-exposure comparison, we quantified the change in omission evidence across allocations by taking the log ratio of their omission likelihoods.
+
+\subsubsection*{Calibration of expected use}
+
+The evidence carried by an omission depends on how frequently the learner expects a permitted expression to occur. We therefore examined how experience with related expressions or communicative opportunities changes the interpretation of an otherwise identical target history.
+
+The numerical design comprised two stages. During the first stage, the learner received twelve auxiliary observations, with the number of positive outcomes varied across conditions. These observations informed the expected use of the target without changing its own occurrence history. During the second stage, every learner encountered the same sixteen target omissions, distributed across four contexts containing four observations each.
+
+The initial probability of grammatical permission was held at 0.80. Under the factorized specification described in Supplement~S1, auxiliary observations updated the shared usage-rate distribution while leaving the initial permission probability unchanged. The simulations used the shared prior parameters \(A=1\) and \(B=4\) and the local concentration \(\kappa=4\).
+
+We considered two sources of auxiliary information. In the effective-rate model, auxiliary observations informed the shared effective usage tendency directly. In the scene-based opportunity model, they indicated whether relevant meanings were available in communicative scenes, with the permitted target assigned a known conditional choice probability \(r_0=0.60\).
+
+For each calibration history, we computed the updated distribution of expected use and the posterior probability of permission following the fixed target omission sequence. Holding structural support and target exposure constant allowed us to isolate how information acquired elsewhere in the environment influences later restriction.
+
+\subsubsection*{Interaction between structural support and expected use}
+
+We next examined how initial structural knowledge and subsequent omission evidence interact when the learner evaluates two unfamiliar expressions.
+
+In the fixed-rate illustration, candidate \(H\) received an initial permission probability of 0.90 and an effective usage probability of 0.30 under permission. Candidate \(L\) received corresponding probabilities of 0.60 and 0.04. Thus, the candidate with the stronger structural support was also expected to occur more frequently.
+
+We calculated the posterior permission probabilities of both candidates after successive matched omissions and compared their trajectories with the crossover predicted by Equation~\eqref{eq:11}. We then extended this analysis to uncertain usage rates by assigning the candidates different shared-rate distributions and evaluating their marginal omission likelihoods across different context allocations. The hierarchical illustration used \(\operatorname{Beta}(4,8)\) and \(\operatorname{Beta}(1,11.5)\) shared-rate distributions for \(H\) and \(L\), respectively, with \(\kappa=4\) for both candidates. Further details are provided in Supplement~S5.
+
+\subsubsection*{Parameter recovery and discrimination between generating mechanisms}
+
+The observation analysis in Section~\hyperref[observing-semantic-opportunities-separates-opportunity-from-choice]{2.8} distinguishes the information available from linguistic occurrences alone from that available when communicative opportunities are also recorded. To examine parameter estimation under the latter protocol, we generated simulated observations from a permitted expression with communicative-opportunity probability \(q=0.35\) and conditional choice probability \(r=0.60\).
+
+At each sample size of 32, 64, 128, 256, and 512 observations, we generated 4,000 independent datasets. Each simulated observation recorded whether a relevant opportunity arose and whether the target expression was produced. We estimated the opportunity probability from the proportion of observations containing a relevant opportunity and the conditional choice probability from the proportion of those opportunities on which the target was selected. The combined effective usage probability was estimated from the overall occurrence frequency. We evaluated recovery using the mean absolute difference between the estimated and generating parameter values.
+
+A complementary model-recovery analysis examined whether complete-absence observations could distinguish the three usage-rate mechanisms considered above. We generated binary presence-or-absence outcomes across eighteen exposure-allocation designs under the fixed-rate, persistent local-rate, and uncertain shared-mean models, all with the same initial mean usage rate of 0.20.
+
+For each generating mechanism and sample size, we simulated 3,000 datasets and selected the candidate model assigning the highest likelihood to the observed outcomes. We report recovery for 36 and 450 independent lexical items. The candidate model parameters were fixed in this analysis, allowing us to examine the distinguishability of the specified mechanisms under controlled conditions. Supplement~S12 provides additional details.
+
+\subsection{3.3 Meaning competition and the relationship between judgment and production}\label{meaning-conditioned-judgments-and-linked-production}
+
+An important prediction of the generative account is that the information carried by linguistic experience depends on the communicative functions of the expressions encountered. We examined the behavioral relevance of this idea using the existing artificial-language experiments of Samara et al.~\cite{art02}, which distinguish the effects of exposure to a familiar construction from the effects of exposure to a competing expression that conveys the same meaning.
+
+\subsubsection*{Experimental conditions and behavioral measures}
+
+The original experiments presented adults and children with unfamiliar words and constructions. The linguistic forms and their exposure counts were matched between two training conditions, while the relationships between construction meanings were manipulated.
+
+In the preemption condition, alternative constructions could convey matching event meanings. In the entrenchment condition, the constructions conveyed distinct meanings. This design allowed the effect of meaning-matched competition to be examined while controlling the learners' exposure to the linguistic forms themselves.
+
+The five experiments provide 440 participant entries, with 12,760 judgments and 14,080 production responses. We analyzed the 10,792 judgments involving semantically matched items.
+
+Of particular interest were two classes of combinations that had not occurred during training. Novel combinations contained words introduced at test, whereas unattested restricted combinations contained familiar words that had occurred only in the alternative construction during training. The former provide information about the learner's willingness to extend a construction to a new word; the latter reveal how experience with a particular word influences willingness to extend it beyond its observed uses.
+
+We also distinguished attested combinations, which had occurred during training, and combinations involving alternating words, which had been presented in both constructions.
+
+For each participant, we calculated a restriction index by subtracting their mean rating of unattested restricted combinations from their mean rating of novel combinations. Larger values indicate greater reluctance to generalize a familiar restricted word relative to a word introduced at test.
+
+We estimated the preemption-minus-entrenchment difference in this index separately within each experiment and then averaged the five contrasts with equal experiment weights. Uncertainty intervals were obtained by resampling participants within experiment and training condition.
+
+\subsubsection*{Linking judgment to linguistic production}
+
+The original experiments also provide an opportunity to investigate whether knowledge expressed in acceptability judgments is informative about the learner's own linguistic choices.
+
+If judgment and production draw on shared knowledge about particular word--construction combinations, then a participant's assessment of a restricted combination should help predict whether that participant produces the combination when given an appropriate communicative scene.
+
+We linked each participant's judgments to their own production responses. The critical production trials involved a familiar restricted word, a scene calling for the construction absent from that word's training history, and a response containing one of the two marked constructions. The binary outcome indicated whether the participant produced the unattested restricted combination. The analysis included 399 learners and 3,162 such productions.
+
+We fitted nested binomial logistic regressions to each learner's restricted-choice count and total number of eligible responses, using \(L_2\) regularization as defined in Supplement~S8.2.
+
+The reference model included experiment-by-condition intercepts and participants' mean ratings of novel and attested combinations. These predictors accounted for the experimental training condition and aspects of general judgment behavior. The extended model additionally included the participant's mean rating of unattested restricted combinations, allowing us to examine the predictive contribution of knowledge associated with the particular restriction.
+
+To assess the specificity of this information, we also considered a comparison model that added alternating-item ratings to the reference predictors.
+
+\subsubsection*{Predictive evaluation and response-scale controls}
+
+We evaluated whether the relationship between judgments and production generalized to learners whose production data were withheld during fitting. Participants were assigned to five cross-validation folds stratified by experiment and training condition. Each participant's productions stayed together in the same fold.
+
+We additionally performed leave-one-experiment-out evaluation, using a common training-condition indicator in place of experiment-specific intercepts to examine generalization across experimental settings.
+
+Prediction was evaluated using the change in held-out log probability per production relative to the reference model. Positive values indicate that the additional judgment information improves the probability assigned to observed production choices. We calculated both participant-equal averages, which give every learner the same weight, and production-weighted averages, which give every production analyzed the same weight. Uncertainty intervals were estimated from 20,000 participant-bootstrap samples.
+
+Because training conditions may also influence how learners use an acceptability rating scale, we examined the judgments using an ordinal model that allowed condition-specific thresholds between successive categories of the five-point scale. A reference specification included a condition effect specific to unattested restricted combinations. We compared this with a model allowing additional condition effects for novel and alternating combinations, using eight participant folds within each experiment.
+
+Supplement~S8 describes the sample definitions, predictive comparisons, and sensitivity analyses, and discusses how an experiment could vary context allocation.
+
+\subsection{3.4 Context-dependent usage in naturalistic speech}\label{natural-language-use-across-families-and-corpora}
+
+The preceding computational results predict that uncertainty about local usage rates influences the information carried by repeated omissions. For this mechanism to be relevant to natural language acquisition, the linguistic environments encountered by learners must exhibit meaningful variation in the use of particular forms.
+
+We examined this premise using English article use in naturally occurring adult and child speech. Articles provide a measurable example of linguistic forms whose occurrence depends on lexical, grammatical, semantic, and communicative circumstances. Our aim was to determine whether their usage rates vary systematically across recording sources after accounting for important lexical and grammatical factors.
+
+\subsubsection*{Corpus and observation units}
+
+We combined the gold-annotated training, development, and test partitions of UD-English-CHILDES \cite{art08}, covering eleven families from six recording corpora. Adult speech included utterances from parents, investigators, grandparents, caretakers, and relatives, while child speech consisted of utterances produced by the target children.
+
+For each eligible common-noun occurrence, we recorded whether the noun was accompanied by an article. An article was identified through a dependent bearing the dependency relation \texttt{det}, the part-of-speech tag \texttt{DET}, and the lemma \emph{a} or \emph{the}. The lemma \emph{a} also covers \emph{an}.
+
+Differences in the lexical and grammatical composition of speech can produce apparent variation in article use even when speakers have similar usage tendencies under comparable conditions. To account for these factors, we grouped noun occurrences by lexical identity, grammatical number, and syntactic role.
+
+Grammatical number was classified as singular (\texttt{NN}), plural (\texttt{NNS}), or unspecified. Syntactic roles were grouped into subject, object, root, and other categories according to the dependency annotations. The subject category included \texttt{nsubj} and \texttt{csubj}, and the object category included \texttt{obj} and \texttt{iobj}. Each stratum therefore contained occurrences of the same noun under comparable observed grammatical conditions.
+
+\subsubsection*{Modeling source-dependent variation}
+
+To determine whether recording sources provide additional information about linguistic usage, we compared two probabilistic models that shared the same lexical and grammatical reference information.
+
+The reference model integrated uncertainty about lexical article-use rates and rates conditional on grammatical number and dependency role. The source-varying model additionally allowed local rates to vary across recording sources around the uncertain reference distribution.
+
+Both models were fitted using adult training speech. Shared priors and concentration parameters were estimated from the training sources, so that the degree of source-specific variation was determined by the available training data.
+
+We evaluated prediction for previously unseen recording sources by withholding entire families or entire corpora before model estimation. Nouns were eligible for evaluation when they occurred at least eight times in the corresponding adult training data.
+
+The evaluation included the original division into seven training families and four test families, all eleven leave-one-family-out evaluations, and all six leave-one-corpus-out evaluations. In the corpus-level design, all families belonging to the evaluation corpus were withheld together.
+
+Observations sharing a local usage tendency can reveal that tendency through their joint pattern of article use and absence. We therefore evaluated joint marginal probabilities within each family--lexical--grammatical cell and summed their log probabilities over the held-out source, summarizing the gain over the reference per noun token. This score measures how much accounting for source variation improves the description of the observed groups.
+
+We calculated both source-equal and token-weighted averages. Uncertainty intervals were obtained by resampling families or corpora together with their corresponding log-score gains and observation counts.
+
+\subsubsection*{Testing the clustering of complete absence}
+
+The source-varying model predicts that observations sharing a local usage rate may exhibit stronger clustering of omissions than expected under a homogeneous-use model. We therefore conducted a separate conditional randomization analysis to examine this property directly.
+
+Within each lexical-by-number-by-role stratum, we held fixed the total number of articles and the number of noun occurrences contributed by each family. We then randomly redistributed article occurrences among families using multivariate hypergeometric allocation.
+
+This procedure preserved the observed lexical and grammatical composition, total article counts, and source exposure counts, while removing systematic differences in usage tendencies across families under the homogeneous-use reference.
+
+We excluded family cells with fewer than two noun occurrences. We retained strata with at least two eligible families, at least eight eligible noun occurrences in total, and both article-bearing and article-free occurrences.
+
+For adult and child speech separately, we compared the observed number of source cells containing no articles and the within-stratum dispersion of article use with the corresponding distributions obtained from 1,999 random reallocations.
+
+A source-varying model tests whether allowing families to have distinct usage tendencies helps predict new speech. If observations from the same family share such tendencies, wholly article-free groups should occur more often within families than under a common rate. The conditional randomization tests this second consequence in the observed speech.
+
+Supplement~S9 describes the reference models, eligibility criteria, cross-source comparisons, and randomization statistics in further detail. Supplement~S10 additionally examines complete-absence probabilities and the predictive information contained in the recorded temporal ordering of linguistic observations.
+
+\subsection{3.5 Transfer of usage knowledge across lexical items}\label{transfer-of-use-rates}
+
+The structural generalization analysis in Section~\hyperref[computational-theory-and-artificial-grammars]{3.1} examines whether shared predictive continuations provide information about the compatibility of previously unseen word combinations. Estimating the expected use of a linguistic form poses a related but distinct prediction problem. We therefore investigated whether short distributional contexts also provide transferable information about how frequently particular nouns occur with articles.
+
+For each noun, we estimated a distribution over what followed it in adult training speech. Each continuation was identified by its word and position, either one or two places after the noun. We treated the end of an utterance as a possible continuation. After filtering, 287 nouns were represented by 203 position-specific features.
+
+For a held-out noun, we estimated its article-use rate from the smoothed rates of training nouns, weighting their contributions by a power of the cosine similarity between continuation profiles. The resulting estimate was shrunk toward the pooled article-use rate of the fitting nouns. The pooled rate also served as a reference prediction.
+
+To reproduce the informational problem faced when learning the usage of a word from other words, we withheld the article-use histories of whole nouns. Their continuation profiles remained available, providing the model with indirect evidence from which to infer their usage rates. Five outer cross-validation folds were used for evaluation, with four inner folds selecting model settings using only the corresponding training nouns.
+
+To investigate whether the original continuation profiles contained transferable information beyond properties associated with lexical frequency, we permuted profiles among nouns of similar training frequency and repeated the prediction procedure.
+
+Because words can share grammatical properties even when their immediate continuations differ, we also asked whether syntactic roles provide transferable information about article use. Each profile gives the proportions of subject, object, root, and other occurrences for a noun.
+
+Performance was evaluated using held-out article outcomes in adult and child speech. Predictions were scored using a common Beta-binomial likelihood for groups of noun observations within families. We compared the resulting log probabilities with those assigned by the pooled-rate reference, using the same likelihood concentration for both models.
+
+Supplement~S10.4 describes the feature construction, model settings, permutation procedure, and evaluation.
+
+\subsection{3.6 Predicting children's construction judgments across languages}\label{five-language-model-comparison}
+
+The preceding analyses distinguish the problem of inferring structural relationships from that of estimating how frequently an expression will be used. Lexical experience, semantic information, and competition between alternative forms offer potential sources of information for the latter problem.
+
+To examine their predictive contributions across linguistic systems, we used the existing five-language causative-learning dataset of Ambridge et al.~\cite{art09}.
+
+\subsubsection*{Linguistic data and prediction target}
+
+Causative events can often be expressed through alternative constructions. In English, for example, a speaker may describe an event by saying \emph{She broke the vase} or \emph{She made the vase break}. The distribution of such expressions differs across languages and lexical items.
+
+We analyzed 13,169 binary acceptability judgments from 224 children across English, Hebrew, Hindi, Japanese, and K'iche'. Each language has sixty verbs with corpus counts by construction and ratings on four semantic features.
+
+We predicted children's acceptability judgments for verbs withheld from behavioral model fitting. Corpus counts and semantic features for these verbs remained available as linguistic input to the models.
+
+\subsubsection*{Computational models}
+
+We compared seven approaches that use different combinations of construction form, lexical frequency, semantic information, and competitive probability learning.
+
+The form-only model represented general preferences for the construction being judged. The frequency and semantic models added their respective predictors separately to the form-only baseline. An additive model combined frequency and semantic predictors.
+
+Two further models represented lexical construction-use tendencies through Beta-smoothed rates, either alone or together with semantic information. These models allowed uncertainty associated with sparse lexical observations to influence the estimated usage rates.
+
+Finally, we implemented the softmax corpus-learning architecture developed in the original study. This model maps information about lexical identity, causative marking, and semantic features to probabilities over three competing outputs: less-transparent causatives, more-transparent causatives, and other linguistic forms.
+
+Its input representation consisted of sixty lexical indicators, one causative indicator, four semantic features, and bias terms. The outputs were jointly normalized through a softmax function, so that the probability assigned to each expression depended on its score relative to the competing forms.
+
+Following the original modeling protocol, we trained the network on forty-eight independently sampled corpora of 10,000 tokens by minimizing a regularized cross-entropy objective. The resulting form probabilities were averaged across the trained networks.
+
+A child may have heard a construction rarely yet still consider it acceptable. To relate the corpus learner's predicted distribution of forms to the probability of a child accepting a form, we fitted a logistic model using the logit-transformed activation of the judged form and an indicator of that form. The other models used their corresponding frequency, semantic, and construction predictors within the common behavioral evaluation framework.
+
+\subsubsection*{Held-out evaluation}
+
+Within each language, we split the sixty verbs into five folds. In each fold, judgments for forty-eight verbs were used to fit the behavioral model, and judgments for the remaining twelve verbs were held out. Corpus counts and semantic information remained available for all sixty verbs.
+
+We estimated the smoothing priors, behavioral coefficients, and feature scaling using the forty-eight fitting verbs in each fold. All seven models were evaluated on the same held-out judgments.
+
+We measured predictive performance using the log probability assigned to the observed judgments. Model gains were first averaged within verbs and subsequently across verbs, giving each lexical item equal weight. Uncertainty intervals were estimated from 20,000 bootstrap samples of verbs.
+
+Supplement~S11 gives the learning objective, optimization procedure, predictors, and comparisons for the seven models.
+
+\section{4. Results}\label{results}
+
+\subsection{4.1 Shared predictions reveal the compatibility of unseen combinations}\label{shared-continuations-support-new-structural-combinations}
+
+A language learner's ability to produce unfamiliar expressions requires knowledge that extends beyond the combinations encountered during learning. We first investigated whether such knowledge could arise from the predictive relationships among words. In particular, we asked whether the separate histories of two words could provide evidence that they are structurally compatible even when the words themselves had never occurred together.
+
+Figure~\ref{fig:1}a illustrates the learning problem. In the artificial grammar, determiner D01 has occurred with several nouns, but never with noun N13*. The latter has appeared exclusively in a neutral initial frame. Nevertheless, the separate occurrences of D01 and N13* are frequently followed by the same continuation, U11, whereas another noun, N21*, tends to predict different continuations. These relationships provide a potential basis for distinguishing unfamiliar combinations that share grammatical properties from those that do not (Figure~\ref{fig:1}b).
+
+\begin{figure}[!htb]
+\makebox[\linewidth][c]{%
+\begin{minipage}{166mm}
+\captionsetup{font=integrated,skip=6pt}
+\centering
+\includegraphics[width=166mm,height=228mm,keepaspectratio]{Figure1.pdf}
+\caption{\textbf{Shared predictions provide evidence for previously unseen combinations.} \textbf{(a)} The training utterances contain determiners (D), nouns (N), a neutral initial frame (B), and continuation tokens (U). Nouns marked N* appear only in neutral frames; the D--N* combination queried at test has never occurred in training. \textbf{(b)} The determiner D01 and noun N13* both predict continuation U11. The upper panel shows their centered, frequency-weighted continuation profiles; the arrows below show selected conditional probabilities, with width proportional to probability. \textbf{(c)} SCB scores for all 108 unseen determiner--noun pairs, ordered by the generator\textquotesingle s three latent categories. \textbf{(d)} Discrimination of compatible and incompatible pairs as exposure increases, comparing SCB, the same estimator after scrambling continuations, and direct-pair memory. Points and intervals are means and 95\% grammar-bootstrap intervals over 30 generated grammars. AUC is a rank-based measure of discrimination, with chance performance at 0.5. \textbf{(e)} Category-independent continuation noise weakens the predictive signal during generation. In the scrambled condition, continuations are additionally permuted across utterances after generation, preserving their marginal frequencies and word-pair exposure structure. Curves show the two SCB conditions at 4,000 training utterances. The noise fraction in panels a--d is 0.2.}
+\label{fig:1}
+\end{minipage}%
+}
+\end{figure}
+
+To examine whether this information was sufficient for structural generalization, we applied the shared-context bridging estimator described in Section~\hyperref[shared-continuations-supply-structural-support]{2.2} to combinations whose direct occurrence counts were all zero. The resulting compatibility scores revealed the three latent grammatical categories of the generating language (Figure~\ref{fig:1}c). Thus, the learner could recover relationships among words from their separate predictive histories without encountering the queried combinations themselves.
+
+We next examined how much linguistic experience was required for these relationships to become informative. Across thirty independently generated grammars, after only 120 training sentences, SCB achieved a mean AUC of 0.945 (95\% CI [0.931, 0.957]). Under the scoring convention in Section~\hyperref[computational-theory-and-artificial-grammars]{3.1}, this is roughly 95\% correct pairwise ordering of compatible and incompatible unseen combinations. Direct-pair memory remained at chance level (AUC = 0.500), since all evaluated combinations had the same direct exposure history. At the continuation-noise level of 0.20 illustrated in Figure~\ref{fig:1}d, SCB reached perfect discrimination after 700 training sentences.
+
+The discrimination scores show that the training sentences contain information about unseen combinations. Does the estimator obtain that information from shared continuations? To find out, we permuted continuation tokens across utterances, preserving their overall frequencies and the observed determiner--noun pairings. Discrimination then fell to chance level (AUC = 0.512 after 120 sentences, 95\% CI [0.493, 0.531]).
+
+We further examined how structural discrimination depended on the strength of the category-specific predictive signal. Equation~\eqref{eq:4} predicts that the difference between within-category and between-category compatibility scores decreases quadratically as continuations become increasingly independent of grammatical category. The artificial grammars exhibited the predicted relationship: at continuation-noise levels of 0.20 and 0.80, the estimated score differences were 1.903 and 0.111, respectively, close to the theoretical values of 1.920 and 0.120 (Supplement~S7, Figure S1b). Correspondingly, at 4,000 sentences the AUC was 0.994 at a noise level of 0.80 and 0.502 under complete noise (Figure~\ref{fig:1}e).
+
+Cosine similarity and clustering also distinguished compatible from incompatible pairs. Different uses of the profiles thus recover the latent categories. The noise and scrambling manipulations locate the source of this generalization in the category information shared by the continuations.
+
+\begin{samepage}
+Shared predictions give the learner an initial reason to consider a new combination possible. Continued absence can then change that judgment.\par
+\end{samepage}
+
+\subsection{4.2 The organization of experience determines the evidence carried by absence}\label{opportunity-organization-changes-the-evidence-in-equal-observation-counts}
+
+Suppose a learner has acquired evidence that an unfamiliar expression is structurally possible but subsequently encounters sixteen occasions on which it remains absent. These observations may all arise during interactions within a single communicative environment, or they may be distributed across several environments with different local usage tendencies. Does the same number of omissions provide the same evidence in these two circumstances?
+
+According to the generative account developed in Section~\hyperref[theory]{2}, the answer depends on the learner's expectations about the use of a permitted expression. If a learner knows exactly how frequently the expression would occur, each omission has a known probability. When usage rates are uncertain, however, repeated omissions may also change what the learner believes about the environment itself.
+
+To examine the consequences of this distinction, we compared three models of usage-rate knowledge, each having an initial mean effective usage probability of 0.20 (Figure~\ref{fig:2}a--c). In the first model, this probability was known and fixed. In the second, individual contexts had independent but uncertain usage rates. In the third, local rates additionally depended on an uncertain shared mean.
+
+\begin{figure}[!htb]
+\makebox[\linewidth][c]{%
+\begin{minipage}{166mm}
+\captionsetup{font=integrated,skip=6pt}
+\centering
+\includegraphics[width=166mm,height=228mm,keepaspectratio]{Figure2.pdf}
+\caption{\textbf{The evidence in an absence depends on how observations are distributed across contexts.} \textbf{(a)} Shared predictions first support a candidate combination that was absent during training. Subsequent experience in which the target remains absent can be explained by restriction or by low use despite permission. \textbf{(b)} The same sixteen target omissions are allocated to one, four, or sixteen contexts, with a persistent local usage rate within each context. \textbf{(c)} Three generating models: a known fixed rate \(\theta =0.20\); independent local rates \(\theta _{c}\sim \operatorname{Beta}(0.8,3.2)\); and an uncertain shared mean \(\mu \sim \operatorname{Beta}(1,4)\), with \(\theta _{c}\mid \mu \sim \operatorname{Beta}(4\mu ,4(1-\mu ))\). \textbf{(d)} Exact likelihoods of complete absence under permission. A lower likelihood means stronger evidence against permission; bar and curve colors denote the same models. \textbf{(e)} Evidence \(I=-\log  L\) in a single persistent context grows asymptotically at linear, logarithmic, or double-logarithmic rates under the three respective assumptions. \textbf{(f)} Within-context observations contribute decreasing weights, whose sum is \(d_{n}\). Across C conditionally independent contexts the joint scale is \(Cd_{n}\). In the displayed shared-mean hierarchy, the exact likelihood approaches \(4/(Cd_{n})\). Conversation artwork: Storyset/Freepik.}
+\label{fig:2}
+\end{minipage}%
+}
+\end{figure}
+
+For each model, we calculated the probability of observing all sixteen omissions under the hypothesis that the target was grammatically permitted. This probability indicates how readily the observed history can be explained while maintaining the permission hypothesis. A less probable history supplies stronger evidence against permission.
+
+When the usage rate was known, complete absence had a probability of approximately 0.028, regardless of how the observations were distributed across contexts. Every omission contributed the same amount of evidence because the expected probability of target occurrence remained unchanged.
+
+A different pattern emerged when usage rates were uncertain and persistent within contexts. Sixteen omissions in one context had a probability of 0.234 under permission, whereas distributing the same omissions across four contexts reduced this probability to 0.071. When every omission arose in a separate independently sampled context, the probability fell to 0.028 (Figure~\ref{fig:2}d).
+
+This difference arises because repeated observations within a single context can share a common explanation. If a speaker rarely uses a particular expression, even when it is permitted, the expression may remain absent throughout many interactions with that speaker. In independently varying contexts, separate local usage rates must account for the continued absence.
+
+The possibility of a low shared usage tendency introduces a further explanation. In the hierarchical model, complete absence had probabilities of 0.379, 0.250, and 0.200 when the sixteen observations were distributed across one, four, and sixteen contexts, respectively. Moving from one context to sixteen adds 2.12 nats of evidence against permission under independent local rates and 0.64 nats under the shared-mean model. A low shared usage tendency can account for omissions across different contexts, reducing the gain. With a known rate, the evidence is the same under both allocations.
+
+When the usage probability is known, each additional omission contributes a constant amount of evidence, producing linear evidence growth. With an uncertain persistent local rate, earlier omissions make low local usage rates increasingly plausible, so that subsequent omissions provide progressively less new information. Evidence consequently grows logarithmically with the number of repetitions. In the hierarchical Beta model, where learners can additionally revise their expectations about the shared usage tendency, repeated omissions within a fixed number of contexts produce double-logarithmic evidence growth (Figure~\ref{fig:2}e).
+
+The joint evidence law in Proposition 1 brings these patterns of experience together. The scale \(Cd_n\) combines the number of contexts, \(C\), with the accumulated contribution of \(n\) observations within each context, \(d_n\). Although adding observations to a familiar context increases \(d_n\) at a progressively decreasing rate, entering a new independently varying context contributes another source of information about usage. Across the parameter settings examined numerically, the exact omission likelihood approached the asymptotic law derived in Section~\hyperref[a-joint-law-for-shared-uncertainty-across-contexts]{2.4} (Figure~\ref{fig:2}f and Supplement~S2).
+
+A child who has learned that a particular speaker rarely uses an expression will have less reason to expect it in the next conversation. Earlier experience thus changes the evidential value of the next omission.
+
+\subsection{4.3 Positive experience changes what can be learned from absence}\label{positive-experience-calibrates-subsequent-omissions}
+
+What the learner knows about the environment can also change before the target observations begin. Other expressions can reveal how often the circumstances favoring a permitted target arise.
+
+We investigated this prediction by comparing learners with identical structural beliefs and target observation histories but different experiences of the surrounding linguistic environment.
+
+In the numerical design shown in Figure~\ref{fig:3}a--b, all simulated learners began with a permission probability of 0.80. They first received twelve auxiliary observations containing different numbers of positive outcomes. These observations informed the expected usage of the target while leaving its initial structural support unchanged. Every learner then encountered the same sixteen target omissions, distributed across four contexts.
+
+\begin{figure}[!htb]
+\makebox[\linewidth][c]{%
+\begin{minipage}{166mm}
+\captionsetup{font=integrated,skip=6pt}
+\centering
+\includegraphics[width=166mm,height=228mm,keepaspectratio]{Figure3.pdf}
+\caption{\textbf{Positive experience changes the evidence in later omissions and can lead to a reversal of initial structural support.} \textbf{(a)} An unseen candidate receives initial structural support, illustrated by a permission prior of 0.80. \textbf{(b)} The model receives twelve auxiliary probes with zero, three, or six positive outcomes, followed by the same sixteen target omissions (four in each of four contexts). \textbf{(c)} The probes update the shared-rate distribution and the expected use of the permitted target. Related-expression probes inform the effective usage rate; scene labels inform the rate of communicative opportunities, with conditional choice probability 0.60. \textbf{(d)} Posterior permission after the fixed omission history as a function of the number of positive probes. Filled/solid and outlined/dashed marks distinguish the effective-rate and scene-label observation models. \textbf{(e)} Candidate H initially has higher permission than L (0.90 versus 0.60) but also higher expected use if permitted (0.30 versus 0.04). Omissions reduce H\textquotesingle s posterior more rapidly, reversing the ordering after six omissions. \textbf{(f)} Under shared-mean rate uncertainty, the posterior permission difference depends on the number of contexts and observations within each. Blue and amber denote positive and negative differences \(H-L\), respectively; the contour marks equality. Learner artwork: Storyset/Freepik.}
+\label{fig:3}
+\end{minipage}%
+}
+\end{figure}
+
+When none of the twelve auxiliary observations was positive, the model inferred that the relevant usage environment might offer relatively few occasions for encountering the target. The subsequent omissions therefore remained reasonably consistent with grammatical permission, reducing its probability from 0.80 to 0.695.
+
+Three positive auxiliary observations produced a different expectation about the environment. Because the permitted target was now expected to occur more frequently, the same sixteen omissions reduced its permission probability to 0.265. With six positive observations, the posterior permission probability fell to 0.040 (Figure~\ref{fig:3}c--d).
+
+We also examined a second route through which learners could acquire such expectations. In this second condition, learners observed whether communicative scenes contained the relevant meaning. In this model, the probability of choosing the target when its meaning was available and the expression was permitted was fixed at 0.60.
+
+The same calibration histories, containing zero, three, or six positive scene observations, produced final permission probabilities of 0.728, 0.418, and 0.136, respectively. Observing relevant meanings made opportunities for the target more likely. With a conditional choice probability of 0.60 in this illustration, the increase in opportunities translated into a smaller increase in effective usage and a more gradual change in permission than in the direct calibration design.
+
+The two calibration mechanisms illustrate how positive linguistic and communicative experience can alter the interpretation of subsequent omissions. In the conjugate shared-rate model, this influence extends to the asymptotic accumulation of evidence: each positive auxiliary observation increases the exponent governing the low-rate region of the posterior, and hence the coefficient of long-run evidence growth.
+
+Two learners can arrive at different beliefs about permission after identical target omissions. What they learned elsewhere changed how often they expected to hear the expression.
+
+\subsection{4.4 The interaction between structural knowledge and expected use can reverse initial preferences}\label{initially-stronger-support-can-produce-stronger-later-restriction}
+
+The structural knowledge that makes an unfamiliar expression initially plausible can coexist with an expectation that speakers would use it frequently. If the learner repeatedly encounters the relevant circumstances without hearing the expression, the resulting evidence can eventually outweigh the knowledge that first supported the generalization.
+
+Consider two unfamiliar expressions, H and L, with initial permission probabilities of 0.90 and 0.60, respectively. The learner initially has greater reason to consider H structurally possible. However, independent information about language use suggests that H, if permitted, would occur with probability 0.30 on each observation occasion, whereas L would occur with probability 0.04.
+
+The two expressions therefore differ both in their initial structural plausibility and in how surprising their subsequent omissions would be. Each omission of H provides stronger evidence against its permission because the expression was expected to occur more frequently.
+
+As shown in Figure~\ref{fig:3}e, the posterior permission probabilities of both candidates decrease with successive omissions, but that of H decreases more rapidly. The initial preference reverses after the sixth omission, at which point the learner assigns a permission probability of approximately 0.514 to H and 0.540 to L.
+
+This reversal occurs when the additional evidence supplied by the omissions of H outweighs its initial structural advantage. Equation~\eqref{eq:11} gives the crossover point directly from the initial permission probabilities and expected usage rates.
+
+When the usage rates are uncertain, the organization of experience also influences the emergence of this reversal. In the hierarchical illustration, H retains a small posterior advantage after eight omissions distributed across four contexts. Increasing the number of omissions within each context from two to four produces a posterior difference of \ensuremath{-}0.166, favoring L (Figure~\ref{fig:3}f). The reversal thus depends jointly on structural support, expected use, and the allocation of observations across communicative environments.
+
+In a learning experiment, the crossover is a prediction about timing. Varying structural support and expected use independently and testing at successive stages would show when a preference gives way as omissions accumulate.
+
+\subsection{4.5 Observing communicative opportunities reveals distinct mechanisms of language use}\label{opportunity-observations-separate-two-learning-processes}
+
+Consider a permitted expression that occurs on 21\% of observation occasions. Such a frequency could arise because the relevant meaning is available on 35\% of occasions and speakers select the target on 60\% of those occasions. Alternatively, the meaning could be available on 70\% of occasions while speakers select the target only 30\% of the time.
+
+These environments differ substantially in their communicative opportunities and preferences among forms, yet they produce identical target occurrence probabilities (Figure~\ref{fig:4}a--c).
+
+\begin{figure}[!htb]
+\makebox[\linewidth][c]{%
+\begin{minipage}{159mm}
+\captionsetup{font=integrated,skip=6pt}
+\centering
+\includegraphics[width=150mm,height=228mm,keepaspectratio]{Figure4.pdf}
+\caption{\textbf{Recording communicative opportunities makes it possible to distinguish them from form choice.} All panels condition on the target being permitted. \textbf{(a)} The target can be absent because its meaning is irrelevant to the scene (\(O=0,Y=0\)) or because a speaker uses an alternative in a relevant scene (\(O=1,Y=0\)). It occurs when a relevant opportunity leads to selection of the target (\(O=1,Y=1\)). \textbf{(b)} Recording only target occurrences combines the two kinds of absence into \(Y=0\) and estimates the product \(qr\). \textbf{(c)} Models A (\(q=0.35,r=0.60\)) and B (\(q=0.70,r=0.30\)) illustrate distinct opportunity and choice rates with identical target occurrence probability 0.21. \textbf{(d)} An observation record containing both O and Y distinguishes the counts needed to estimate \(q\) and \(r\). \textbf{(e)} Likelihood geometry for \(N=128\) observations, including 45 opportunities and 27 target selections. Target-only observations give a rank-one Fisher information matrix and a likelihood ridge along parameter pairs with the same product \(qr\) (dashed line). Adding opportunity labels gives a full-rank information matrix and an isolated likelihood maximum for the illustrated observations. Shading shows twice the log-likelihood loss, with darker colors indicating higher likelihood. Points A and B correspond to panel c. \textbf{(f)} Parameter recovery in 4,000 datasets per sample size: mean absolute errors for q, r, and qr, and sampled estimates at \(N=32\) and \(N=512\). Crosses mark the true parameters (0.35,0.60). Conversation artwork: Storyset/Freepik.}
+\label{fig:4}
+\end{minipage}%
+}
+\end{figure}
+
+If we observe only the target's occurrence, a change in one of the two probabilities can be compensated exactly by a change in the other. For instance, doubling the opportunity probability and halving the conditional choice probability takes us from environment A to environment B in Figure~\ref{fig:4}c. Their target occurrence probabilities are identical. This is why the likelihood in Figure~\ref{fig:4}e has a ridge: every point along it offers an equally good explanation of the occurrence record. The rank-one Fisher information matrix in Equation~\eqref{eq:12} expresses this property mathematically: the data constrain the product of the two rates.
+
+Recording the communicative opportunity on each occasion changes the question that the data can answer (Figure~\ref{fig:4}d). When the relevant meaning is unavailable, the absence tells us about how often such meanings arise. When the meaning is available and a different form is selected, the observation tells us about choices among forms. With this distinction available on every occasion, the two probabilities can be estimated from separate groups of events. Under grammatical permission the likelihood ridge becomes an isolated maximum and the information matrix has rank two (Equations~\eqref{eq:12}--\eqref{eq:13}; Figure~\ref{fig:4}e). Supplement~S6 gives the numerical information matrices and the full derivation.
+
+How much experience would a researcher need to estimate these rates accurately? In Figure~\ref{fig:4}f, we generated observations from a known environment in which relevant meanings arise on 35\% of occasions and the target is selected on 60\% of those occasions. With only 32 labeled observations, estimates of the opportunity and choice probabilities deviated from their generating values by an average of 6.7 and 12.1 percentage points, respectively. With 512 observations, these errors fell to 1.7 and 2.9 percentage points. The larger error for form choice is intuitive: that probability is learned from the subset of occasions that contain a relevant opportunity. The simulation demonstrates how the distinct information supplied by scene labels translates into increasingly precise estimates as experience grows (4,000 simulated datasets per sample size).
+
+Observation design can also distinguish models of usage-rate variation. Permitted expressions with the same mean rate can yield different patterns of complete absence when experience is distributed differently across contexts. Across 450 independent lexical items in Supplement~S12, varying the allocation of omissions provided enough information to distinguish the three specified generating models.
+
+\subsection{4.6 Knowledge of linguistic restrictions is expressed in both judgment and production}\label{meaning-competition-and-restriction-information-across-behavioral-tasks}
+
+Our framework proposes that learners interpret linguistic experience in relation to the circumstances in which alternative expressions might have been produced. A particularly relevant behavioral prediction is that encountering a competing expression should have different consequences from encountering the same linguistic form in a situation where the target would serve a different communicative function.
+
+The artificial-language experiments of Samara et al.~\cite{art02} provide a controlled setting in which to examine this distinction. Across five experiments with adults and children, participants encountered matched linguistic forms and exposure frequencies but different relationships between construction meanings. Under preemption, the two constructions could serve the same communicative function, whereas under entrenchment they expressed distinct meanings (Figure~\ref{fig:5}a--c).
+
+\begin{figure}[!htb]
+\makebox[\linewidth][c]{%
+\begin{minipage}{165mm}
+\captionsetup{font=integrated,skip=6pt}
+\centering
+\includegraphics[width=165mm,height=228mm,keepaspectratio]{Figure5.pdf}
+\caption{\textbf{Meaning-matched competition increases restriction, and restricted judgments predict production choices.} \textbf{(a)} In Samara et al.\textquotesingle s randomized artificial-language experiments \cite{art02}, utterances and exposure counts are matched between conditions. The competing expressions convey the same event meaning under preemption and distinct meanings under entrenchment. \textbf{(b)} Example training words and their exposure counts; a dash indicates that the combination was not presented. The novel word is introduced only at test. \textbf{(c)} Learners judge the acceptability of expressions and describe scenes in separate behavioral tasks; the production example depicts the adult typed-response task. \textbf{(d)} Participant restriction indices (novel minus unattested restricted ratings) for adult Experiment 2 and child Experiment 5, with descriptive distributions and means/95\% intervals. \textbf{(e)} Example of one participant\textquotesingle s linked judgment and production profile: all eight critical productions use trained combinations. \textbf{(f)} Preemption-minus-entrenchment differences in restriction across the five experiments, with participant-bootstrap intervals and the experiment-equal mean (diamond). \textbf{(g)} Additional held-out production log-score gain when the reference model receives restricted-combination ratings or, as a specificity comparison, alternating-item ratings. Both participant and experiment holdouts are shown; points and bootstrap intervals weight participants equally (399 learners, 3,162 productions). Panels d and f summarize the original randomized training-condition comparisons, and panel g presents our analysis linking learners' judgments to their production choices. Learner artwork: Storyset/Freepik.}
+\label{fig:5}
+\end{minipage}%
+}
+\end{figure}
+
+To examine the effect of these experiences on generalization, we compared participants' judgments of novel word--construction combinations with their judgments of unfamiliar combinations involving previously learned restricted words. Both types of combination were absent from training, but the latter carried additional information from the familiar word's observed uses.
+
+The difference between these judgments provides a measure of the extent to which prior experience with a word restricts its extension to another construction. Across the five experiments, this restriction index was on average 0.852 rating points higher under preemption than under entrenchment (95\% CI [0.632, 1.073]). The difference appeared consistently across the experiments, including those involving different lexical categories and age groups (Figure~\ref{fig:5}d,f).
+
+Because the linguistic forms and exposure counts were matched, this pattern reveals the importance of their communicative relationship. Learning about a word's existing uses has different consequences for generalization when those uses compete to express the meaning associated with an unfamiliar alternative.
+
+A learner who judges an unfamiliar combination unacceptable may also avoid it when describing a scene. Figure~\ref{fig:5}e shows one participant who rated restricted combinations below familiar, attested ones and used a trained combination in all eight critical productions. Do restricted-combination judgments systematically predict what learners themselves produce?
+
+We examined the judgments and production responses of 399 learners. The production task asked them to describe scenes using words they had learned during training. We analyzed 3,162 responses to scenes that called for a familiar restricted word in the construction absent from its training history. Each response used one of the two marked constructions, revealing whether the learner extended the word beyond its observed uses. Learners can differ in their general willingness to extend grammatical patterns, so we first predicted their production choices from their training conditions and ratings of novel and attested combinations. We then asked whether knowing how they judged restricted combinations helped us anticipate their choices in these scenes.
+
+When production records from a learner were withheld during fitting, adding that learner's restriction judgments improved the average log probability assigned to their actual choices by 0.0365 nats per production (95\% CI [0.0140, 0.0604]; Figure~\ref{fig:5}g). This is equivalent to assigning the observed choices a geometric mean probability about 3.7\% higher than with general ratings alone. The gain also remained when each experiment was withheld in turn (0.0322 nats, 95\% CI [0.0103, 0.0550]), with positive gains in all five experiments.
+
+Learners can differ in how readily they accept grammatical alternatives more generally. We therefore compared restricted-combination ratings with ratings of alternating words, which learners had heard in both constructions. The latter ratings added 0.0020 nats per production to the reference prediction (95\% CI [$-0.0063$, 0.0105]). For the same learners, the restricted ratings added 0.0345 nats per production more than the alternating ratings (95\% paired participant-bootstrap CI [0.0140, 0.0566]). With whole experiments held out, the difference was 0.0311 (95\% CI [0.0099, 0.0532]). Supplement~S8.3 describes the paired comparisons and weighting.
+
+The association is also visible in learners' choices (Figure~S2). Under entrenchment, learners whose mean rating of restricted combinations was near three produced those combinations on about 48\% of eligible occasions, compared with about 94\% among learners whose mean rating was near five. The fitted relationship was positive in every participant fold when experiment, condition, and the reference ratings were held fixed.
+
+The training conditions may also affect how learners use the five-point rating scale. We examined whether the pattern of judgments extended broadly across item classes by allowing the two conditions to have different ordinal response thresholds. Once these thresholds and the restriction-specific condition effect were represented, adding separate shifts for novel and alternating items contributed little additional predictive information (0.0020 nats per judgment, 95\% CI [$-0.0008$, 0.0048]; Supplement~S8.4).
+
+When expressions competed to convey the same meaning, learners became more reluctant to extend a familiar word to an unfamiliar construction. The linked analysis shows that judgments about restricted combinations also predict how readily learners use those combinations when describing relevant scenes. Studying the two behaviors together can help explain how beliefs about grammatical permission and preferences among alternatives develop through experience.
+
+\subsection{4.7 Natural linguistic experience exhibits source-dependent variation in usage}\label{natural-language-use-varies-across-sources-after-lexical-and-syntactic-controls}
+
+Several omissions can have a common explanation when they occur in an environment where the target is infrequent. Do omissions in natural speech exhibit the kind of clustering expected when observations share a persistent usage tendency?
+
+We examined English article use in adult and child speech from eleven families across six CHILDES recording corpora. Consider the noun \emph{cake}, which can occur with an article in \emph{We can make a cake later} and without one in \emph{You can have cake}. The relative frequencies of these uses may vary across communicative circumstances, providing a measurable example of variation in linguistic form use (Figure~\ref{fig:6}a--b).
+
+\begin{figure}[!htb]
+\makebox[\linewidth][c]{%
+\begin{minipage}{163mm}
+\captionsetup{font=integrated,skip=6pt}
+\centering
+\includegraphics[width=163mm,height=228mm,keepaspectratio]{Figure6.pdf}
+\caption{\textbf{Article-use rates vary systematically across natural-language sources.} \textbf{(a)} Examples from annotated CHILDES transcripts show how a noun token is coded as occurring with or without an article (\emph{a/an/the}). \textbf{(b)} The eleven families represented in the six recording corpora. \textbf{(c)} Illustrative word-by-number-by-dependency-role strata for adult and child speech. Color denotes the article-use proportion; orange rings indicate cells with zero articles, and grey denotes fewer than two observations. \textbf{(d)} The reference and source-varying models, both fitted on adult training speech. The source-varying model allows local rates to vary around the uncertain lexical and grammatical reference mean. \textbf{(e)} Gain in joint held-out log score per noun token for the source-varying model relative to the reference, evaluated across held-out families and across held-out corpora, for both speaker groups. \textbf{(f)} Illustration of the conditional randomization: the total number of articles within a stratum and each source\textquotesingle s noun count are held fixed while article occurrences are reallocated across sources. \textbf{(g)} The observed numbers of source cells with complete article absence exceed the null expectations: adult speech, 195 versus 170.23 (\(p=0.0005\)); child speech, 295 versus 273.12 (\(p=0.002\)). Histograms summarize 1,999 random reallocations; solid and dashed lines indicate observed counts and null means. Speaker artwork: Storyset/Freepik.}
+\label{fig:6}
+\end{minipage}%
+}
+\end{figure}
+
+To investigate differences between recording sources, we compared occurrences of the same noun with the same grammatical number and syntactic role. This comparison accounts for important lexical and grammatical differences that could otherwise produce variation in overall article frequencies. Even within these comparable conditions, the observed article-use rates varied across families in both adult and child speech (Figure~\ref{fig:6}c).
+
+The theoretically important consequence of these differences is the clustering of omissions. Consider two families that each produce a particular noun on eight occasions. If article use followed the same probability in both families, we could calculate how often all eight occurrences in one family should be article-free. If one family happens to use that noun in circumstances that seldom call for an article, complete absence in that family becomes much easier to explain. A language sample containing such local differences should therefore exhibit more groups of entirely article-free observations than a sample with the same overall article frequencies distributed homogeneously.
+
+We examined this prediction directly by randomly redistributing article occurrences among families within each lexical and grammatical stratum. The total article count and each family's number of noun occurrences remained fixed. Figure~\ref{fig:6}f illustrates the procedure: the three example families have respectively eight, three and six noun occurrences, and the total of four articles is preserved as their locations are reassigned. The resulting reference tells us how many completely article-free family--stratum cells would be expected if article locations were exchangeable across those families.
+
+In adult speech, 195 of 805 eligible cells contained no articles, whereas the average in the randomized samples was 170.23 (\(p=0.0005\)). In child speech, 295 of 854 cells contained no articles, compared with an expected 273.12 (\(p=0.0020\); Figure~\ref{fig:6}g). These are approximately 14.6\% and 8.0\% more complete absences than expected, respectively. The variation in article counts across families also exceeded that expected from the same randomization reference. Thus groups of observations in natural speech exhibit clusters of omissions beyond those explained by the pooled use of the same noun under the observed grammatical conditions.
+
+This observation bears directly on the theory of learning from absence. When experience is concentrated in a source with low usage, the same local conditions can account for several omissions together. To examine whether this kind of variation also helps predict previously unseen natural speech, we compared two models. Both accounted for uncertainty about the article-use rates of particular nouns and grammatical conditions. The second model additionally allowed each recording source to have its own usage tendency (Figure~\ref{fig:6}d).
+
+Allowing this variation improved the probability assigned to groups of observations in every held-out family and every held-out corpus, for both adult and child speech (Figure~\ref{fig:6}e). The family-held-out gains, weighting noun tokens equally, were 0.0123 nats per token for adults (95\% CI [0.0091, 0.0155]) and 0.0171 for children (95\% CI [0.0107, 0.0233]). Corpus-held-out gains were 0.0123 and 0.0167, respectively. These scores show that the source-related patterns provide transferable information about the distribution of actual observations, including groups in which a form remains absent.
+
+Predicting complete absence places a particular demand on the model. In Supplement~S10.1, we estimate the probability that a random subset of sixteen noun tokens from the same word--source cell contains no articles. The source-varying model comes close to the observed mean for adults (10.22\% predicted, 9.14\% observed). For children, it assigns substantially more probability to article-free subsets than observed (14.07\% predicted, 5.42\% observed).
+
+A model can therefore improve predictions of ordinary article use across families while misrepresenting the probability of several omissions occurring together. Supplement~S10.2 examines what the recorded order of speech adds to prediction, and Supplement~S10.3 considers how changes in usage conditions can shape prolonged absence.
+
+\subsection{4.8 Information for structural generalization and usage prediction}\label{structural-information-and-calibrated-use-rates-draw-on-different-cues}
+
+The preceding analyses suggest that learning about the possibilities of a language and learning how those possibilities are used involve related but distinct inference problems. In Section~\hyperref[shared-continuations-support-new-structural-combinations]{4.1}, shared predictive continuations provided evidence about whether an unfamiliar combination was structurally compatible. We now ask whether similar information can also help predict how frequently a linguistic form will be encountered.
+
+We first addressed this question using English article-use data. If nouns with similar predictive environments also have similar usage tendencies, then the article-use rates of familiar nouns should provide information about the rates of other nouns with comparable continuation profiles.
+
+To evaluate this possibility, we represented nouns by their short linguistic continuations and withheld the article-use histories of the evaluation nouns. Their usage rates were then predicted from the known rates of other nouns with similar distributional profiles (Figure~\ref{fig:7}a--b).
+
+\begin{figure}[!htb]
+\makebox[\linewidth][c]{%
+\begin{minipage}{158mm}
+\captionsetup{font=integrated,skip=6pt}
+\centering
+\includegraphics[width=154mm,height=220mm,keepaspectratio]{Figure7.pdf}
+\caption{\textbf{Distributional, lexical, and semantic information in structural generalization and form-use prediction.} \textbf{(a)} The two prediction targets: inferring whether a new word combination is structurally compatible, and estimating how often a form (here an article) is used. \textbf{(b)} The right-context features are aggregated by noun to predict article-use rates for held-out nouns. \textbf{(c)} Held-out gains over pooled article-use rates for adult and child speech, with 95\% word-bootstrap intervals. \textbf{(d)} The five-language causative dataset, with an English example of a less-transparent (L) and a more-transparent (M) expression of a causative event and the corresponding example lexical counts across languages. \textbf{(e)} The models use different combinations of form, frequency, and semantic information. The softmax corpus learner maps 65 inputs directly to competing L, M, and OTHER outputs, followed by the common model of behavioral judgments. \textbf{(f)} In each of five folds per language, the behavioral model is fitted to judgments for 48 verbs and evaluated on judgments for 12 held-out verbs. Corpus and semantic input remain available for all 60 verbs. \textbf{(g)} Gains in held-out judgment log score for the Beta-smoothed semantic and softmax models relative to the additive frequency-and-semantics model, with 95\% verb-bootstrap intervals. The accompanying matrix gives the complete seven-model comparison relative to the same reference. Scores give equal weight to verbs within each language.}
+\label{fig:7}
+\end{minipage}%
+}
+\end{figure}
+
+Suppose a learner has encountered the noun \emph{cake} in several sentences and finds that its subsequent contexts resemble those of other familiar nouns. Those contexts might help the learner recognize the noun's grammatical properties. Estimating how often the noun occurs with an article also requires knowing the kinds of references speakers make when using it, for example whether they refer to an individual cake or to cake as a substance. To ask how much of this usage knowledge could be transferred from short continuations, we compared the prediction from similar nouns with the pooled article-use rate of the fitting nouns.
+
+The short-continuation profiles provided little transferable information about article use. Predictions for held-out nouns were comparable to the pooled rate in adult speech ($-0.0003$ nats per token, 95\% CI [$-0.0038$, 0.0031]) and worse in child speech ($-0.0040$, 95\% CI [$-0.0069$, $-0.0013$]; Figure~\ref{fig:7}c). Supplement~S10.4 compares these predictions with frequency-matched permutations and a representation based on syntactic roles.
+
+Knowledge about how speakers use a form can come from particular words, from similarities in meaning, and from language-wide construction preferences. We compared these sources using children's judgments of causatives in five languages \cite{art09}. In English, for instance, \emph{She broke the vase} and \emph{She made the vase break} both describe a caused event. The models use the verb's corpus history and meaning to predict whether a child accepts the construction (Figure~\ref{fig:7}d--f).
+
+The Hindi verb corresponding to \emph{break} illustrates how little direct evidence a learner can have about two constructions. It occurs once in the less-transparent form and zero times in the more-transparent form, with 64 other corpus occurrences (Figure~\ref{fig:7}d). A model that pools information across verbs can use broader usage patterns to estimate the rates for such a verb. In Hindi, combining this smoothing with semantic information improved mean judgment prediction over the additive frequency-and-semantics reference by 0.0029 nats per judgment (95\% CI [0.0003, 0.0057]). Smoothing without semantic predictors also improved the mean score.
+
+In Japanese and K'iche', information carried by the construction form itself was especially useful. The softmax learner improved over the additive reference in Japanese by 0.0034 nats per judgment (95\% CI [0.0011, 0.0059]) and in K'iche' by 0.0024 (95\% CI [0.00002, 0.0050]). A model using only the construction form had slightly higher mean scores than the softmax learner in both languages. Figure~\ref{fig:7}g and Supplement~S11 show the seven-model comparisons across all five languages.
+
+In these three comparisons with the additive reference, the gains correspond to increases of about 0.2--0.3\% in the geometric mean probability assigned to the observed judgments. The useful information differs across languages, from usage patterns shared across verbs in Hindi to general construction preferences in Japanese and K'iche'. The article analysis asks how such input can inform predictions of actual use. The causative analysis shows how properties of linguistic input also inform predictions of children's judgments, a behavioral measure that can reflect their knowledge of which forms are available and what speakers tend to say.
+
+\FloatBarrier
+
+\section{5. Discussion}\label{discussion}
+
+\subsection{5.1 From productive generalization to learning from absence}\label{a-generative-connection-between-productivity-and-restriction}
+
+A child who knows that English speakers say \emph{She told him the story} has a reason to consider a similar use of \emph{explain}. The artificial grammars in Section~\hyperref[shared-continuations-support-new-structural-combinations]{4.1} illustrate one way such an expectation can arise. Words that predict similar continuations can reveal structural relationships even when they have never occurred in the same combination.
+
+As the child hears more uses of \emph{explain}, the double-object form remains absent. An afternoon in which no one has reason to explain anything offers little opportunity to hear it. Repeated encounters with the relevant communicative situation carry different evidence if the child has reason to expect speakers to select the form when it is permitted.
+
+The first few omissions from one speaker may teach the child about that person's habits. Later omissions from the same speaker are then easier to anticipate. Exposure to other speakers with independently varying usage tendencies constrains a single-speaker explanation. If the child also learns from related uses that the relevant meaning is often expressed, the continued absence of the target becomes more surprising whenever its expected selection rate remains high.
+
+Perfors et al.~\cite{art10} showed how experience with individual verbs can inform more general expectations about constructions. Hsu and colleagues~\cite{art03,art04} showed that expectations about sampling govern what learners infer from missing events. We specify the factors that make a grammatically permitted expression an expected observation: the availability of its meaning, the choice among forms, and the way uncertainty about these factors is shared across experience.
+
+The resulting account links what the child comes to expect about use to how much the omissions revise the initial structural belief. The mathematics shows why repeated absences can become easier to explain in one environment, why new local contexts can strengthen their evidence, and how that evidence can eventually outweigh the relationships that first made the generalization plausible.
+
+\subsection{5.2 What makes an expression expected?}\label{why-the-organization-of-uncertainty-matters}
+
+Each time the child hears \emph{She explained the story to him}, the utterance carries information about which meanings arise and which forms speakers choose. Repeated encounters can reveal that people frequently have something to explain to another person. If the child expects a permitted double-object form to be selected on some of those occasions, its continued absence becomes more surprising. Those same encounters can teach the child that speakers favor the familiar prepositional form when both forms would serve the same purpose. A strong preference for it makes the unfamiliar alternative's absence easier to anticipate.
+
+Research on statistical preemption has shown how an established expression can constrain the extension of another form serving a similar purpose \cite{art16,art17}. In Samara et al.'s experiments \cite{art02}, learners developed stronger restrictions when the expressions they encountered competed to convey the same meaning, with linguistic forms and exposure frequencies matched across conditions.
+
+Does the learner come to regard the target as grammatically unavailable, or does the learner acquire a strong preference for an established alternative? These possibilities place the change in different parts of the generative model and can affect judgment and production in different ways.
+
+Our linked analysis reveals that learners' judgments of restricted combinations predict their propensity to produce those combinations, even after accounting for training conditions and general judgment behavior. This connects the knowledge acquired through restrictive learning to two observable behaviors: assessing whether an unfamiliar combination is acceptable, and selecting a form when a relevant event is described. The next question is how the two kinds of knowledge distinguished by the generative model contribute to these behaviors.
+
+The generative framework identifies two potential contributors to this relationship: beliefs about whether a combination is permitted and preferences concerning its use when it is permitted. Acceptability judgments and production choices may reflect these components to different degrees. A speaker may, for example, regard two expressions as possible while consistently favoring one of them in ordinary communication. Conversely, learning that an expression is grammatically restricted may influence both the judgment of that expression and the willingness to produce it.
+
+An experiment could vary the availability of a meaning independently of choices among forms and track how learners' judgments and productions change. The observation result in Section~\hyperref[observing-semantic-opportunities-separates-opportunity-from-choice]{2.8} shows how to distinguish opportunity from conditional choice for known permitted forms. Independent evidence about structural status would help relate those estimates to the acquisition of permission itself.
+
+\subsection{5.3 Why the organization of experience matters}\label{structural-support-reversal-links-positive-and-restrictive-learning}
+
+A change of speaker can leave the communicative environment much as it was, while a change of topic can transform it within a single conversation. Which changes give the learner a new source of evidence about the grammar?
+
+Suppose a child spends one afternoon hearing a parent describe a toy and hears ten more descriptions of the same toy from another parent. The target is absent throughout. If the parents differ in their choices of form, hearing the second parent can help the child learn whether the restriction extends across speakers. If both parents describe the same aspects of the toy in similar ways, a single feature of the situation could account for the omissions. The first parent could also change from explaining how the toy works to describing a picture, creating different opportunities with no change of speaker.
+
+The informational value of a new context lies in how the conditions for use vary. When many utterances share a persistent local rate, early omissions increase the plausibility of low use, and later omissions within that context add less. Encountering a context whose local rate varies independently given the overall tendency limits the extent to which one unusual environment can explain the full history.
+
+The laws in Sections 2.3--2.5 give this distinction a quantitative form. With a known usage rate, each omission adds the same amount of evidence. Learning about a persistent local rate leads to logarithmic growth in the local Beta model. Learning about a shared tendency as well leads to double-logarithmic growth within a fixed number of contexts in the hierarchical Beta model. At a fixed number of omissions, the context-refinement result shows that an independently varying local rate increases the evidence under far more general distributions.
+
+The corpus contains more wholly article-free groups within families than expected under a common rate for the same noun and grammatical conditions. Topics, intended reference, and changes with age provide plausible sources of this variation. For a learner, the question is which of these properties have changed enough to make the next omission informative in a different way.
+
+The excess probability that the source-varying model assigns to article-free subsets in child speech makes those low-usage conditions a particular target for explanation. Understanding these patterns in children's speech requires a model that captures both how frequently low-usage conditions arise and how long they persist.
+
+The same question extends to the timing of changes in a conversation. A child may hear many remarks about a toy, then the conversation may turn to a meal and later to an event at school. During a long period of similar talk, the same circumstances can account for many successive omissions. Each shift in topic can change the opportunities for using the target and the preferences among available expressions.
+
+The model in Supplement~S10.3 gives each communicative environment a usage tendency that persists until the environment changes. A one-in-twenty chance of renewal after each observation corresponds to an average duration of twenty observations. A one-in-two chance gives an average of two. For the Beta-distributed rates, a positive critical renewal rate arises when sufficiently low usage rates are rare (\(a>1\)). Below this threshold, long stretches of unusually low use dominate the long-run probability of absence. Above it, omissions across successive renewed environments govern that probability. The threshold depends on the distribution of low usage rates, and the renewal rate determines which regime applies.
+
+A child encountering a continuous stream of language has to infer when the conditions for use have changed. Topic, intended meaning, and interlocutor all offer potential clues. Holding the total number of omissions fixed while varying the cues to a change would let us ask whether children infer context boundaries and use them to assess new omissions.
+
+\subsection{5.4 The developing relationship between structural knowledge and expected use}\label{behavioral-and-natural-input-findings-specify-the-learning-interfaces}
+
+Suppose a child encounters several new verbs that describe the transfer of information. Their separate histories may reveal that they share grammatical properties with familiar verbs, giving the child reason to extend a known construction to them. The same experience may show that speakers use that construction frequently to convey the relevant meanings. For a particular new combination, this second insight sets the expectation against which the child interprets its continued absence.
+
+Positive experience can therefore open up a grammatical possibility and, by raising its expected use, make its subsequent absence stronger evidence for restriction. The calibration result shows how knowledge acquired from other expressions can change the evidence in an identical omission history. The reversal result shows that if the initially favored combination is also expected to occur often enough, this evidence can overturn the initial preference.
+
+What a child needs to learn for each inference can differ. Recognizing a word as a noun helps the child anticipate its syntactic positions. Anticipating whether it occurs with an article can also require knowledge of whether the speaker intends to refer to an individual, a category, or a substance.
+
+Shared continuations supported structural generalization in the artificial grammars, while the short continuations examined in natural speech contributed little to the prediction of article-use rates for held-out nouns. The cross-language results add another possibility: the construction preferences a child encounters across verbs can inform judgments about a particular verb. These patterns suggest testing what children learn about structural possibility and frequency of use within the same linguistic system.
+
+An artificial language could vary the evidence for a word's category and the availability of its meaning independently. Following the same learners through initial generalization and subsequent exposure would show how each kind of information contributes to their evolving expectations.
+
+\subsection{5.5 From a computational account to a theory of human learning}\label{observation-designs-for-testing-counterfactual-opportunity-inference}
+
+How does a child discover which expressions serve the same communicative purpose? A learner who has yet to connect two forms with the same kind of event has no basis for treating exposure to one as evidence about the other.
+
+In learning expressions for the transfer of information, the child must work out how the forms are structured, when their meanings overlap, and which distinctions matter in conversation. The artificial grammars isolate one way in which structural relationships can become available through shared predictions. Children's experience also offers predictions about the events that words describe.
+
+Another challenge concerns the distinction between grammatical restrictions and preferences among expressions. In the basic generative model, grammatical permission is represented as a binary latent state, while the learner's belief about that state and the probability of selecting a permitted form are graded. This distinction provides a simple means of separating uncertainty about whether an expression is available from variation in how frequently it is used.
+
+Human acceptability judgments, however, can reflect several interacting aspects of linguistic knowledge. An expression may be judged unusual because it is rarely encountered, because another expression is strongly preferred, or because the speaker considers the expression structurally restricted. A more detailed behavioral account would connect these underlying components to the response processes involved in judgment and production. The relationship observed between restricted-combination judgments and production choices provides an empirical basis for developing such joint models.
+
+When a form is known to be permitted, recording when its meaning is available lets us distinguish its selection rate from the frequency of opportunities. A developmental experiment can extend this observation design by providing independent evidence about structural permission and by measuring both judgment and use as experience accrues.
+
+Several experimental comparisons follow naturally from the framework. To examine the informational value of context diversity, learners could receive equal numbers of omissions distributed across environments with different patterns of shared and independently varying usage tendencies. Experience with known permitted expressions can establish whether successive speakers or scenes share a usage tendency or introduce an independently varying one. The experiment can then manipulate the dependencies that give context diversity its informational value.
+
+A complementary experiment could examine how positive experience changes the interpretation of an unchanged target history. Learners could first receive different amounts of evidence about relevant communicative opportunities or the use of related expressions, while the initial structural support of a target is held comparable across conditions. The subsequent omission histories could then be matched. If positive calibration influences restrictive learning through expected usage, differences in the expectations acquired during the first phase should predict differences in later restriction.
+
+Bringing these manipulations together would make it possible to examine the predicted reversal of structural preferences. Initial structural support and expected usage could be varied independently for two candidate expressions, with judgments and production choices measured at different stages of exposure. The developing difference between the candidates would provide a means of examining the interaction between initial generalization and subsequent omission evidence.
+
+The model-recovery comparison in Supplement~S12 shows how varying the allocation of observations can distinguish ways of sharing usage tendencies across contexts. Extending this comparison to models of individual learners could help design experiments that separate those mechanisms in judgment and production.
+
+\section{6. Conclusion}\label{conclusion}
+
+When a child first discovers that \emph{explain} might behave like \emph{tell}, a new grammatical possibility opens up. Later experience can gradually restrict that possibility as the child learns more about the circumstances in which the expression would be expected to occur.
+
+When local usage rates are uncertain and persistent, earlier omissions make later omissions easier to anticipate, progressively reducing the evidence each provides. Distributing the same observations across contexts with independently varying local rates conditional on a shared mean strengthens the evidence for restriction. Positive experience that raises expected usage also strengthens subsequent evidence from absence. If the initially favored form is expected to occur more frequently, that evidence can eventually outweigh its structural advantage. The behavioral results show that meaning-matched competition strengthens restriction and that judgments of restricted combinations predict learners' choices in production. The analyses of natural speech show how the use of a form varies across recording sources.
+
+\begin{samepage}
+In this account, learners discover the possibilities of language through the patterns in what people say, and learn their limits through an understanding of what people could have said but did not.\par
+\end{samepage}
+
+\section{Data and code}\label{data-and-code}
+
+The behavioral reanalyses use the artificial-language data of Samara et al. \cite{art20} and the five-language causative-learning data of Ambridge et al. \cite{art21}. The natural-language analyses use the gold annotations in UD-English-CHILDES \cite{art22}. The recognition analysis in Supplement~S7.3 uses Ordin's recognition-test data \cite{ordin-data}. Analysis code, input versions, and figure materials are available in the \href{https://github.com/JustinZHAO-05/informative-absence/tree/v1.0.0}{public reproducibility repository}.
+
+\subsection*{Funding and competing interests}
+
+This research received no specific funding. The author declares no competing interests.
+
+\subsection*{Ethics}
+
+The study uses simulated data and reanalyzes existing behavioral and corpus records. The original research articles and corpus documentation describe the collection of the archived human observations.
+
+\subsection*{Artwork credit}
+
+Figures 2--6 use adaptations of \href{https://storyset.com/illustration/coffee-shop/pana}{Coffee shop (Pana) by Storyset/Freepik}. The illustrations are credited under the Storyset terms.
+
+\FloatBarrier
+
+\section{References}\label{references}
+
+\begin{thebibliography}{99}
+\setstretch{1.08}
+\setlength{\itemsep}{0.5pt plus 0.5pt}
+\bibitem{art01}
+Reeder, P. A., Newport, E. L., \& Aslin, R. N. (2013). From
+shared contexts to syntactic categories: The role of distributional
+information in learning linguistic form-classes. \emph{Cognitive
+Psychology}, 66, 30--54. DOI: 10.1016/j.cogpsych.2012.09.001.
+
+\bibitem{art02}
+Samara, A., Wonnacott, E., Saxena, G., Maitreyee, R., Fazekas,
+J., \& Ambridge, B. (2025). Learners restrict their linguistic
+generalizations using preemption but not entrenchment: Evidence from
+artificial-language-learning studies with adults and children.
+\emph{Psychological Review}, 132, 1--17. DOI: 10.1037/rev0000463.
+
+\bibitem{art03}
+Hsu, A. S., \& Griffiths, T. L. (2016). Sampling assumptions affect use of indirect negative evidence in language learning. \emph{PLOS ONE}, 11, e0156597. DOI: 10.1371/journal.pone.0156597.
+
+\bibitem{art04}
+Hsu, A. S., Horng, A., Griffiths, T. L., \& Chater, N. (2017;
+online 2016). When absence of evidence is evidence of absence: Rational
+inferences from absent data. \emph{Cognitive Science}. DOI:
+10.1111/cogs.12356.
+
+\bibitem{art08}
+Yang, X., Ju, Z., Bu, L., Liu, Z., \& Schneider, N. (2025).
+UD-English-CHILDES: A collected resource of gold and silver Universal
+Dependencies trees for child language interactions. \emph{Proceedings of
+UDW / SyntaxFest 2025}, 52--58.
+
+\bibitem{art09}
+Ambridge, B., Doherty, L., Maitreyee, R., Tatsumi, T.,
+Zicherman, S., et al.~(2022). Testing a computational model of causative
+overgeneralizations: Child judgment and production data from English,
+Hebrew, Hindi, Japanese and K'iche'. \emph{Open Research Europe}. DOI:
+10.12688/openreseurope.13008.2. Data: https://osf.io/7f2dg/.
+
+\bibitem{art10}
+Perfors, A., Tenenbaum, J. B., \& Wonnacott, E. (2010).
+Variability, negative evidence, and the acquisition of verb argument
+constructions. \emph{Journal of Child Language}, 37, 607--642. DOI:
+10.1017/S0305000910000012.
+
+\bibitem{art11}
+Mintz, T. H. (2003). Frequent frames as a cue for grammatical
+categories in child directed speech. \emph{Cognition}, 90, 91--117.
+DOI: 10.1016/S0010-0277(03)00140-9.
+
+\bibitem{art12}
+Wonnacott, E., Newport, E. L., \& Tanenhaus, M. K. (2008).
+Acquiring and processing verb argument structure: Distributional learning
+in a miniature language. \emph{Cognitive Psychology}, 56, 165--209.
+DOI: 10.1016/j.cogpsych.2007.04.002.
+
+\bibitem{art13}
+Wonnacott, E. (2011). Balancing generalization and lexical
+conservatism: An artificial language study with child learners.
+\emph{Journal of Memory and Language}, 65, 1--14.
+DOI: 10.1016/j.jml.2011.03.001.
+
+\bibitem{art14}
+Brooks, P. J., \& Tomasello, M. (1999). How children constrain
+their argument structure constructions. \emph{Language}, 75, 720--738.
+DOI: 10.2307/417731.
+
+\bibitem{art15}
+Boyd, J. K., \& Goldberg, A. E. (2011). Learning what not to say:
+The role of statistical preemption and categorization in a-adjective
+production. \emph{Language}, 87, 55--83. DOI: 10.1353/lan.2011.0012.
+
+\bibitem{art16}
+Goldberg, A. E. (2011). Corpus evidence of the viability of
+statistical preemption. \emph{Cognitive Linguistics}, 22, 131--153.
+DOI: 10.1515/COGL.2011.006.
+
+\bibitem{art17}
+Perek, F., \& Goldberg, A. E. (2017). Linguistic generalization
+on the basis of function and constraints on the basis of statistical
+preemption. \emph{Cognition}, 168, 276--293.
+DOI: 10.1016/j.cognition.2017.06.019.
+
+\bibitem{art18}
+Ambridge, B., Bidgood, A., Twomey, K. E., Pine, J. M.,
+Rowland, C. F., \& Freudenthal, D. (2015). Preemption versus entrenchment:
+Towards a construction-general solution to the problem of the retreat
+from verb argument structure overgeneralization. \emph{PLOS ONE}, 10,
+e0123723. DOI: 10.1371/journal.pone.0123723.
+
+\bibitem{art19}
+Xu, F., \& Tenenbaum, J. B. (2007). Sensitivity to sampling in
+Bayesian word learning. \emph{Developmental Science}, 10, 288--297.
+DOI: 10.1111/j.1467-7687.2007.00590.x.
+
+\bibitem{art20}
+Samara, A., Wonnacott, E., Saxena, G., Maitreyee, R., Fazekas,
+J., \& Ambridge, B. (2025). Data for the artificial-language-learning
+studies [Data set]. OSF. \url{https://osf.io/4jdvf/}
+
+\bibitem{art21}
+Ambridge, B., et al. (2022). Data for the five-language
+causative-learning study [Data set]. OSF. \url{https://osf.io/7f2dg/}
+
+\bibitem{art22}
+Yang, X., Ju, Z., Bu, L., Liu, Z., \& Schneider, N. (2025).
+UD-English-CHILDES [Data set]. Universal Dependencies.
+\url{https://github.com/UniversalDependencies/UD_English-CHILDES}
+\bibitem{baker1979}
+Baker, C. L. (1979). Syntactic theory and the projection problem. \emph{Linguistic Inquiry}, 10(4), 533--581. \url{https://www.jstor.org/stable/4178133}.
+\bibitem{ordin-data} Ordin, M. (2019). \emph{ERP raw data} [Recognition-test data, version 1]. Figshare. DOI: \href{https://doi.org/10.6084/m9.figshare.9988610.v1}{10.6084/m9.figshare.9988610.v1}.
+\end{thebibliography}
+\end{document}

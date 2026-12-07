@@ -1,0 +1,6 @@
+experiment,lexical_domain,total_training_trials,restricted_train_per_word,alternating_train_per_form,test_novel_train_count
+exp1,verb,192,64,32,0
+exp2,verb,192,64,32,0
+exp3,verb,384,128,64,0
+exp4,noun,168,56,28,0
+exp5,noun,168,56,28,0

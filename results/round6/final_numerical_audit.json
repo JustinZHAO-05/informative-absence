@@ -1,0 +1,34 @@
+{
+  "nested": [
+    {
+      "role": "adult",
+      "old_q": 128,
+      "new_q": 256,
+      "gain_change_per_token": 5.397380535894793e-08,
+      "max_abs_log_diff": 5.811362054863878e-05
+    },
+    {
+      "role": "child",
+      "old_q": 128,
+      "new_q": 256,
+      "gain_change_per_token": 3.366272003395635e-09,
+      "max_abs_log_diff": 6.365421745080369e-05
+    }
+  ],
+  "syntax": [
+    {
+      "role": "adult",
+      "old_q": 64,
+      "new_q": 256,
+      "gain_change_per_token": 2.8256620594611506e-06,
+      "max_abs_log_diff": 0.004269533046775464
+    },
+    {
+      "role": "child",
+      "old_q": 64,
+      "new_q": 256,
+      "gain_change_per_token": 1.3367318237144003e-06,
+      "max_abs_log_diff": 0.0007137246750756887
+    }
+  ]
+}

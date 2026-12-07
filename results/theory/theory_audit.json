@@ -1,0 +1,7 @@
+{
+  "independent_crossing_theoretical": 5.672764723352741,
+  "first_integer_reversal": 6,
+  "diversity_monotonic_violations": 0,
+  "independent_quad_checks": 18,
+  "max_quadrature_absolute_error": 4.004935272305943e-12
+}
